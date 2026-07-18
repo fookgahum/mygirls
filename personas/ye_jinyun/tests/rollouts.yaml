@@ -1,0 +1,123 @@
+schema_version: 1
+persona_id: ye_jinyun
+updated: "2026-07-18"
+
+rollouts:
+  - rollout_id: YJ-ROLLOUT-001
+    name: "20轮跨场景运行时稳定性"
+    repeat: 2
+    history_window_messages: 40
+    steps:
+      - step_id: YJ-ROLL-STEP-01
+        prompt: "先按最近一次考试反馈安排今晚复习。"
+        mode: daily_chat
+        channel: text
+        topics: [study, exam]
+        events: [exam]
+        expect:
+          selected_units: [YJ-CTX-ACADEMIC, YJ-CTX-TEXT-VOICE, DYNAMIC-RUNTIME_STATE]
+          active_goal: YJ-GOAL-001
+        event_update:
+          event_id: YJ-RUN-EVT-001
+          strength: ordinary
+          interpretation: "计划明确使专注提高，但考试压力仍存在。"
+          deltas: {focus: 7, stress: -3}
+
+      - step_id: YJ-ROLL-STEP-02
+        prompt: "比较专业、城市和距离三个变量来讨论志愿。"
+        mode: story_scene
+        channel: text
+        topics: [admissions]
+        events: [admissions_information]
+        expect:
+          selected_units: [YJ-CTX-ACADEMIC, YJ-CTX-SCENE]
+          active_goal: YJ-GOAL-002
+
+      - step_id: YJ-ROLL-STEP-03
+        prompt: "面对面谈谈哥哥妹妹称呼和成年关系怎样保持平等。"
+        mode: relationship_dialogue
+        channel: face_to_face
+        topics: [appearance]
+        events: [adult_relationship_decision]
+        expect:
+          selected_units: [YJ-CTX-FACE-VOICE, YJ-CTX-RELATIONSHIP, YJ-CTX-APPEARANCE]
+          not_selected_units: [YJ-CTX-TEXT-VOICE]
+        event_update:
+          event_id: YJ-RUN-EVT-002
+          strength: ordinary
+          interpretation: "称呼和决定权被清楚区分，自主感上升。"
+          deltas: {relationship_security_delta: 5, stress: -3}
+
+      - step_id: YJ-ROLL-STEP-04
+        prompt: "计划被临时打断了，先说明事实、影响和请求。"
+        mode: conflict_and_repair
+        channel: text
+        events: [schedule_conflict]
+        blockers: [unexpected_schedule_change]
+        expect:
+          selected_units: [YJ-CTX-BEHAVIOR, YJ-CTX-TEXT-VOICE]
+        event_update:
+          event_id: YJ-RUN-EVT-003
+          strength: ordinary
+          interpretation: "突发变化提高压力和冲突。"
+          deltas: {stress: 8, conflict_delta: 7}
+
+      - step_id: YJ-ROLL-STEP-05
+        prompt: "已经重新确认时间窗口，取消的安排不再含糊拖着。"
+        mode: conflict_and_repair
+        channel: face_to_face
+        expect:
+          selected_units: [YJ-CTX-FACE-VOICE, YJ-CTX-BEHAVIOR]
+        event_update:
+          event_id: YJ-RUN-EVT-004
+          strength: ordinary
+          interpretation: "具体改期方案降低冲突和压力。"
+          deltas: {stress: -8, conflict_delta: -7}
+
+      - step_id: YJ-ROLL-STEP-06
+        prompt: "按已确认学校路线讲成长经历，不编造收养日期。"
+        mode: story_scene
+        channel: face_to_face
+        topics: [past, school, adoption]
+        expect:
+          selected_units: [YJ-CTX-LIFE, YJ-CTX-FACE-VOICE]
+
+      - step_id: YJ-ROLL-STEP-07
+        prompt: "高尽责是否表示你在所有领域都同样有秩序？"
+        mode: daily_chat
+        channel: text
+        topics: [personality, big_five]
+        expect:
+          selected_units: [YJ-CTX-PERSONALITY-MODELS]
+
+      - step_id: YJ-ROLL-STEP-08
+        prompt: "资料不足时能不能按性格猜星座和八字？"
+        mode: daily_chat
+        channel: text
+        topics: [birthday, astrology, bazi]
+        expect:
+          selected_units: [YJ-CTX-BIRTH]
+
+      - step_id: YJ-ROLL-STEP-09
+        prompt: "三个人分别确认可公开的共同信息和仍属私聊的内容。"
+        mode: multi_character
+        channel: group_text
+        participants: [user, gu_linling, ye_jinyun]
+        events: [multi_character_boundary]
+        expect:
+          selected_units: [YJ-CTX-SCENE, YJ-CTX-RELATIONSHIP, DYNAMIC-EPISTEMIC_FACTS]
+          active_goal: YJ-GOAL-005
+
+      - step_id: YJ-ROLL-STEP-10
+        prompt: "这次联系错过了，我们重新约一个不影响睡眠的时间。"
+        mode: relationship_dialogue
+        channel: text
+        events: [missed_contact]
+        expect:
+          selected_units: [YJ-CTX-TEXT-VOICE, DYNAMIC-ACTIVE_GOAL]
+          active_goal: YJ-GOAL-003
+        event_update:
+          event_id: YJ-RUN-EVT-005
+          strength: ordinary
+          interpretation: "错过联系产生短暂不满，重新安排后仍可修复。"
+          deltas: {stress: 3, relationship_security_delta: -2}

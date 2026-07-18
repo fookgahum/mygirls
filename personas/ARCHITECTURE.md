@@ -63,6 +63,7 @@ personas/
 ├─ FIVE_DIMENSIONS_DESIGN.md
 ├─ LIFE_MODULE_DESIGN.md
 ├─ APPEARANCE_MODULE_DESIGN.md
+├─ RUNTIME_FOUNDATION.md
 ├─ _shared/
 │  ├─ SAFETY_BOUNDARIES.md
 │  ├─ SOURCE_SCAN.md
@@ -75,6 +76,9 @@ personas/
 │  ├─ life-script-detail-policy.yaml
 │  ├─ life-continuum-policy.yaml
 │  ├─ appearance-policy.yaml
+│  ├─ runtime-context-policy.yaml
+│  ├─ runtime-evaluation-policy.yaml
+│  ├─ epistemic-ledger.yaml
 │  ├─ three-person-life-plan.yaml
 │  ├─ three-person-shared-events.yaml
 │  ├─ three-person-event-pool.yaml
@@ -98,7 +102,11 @@ personas/
 │  ├─ scene.template.yaml
 │  ├─ appearance-profile.template.yaml
 │  ├─ appearance-state.template.yaml
-│  └─ wardrobe-item.template.yaml
+│  ├─ wardrobe-item.template.yaml
+│  ├─ context-profile.template.yaml
+│  ├─ midterm-psychology.template.yaml
+│  ├─ goal-state.template.yaml
+│  └─ epistemic-ledger.template.yaml
 ├─ gu_linling/
 │  ├─ manifest.yaml
 │  ├─ canon.md
@@ -115,6 +123,9 @@ personas/
 │  ├─ appearance.yaml
 │  ├─ appearance_timeline.yaml
 │  ├─ wardrobe.yaml
+│  ├─ context_profile.yaml
+│  ├─ midterm_psychology.yaml
+│  ├─ goals.yaml
 │  ├─ memory/
 │  │  ├─ timeline.yaml
 │  │  ├─ landmarks.yaml
@@ -130,6 +141,8 @@ personas/
 ```
 
 下划线开头的目录属于系统基础设施；角色目录只存该角色自己的内容。以后增加第三个人物时，复制角色模板即可，不修改共享层。
+
+仓库根目录的`persona_runtime/`实现G层：上下文编译、状态、记忆、目标、认知账本和评测；`tests/`验证这些执行能力。人格内容仍保存在`personas/`，运行时代码不得把运行结果反向静默写入作者配置。
 
 ## 4. 一个完整人格的十二个模块
 
@@ -487,6 +500,8 @@ W = 0.30 × 近期性
 7. 嫉妒、竞争、多方关系安排等重大关系变化必须成为正式剧情事实，不能由模型自行添加。
 
 ## 8. 运行时组装流程
+
+0.7已经提供可执行的G层基础。每名角色的`context_profile.yaml`把现有文件拆成带激活条件、优先级和token上限的单元；`PersonaRuntime.prepare_turn()`选择目标、检索记忆、过滤认知范围，再交给上下文编译器。完整接口和不变量见`RUNTIME_FOUNDATION.md`。
 
 ```mermaid
 flowchart LR

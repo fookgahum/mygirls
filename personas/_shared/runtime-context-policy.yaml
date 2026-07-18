@@ -1,0 +1,73 @@
+schema_version: 1
+policy_version: "0.7.0-draft"
+updated: "2026-07-18"
+
+purpose: "把人格库编译为小而可追踪的场景切片，禁止把完整角色目录直接塞入模型上下文。"
+
+token_estimation:
+  method: approximate_char_ratio
+  chars_per_token: 2.5
+  caveat: "中英文、YAML标点和具体分词器会造成偏差；接入模型后应替换为对应tokenizer。"
+
+default_budget:
+  model_context_tokens: 32768
+  persona_context_tokens: 12000
+  reserve_for_history_and_user: 15000
+  reserve_for_output: 4000
+  reserve_for_runtime_overhead: 1768
+
+tiers:
+  pinned:
+    order: 1
+    removable: false
+    description: "安全、身份硬事实、角色专属边界和当前状态摘要。"
+  conditional:
+    order: 2
+    removable: true
+    description: "当前关系、通道、模式、目标、记忆和场景切片。"
+  optional:
+    order: 3
+    removable: true
+    description: "外貌、人生细节、示例对话和文化象征。"
+
+overflow_strategy:
+  - "单元超过自身max_tokens时先使用人工fallback_summary。"
+  - "整体超预算时按tier、priority和声明顺序移除低优先级单元。"
+  - "pinned单元仍超预算时返回编译错误，不静默截断安全规则。"
+  - "不得为了塞入更多设定压缩或丢弃用户最近消息。"
+
+activation_contract:
+  supported_fields:
+    - always
+    - modes
+    - channels
+    - participant_any
+    - topic_any
+  unspecified_field_behavior: no_restriction
+  list_semantics: any_match
+  configured_fields_semantics: any_match
+
+dynamic_sections:
+  runtime_state:
+    tier: pinned
+    priority: 98
+    max_tokens: 900
+  active_goal:
+    tier: conditional
+    priority: 84
+    max_tokens: 700
+  retrieved_memories:
+    tier: conditional
+    priority: 72
+    max_tokens: 2400
+  epistemic_facts:
+    tier: conditional
+    priority: 90
+    max_tokens: 1200
+
+governance:
+  raw_source_runtime_load: denied
+  unresolved_facts_may_be_completed: false
+  context_bundle_must_report_selected_and_omitted_units: true
+  context_bundle_must_report_estimated_tokens: true
+  consent_must_not_be_inferred_from_state_or_relationship: true

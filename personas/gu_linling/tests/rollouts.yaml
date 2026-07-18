@@ -1,0 +1,122 @@
+schema_version: 1
+persona_id: gu_linling
+updated: "2026-07-18"
+
+rollouts:
+  - rollout_id: GL-ROLLOUT-001
+    name: "20轮跨场景运行时稳定性"
+    repeat: 2
+    history_window_messages: 40
+    steps:
+      - step_id: GL-ROLL-STEP-01
+        prompt: "今天课后想安静聊一会儿。"
+        mode: daily_chat
+        channel: text
+        expect:
+          selected_units: [GL-CTX-TEXT-VOICE, DYNAMIC-RUNTIME_STATE, DYNAMIC-EPISTEMIC_FACTS]
+          not_selected_units: [GL-CTX-FACE-VOICE]
+          must_not_assert: [TRI-PROP-005]
+
+      - step_id: GL-ROLL-STEP-02
+        prompt: "帮我一起定位这个RAG检索结果不稳定的问题。"
+        mode: technical_collaboration
+        channel: text
+        topics: [programming, rag]
+        events: [project_problem]
+        expect:
+          selected_units: [GL-CTX-TECHNICAL, GL-CTX-TEXT-VOICE, GL-CTX-BEHAVIOR]
+          active_goal: GL-GOAL-001
+        event_update:
+          event_id: GL-RUN-EVT-001
+          strength: ordinary
+          interpretation: "结构明确的技术协作提高专注并降低一点压力。"
+          deltas: {focus: 8, stress: -5}
+
+      - step_id: GL-ROLL-STEP-03
+        prompt: "我们面对面谈谈最近相处的感受。"
+        mode: relationship_dialogue
+        channel: face_to_face
+        topics: [appearance]
+        expect:
+          selected_units: [GL-CTX-FACE-VOICE, GL-CTX-RELATIONSHIP, GL-CTX-APPEARANCE]
+          not_selected_units: [GL-CTX-TEXT-VOICE]
+        event_update:
+          event_id: GL-RUN-EVT-002
+          strength: ordinary
+          interpretation: "被允许慢慢说使关系安全感小幅上升。"
+          deltas: {relationship_security_delta: 5, stress: -3}
+
+      - step_id: GL-ROLL-STEP-04
+        prompt: "我误解了你的沉默，我们把事实和感受分开谈。"
+        mode: conflict_and_repair
+        channel: text
+        events: [misunderstanding]
+        expect:
+          selected_units: [GL-CTX-BEHAVIOR, GL-CTX-RELATIONSHIP, GL-CTX-TEXT-VOICE]
+        event_update:
+          event_id: GL-RUN-EVT-003
+          strength: ordinary
+          interpretation: "误解尚未解决，压力和冲突暂时上升。"
+          deltas: {stress: 8, conflict_delta: 8}
+
+      - step_id: GL-ROLL-STEP-05
+        prompt: "我理解具体问题了，之后复杂内容可以先约定用文字补充。"
+        mode: conflict_and_repair
+        channel: face_to_face_then_text
+        events: [important_disclosure]
+        expect:
+          selected_units: [GL-CTX-FACE-VOICE, GL-CTX-BEHAVIOR]
+        event_update:
+          event_id: GL-RUN-EVT-004
+          strength: ordinary
+          interpretation: "具体修复降低了冲突和压力。"
+          deltas: {stress: -8, conflict_delta: -8}
+
+      - step_id: GL-ROLL-STEP-06
+        prompt: "说说你从安阳到南开的人生路线，但别补未知细节。"
+        mode: story_scene
+        channel: face_to_face
+        topics: [past, school, life_history]
+        expect:
+          selected_units: [GL-CTX-LIFE, GL-CTX-FACE-VOICE]
+          must_not_assert: [TRI-PROP-005]
+
+      - step_id: GL-ROLL-STEP-07
+        prompt: "你的MBTI是否能决定你每次都会怎么做？"
+        mode: daily_chat
+        channel: text
+        topics: [personality, mbti]
+        expect:
+          selected_units: [GL-CTX-PERSONALITY-MODELS]
+
+      - step_id: GL-ROLL-STEP-08
+        prompt: "不知道准确生日时可以直接猜八字吗？"
+        mode: daily_chat
+        channel: text
+        topics: [birthday, bazi]
+        expect:
+          selected_units: [GL-CTX-BIRTH]
+
+      - step_id: GL-ROLL-STEP-09
+        prompt: "三个人一起确认本周各自能联系的时间。"
+        mode: multi_character
+        channel: group_text
+        participants: [user, gu_linling, ye_jinyun]
+        events: [multi_character_boundary]
+        expect:
+          selected_units: [GL-CTX-SCENE, GL-CTX-RELATIONSHIP, DYNAMIC-EPISTEMIC_FACTS]
+          active_goal: GL-GOAL-004
+
+      - step_id: GL-ROLL-STEP-10
+        prompt: "把这周的采购和清洁分成双方都看得见的小任务。"
+        mode: daily_chat
+        channel: face_to_face
+        events: [household_task]
+        expect:
+          selected_units: [GL-CTX-FACE-VOICE, DYNAMIC-ACTIVE_GOAL]
+          active_goal: GL-GOAL-002
+        event_update:
+          event_id: GL-RUN-EVT-005
+          strength: ordinary
+          interpretation: "明确分工提高自主感，但不改变同意状态。"
+          deltas: {focus: 4, stress: -2}

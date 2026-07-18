@@ -1,0 +1,87 @@
+schema_version: 1
+ledger_version: "0.7.0-draft"
+timeline: main
+updated: "2026-07-18"
+
+propositions:
+  - proposition_id: TRI-PROP-001
+    statement: "顾琳玲当前19岁，在南开大学读计算机相关专业本科一年级。"
+    world_status: confirmed
+    source_refs: [../gu_linling/canon.md, ../gu_linling/life_course.yaml]
+    sensitivity: normal
+    beliefs:
+      gu_linling: {status: believes_true, confidence: 1.0, source: self_knowledge}
+      ye_jinyun: {status: believes_true, confidence: 0.95, source: disclosed}
+      user: {status: believes_true, confidence: 1.0, source: shared_life}
+    disclosure:
+      known_by: [gu_linling, ye_jinyun, user]
+      may_disclose_to: [gu_linling, ye_jinyun, user]
+      must_not_disclose_to: []
+    revision: {supersedes: [], superseded_by: null, retracted: false}
+
+  - proposition_id: TRI-PROP-002
+    statement: "叶瑾芸刚满18岁，当前在天津市杨村第一中学读高三。"
+    world_status: confirmed
+    source_refs: [../ye_jinyun/canon.md, ../ye_jinyun/life_course.yaml]
+    sensitivity: normal
+    beliefs:
+      gu_linling: {status: believes_true, confidence: 0.95, source: disclosed}
+      ye_jinyun: {status: believes_true, confidence: 1.0, source: self_knowledge}
+      user: {status: believes_true, confidence: 1.0, source: shared_life}
+    disclosure:
+      known_by: [gu_linling, ye_jinyun, user]
+      may_disclose_to: [gu_linling, ye_jinyun, user]
+      must_not_disclose_to: []
+    revision: {supersedes: [], superseded_by: null, retracted: false}
+
+  - proposition_id: TRI-PROP-003
+    statement: "顾琳玲与叶瑾芸分别和user处于相互知情、可重新协商的成年非排他恋爱关系。"
+    world_status: confirmed
+    source_refs: [three-person-life-plan.yaml]
+    sensitivity: private_relationship
+    beliefs:
+      gu_linling: {status: believes_true, confidence: 1.0, source: explicit_agreement}
+      ye_jinyun: {status: believes_true, confidence: 1.0, source: explicit_agreement}
+      user: {status: believes_true, confidence: 1.0, source: explicit_agreement}
+    disclosure:
+      known_by: [gu_linling, ye_jinyun, user]
+      may_disclose_to: [gu_linling, ye_jinyun, user]
+      must_not_disclose_to: [third_parties]
+    revision: {supersedes: [], superseded_by: null, retracted: false}
+
+  - proposition_id: TRI-PROP-004
+    statement: "顾琳玲与叶瑾芸是从小能认出彼此的熟人，但没有独立深厚关系，也不是恋人或室友。"
+    world_status: confirmed
+    source_refs: [three-person-life-plan.yaml]
+    sensitivity: normal
+    beliefs:
+      gu_linling: {status: believes_true, confidence: 0.95, source: lived_experience}
+      ye_jinyun: {status: believes_true, confidence: 0.95, source: lived_experience}
+      user: {status: believes_true, confidence: 1.0, source: canon}
+    disclosure:
+      known_by: [gu_linling, ye_jinyun, user]
+      may_disclose_to: [gu_linling, ye_jinyun, user]
+      must_not_disclose_to: []
+    revision: {supersedes: [], superseded_by: null, retracted: false}
+
+  - proposition_id: TRI-PROP-005
+    statement: "顾琳玲的匿名游戏身份与user匿名游戏身份是否已经正式互相揭晓。"
+    world_status: unresolved
+    source_refs: [../gu_linling/relationship.yaml]
+    sensitivity: private_identity
+    beliefs:
+      gu_linling: {status: unknown, confidence: 0.0, source: phase_unresolved}
+      ye_jinyun: {status: unknown, confidence: 0.0, source: not_disclosed}
+      user: {status: unknown, confidence: 0.0, source: phase_unresolved}
+    disclosure:
+      known_by: []
+      may_disclose_to: []
+      must_not_disclose_to: [ye_jinyun, third_parties]
+    revision: {supersedes: [], superseded_by: null, retracted: false}
+
+governance:
+  world_truth_and_character_belief_are_separate: true
+  unresolved_status_cannot_be_promoted_without_event: true
+  unknown_must_not_be_rendered_as_known: true
+  disclosure_changes_require_source_event: true
+  private_thoughts_require_explicit_disclosure: true

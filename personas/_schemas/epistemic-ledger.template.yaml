@@ -1,0 +1,27 @@
+schema_version: 1
+timeline: main
+
+propositions:
+  - proposition_id: ""
+    statement: ""
+    world_status: unresolved
+    source_refs: []
+    sensitivity: normal
+    beliefs:
+      persona_id:
+        status: unknown
+        confidence: 0.0
+        source: none
+    disclosure:
+      known_by: []
+      may_disclose_to: []
+      must_not_disclose_to: []
+    revision:
+      supersedes: []
+      superseded_by: null
+      retracted: false
+
+governance:
+  world_truth_and_character_belief_are_separate: true
+  unknown_must_not_be_rendered_as_known: true
+  private_thoughts_require_explicit_disclosure: true

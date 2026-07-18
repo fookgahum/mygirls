@@ -1,5 +1,5 @@
 schema_version: 1
-persona_version: "0.6.0-draft"
+persona_version: "0.7.0-draft"
 
 manifest:
   id: ye_jinyun
@@ -34,6 +34,8 @@ shared_policies:
   life_script_detail: ../_shared/life-script-detail-policy.yaml
   life_continuum: ../_shared/life-continuum-policy.yaml
   appearance: ../_shared/appearance-policy.yaml
+  runtime_context: ../_shared/runtime-context-policy.yaml
+  runtime_evaluation: ../_shared/runtime-evaluation-policy.yaml
 
 five_dimension_modules:
   character_core_B:
@@ -85,7 +87,12 @@ supporting_files:
   user_preferences: memory/user_preferences.yaml
   dialogue_examples: examples/dialogue.md
   tests: tests/cases.yaml
+  rollouts: tests/rollouts.yaml
   source_cleaning: SOURCE_CLEANING.md
+  context_profile: context_profile.yaml
+  midterm_psychology: midterm_psychology.yaml
+  goals: goals.yaml
+  epistemic_ledger: ../_shared/epistemic-ledger.yaml
 
 canon_decisions:
   - "叶瑾芸当前刚满18岁，是高中阶段成年人。"
@@ -101,6 +108,8 @@ canon_decisions:
 
 runtime_load_order:
   - shared_policies
+  - context_profile.yaml
+  - epistemic_ledger
   - three_person_plan
   - shared_event_catalog
   - detailed_shared_scenes
@@ -116,6 +125,8 @@ runtime_load_order:
   - scenes.yaml
   - character_core.yaml
   - relationship.yaml
+  - midterm_psychology.yaml
+  - goals.yaml
   - state_memory.yaml
   - expression_behavior.yaml
   - consistency_and_safety_review
@@ -133,4 +144,9 @@ runtime_guards:
   pre_18_appearance_max_L1: true
   deleted_minor_appearance_material_must_not_be_reconstructed: true
   authored_appearance_fields_must_remain_revisable: true
+  full_persona_directory_load: denied
+  context_budget_overflow_must_be_reported: true
+  world_truth_and_character_belief_are_separate: true
+  state_scores_never_derive_consent: true
+  runtime_memory_write_requires_provenance: true
   explicit_L3: denied

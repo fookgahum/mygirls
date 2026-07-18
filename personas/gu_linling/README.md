@@ -1,10 +1,12 @@
 # 顾琳玲人格卡
 
-版本：`0.6.0-draft`；当前19岁，南开大学本科一年级。
+版本：`0.7.0-draft`；当前19岁，南开大学本科一年级。
 
 ## 运行入口
 
 `manifest.yaml`是唯一完整入口。五维模块分别为`character_core.yaml`、`relationship.yaml`、`expression_behavior.yaml`、`state_memory.yaml`和`scenes.yaml`。
+
+`context_profile.yaml`负责把五维和支撑文件编译成当前场景需要的小切片，不允许整目录加载。
 
 ## 关键支撑
 
@@ -16,6 +18,8 @@
 - `appearance_timeline.yaml`：6段年龄外貌演变；
 - `wardrobe.yaml`：30件衣橱与场景组合；
 - `personality_models.yaml`、`birth_profile.yaml`：人格模型和未启用的象征资料；
+- `midterm_psychology.yaml`：大学适应、现实表达和独立生活的中期心理；
+- `goals.yaml`：技术成长、独立生活、表达整合、关系边界和身份揭晓目标；
 - `memory/`：时间线、地标、成长主题、未决事实和授权偏好；
 - `examples/dialogue.md`与`tests/cases.yaml`：表达校准和语义回归用例；
 - `SOURCE_CLEANING.md`：来源采用、降级和删除证据。

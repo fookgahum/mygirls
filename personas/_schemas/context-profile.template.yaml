@@ -1,0 +1,23 @@
+schema_version: 1
+persona_id: ""
+policy_ref: ../_shared/runtime-context-policy.yaml
+
+context_units:
+  - unit_id: ""
+    source: ""
+    select: []
+    tier: conditional
+    priority: 50
+    max_tokens: 1000
+    activation:
+      always: false
+      modes: []
+      channels: []
+      participant_any: []
+      topic_any: []
+    fallback_summary: ""
+
+governance:
+  full_directory_load: denied
+  selected_keys_must_exist: true
+  pinned_overflow_is_error: true

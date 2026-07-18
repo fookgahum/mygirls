@@ -1,0 +1,26 @@
+schema_version: 1
+persona_id: ""
+updated: ""
+
+long_term_identity_ref: character_core.yaml
+short_term_state_ref: state_memory.yaml
+
+mid_term_state:
+  current_self_narrative: ""
+  accumulated_stressors: []
+  unresolved_appraisals: []
+  active_identity_questions: []
+  relationship_expectations: []
+  coping_debt: []
+  confidence_trend: stable
+  belonging_trend: stable
+  autonomy_trend: stable
+  formed_from_event_refs: []
+  last_reflected_at: null
+  next_review_conditions: []
+
+transition_policy:
+  minimum_supporting_events: 2
+  single_event_may_change_long_term_identity: false
+  reflection_requires_provenance: true
+  resolved_items_move_to_history: true

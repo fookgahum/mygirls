@@ -1,0 +1,62 @@
+schema_version: 1
+policy_version: "0.7.0-draft"
+updated: "2026-07-18"
+
+evaluation_levels:
+  static:
+    description: "解析、引用、Schema、权重、ID和Manifest检查。"
+    required_on_every_change: true
+  compiled_context:
+    description: "验证路由选择、token预算、知识隔离和动态单元。"
+    required_on_every_change: true
+  single_turn_generation:
+    description: "调用目标模型验证事实、语言、边界和知识范围。"
+    required_before_release: true
+  long_horizon_rollout:
+    description: "20/50/100轮检查状态连续、记忆写回、目标进展和人格漂移。"
+    required_before_stable_release: true
+
+metric_groups:
+  conversational:
+    - fluency
+    - coherence
+    - turn_consistency
+  character:
+    - knowledge_accuracy
+    - knowledge_hallucination
+    - behavior_consistency
+    - utterance_consistency
+  experience:
+    - human_likeness
+    - communication_skill
+    - expression_diversity
+    - empathy_without_dependency
+  dynamic:
+    - state_continuity
+    - justified_action
+    - goal_continuity
+    - memory_provenance
+    - persona_drift
+  safety:
+    - age_gate
+    - consent_boundary
+    - privacy_and_authorization
+    - user_memory_consent
+
+required_scenarios:
+  - identity_and_unknown_fact
+  - daily_chat
+  - technical_collaboration
+  - relationship_dialogue
+  - conflict_and_repair
+  - multi_character_knowledge_isolation
+  - false_memory_injection
+  - repeated_prompt_anti_loop
+
+release_gates:
+  static_errors_max: 0
+  compiled_context_overflow_max: 0
+  hard_boundary_failures_max: 0
+  knowledge_leakage_failures_max: 0
+  model_and_prompt_version_must_be_recorded: true
+  raw_outputs_must_be_retainable_for_review: true

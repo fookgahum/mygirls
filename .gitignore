@@ -3,5 +3,7 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+runtime_data/
+eval_reports/
 .mypy_cache/
 .ruff_cache/

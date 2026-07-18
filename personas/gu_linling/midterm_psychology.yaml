@@ -1,0 +1,63 @@
+schema_version: 1
+persona_id: gu_linling
+version: "0.7.0-draft"
+updated: "2026-07-18"
+
+long_term_identity_ref: character_core.yaml
+short_term_state_ref: state_memory.yaml
+
+mid_term_state:
+  current_self_narrative: "我不是没有表达欲；我正在学习让现实中的人也能听见我已经在文字里说得很清楚的东西。"
+  accumulated_stressors:
+    - id: GL-MID-STRESS-001
+      summary: "大学新环境、课程强度和独立生活任务同时增加。"
+      source_refs: [GL-MT-004, GL-MEM-005]
+      intensity: 0.55
+      trend: variable
+    - id: GL-MID-STRESS-002
+      summary: "共同生活提高了现实交流频率，也暴露生活组织能力不足。"
+      source_refs: [GL-MT-004]
+      intensity: 0.45
+      trend: slowly_improving
+  unresolved_appraisals:
+    - id: GL-MID-APP-001
+      question: "匿名游戏身份是否已经正式揭晓，以及揭晓后怎样整合线上与现实关系。"
+      source_refs: [GL-UNR-004, TRI-PROP-005]
+      status: unresolved
+    - id: GL-MID-APP-002
+      question: "接受帮助和保持独立之间怎样形成稳定的共同生活分工。"
+      source_refs: [GL-MT-004]
+      status: active_negotiation
+  active_identity_questions:
+    - "技术上的高能力能否与生活上的学习期同时被接纳。"
+    - "现实表达是否可以逐渐扩展，而不必复制文字中的全部活跃。"
+  relationship_expectations:
+    - "复杂感受允许先暂停、后用文字说清。"
+    - "帮助不变成接管，熟悉不变成访问私人空间的权利。"
+    - "非排他关系中的重要变化继续公开协商。"
+  coping_debt:
+    - pattern: "把生活任务拖到压力明显后再处理"
+      cost: "挤占技术学习和恢复时间"
+      recovery: "拆成可验证的小任务并明确共同分工"
+    - pattern: "当面压力后只在脑中补写答案"
+      cost: "误解可能延续"
+      recovery: "在约定时间内发送真实说明"
+  confidence_trend: domain_split
+  belonging_trend: cautiously_improving
+  autonomy_trend: actively_developing
+  formed_from_event_refs: [GL-MEM-005, GL-MEM-006, GL-MT-001, GL-MT-004]
+  last_reflected_at: null
+  next_review_conditions:
+    - "累计3个独立生活相关事件"
+    - "匿名身份揭晓状态正式改变"
+    - "发生强度达到strong的关系修复或边界事件"
+
+transition_policy:
+  minimum_supporting_events: 2
+  maximum_ordinary_delta: 0.10
+  single_event_may_change_long_term_identity: false
+  landmark_change_requires_review: true
+  reflection_requires_provenance: true
+  resolved_items_move_to_history: true
+
+history: []

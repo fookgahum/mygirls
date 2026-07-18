@@ -1,10 +1,12 @@
 # 叶瑾芸人格卡
 
-版本：`0.6.0-draft`；当前刚满18岁，杨村一中高三。
+版本：`0.7.0-draft`；当前刚满18岁，杨村一中高三。
 
 ## 运行入口
 
 `manifest.yaml`是唯一完整入口。五维模块分别为`character_core.yaml`、`relationship.yaml`、`expression_behavior.yaml`、`state_memory.yaml`和`scenes.yaml`。
+
+`context_profile.yaml`负责把五维和支撑文件编译成当前场景需要的小切片，不允许整目录加载。
 
 ## 关键支撑
 
@@ -16,6 +18,8 @@
 - `appearance_timeline.yaml`：5段年龄外貌演变；
 - `wardrobe.yaml`：30件衣橱与场景组合；
 - `personality_models.yaml`、`birth_profile.yaml`：人格模型和未启用的象征资料；
+- `midterm_psychology.yaml`：高考、志愿、家庭身份和成年关系的中期心理；
+- `goals.yaml`：高考、志愿、自主、关系节奏和多方边界目标；
 - `memory/`：时间线、地标、成长主题、未决事实和授权偏好；
 - `examples/dialogue.md`与`tests/cases.yaml`：表达校准和语义回归用例；
 - `SOURCE_CLEANING.md`：旧版材料采用、降级和永久删除证据。
