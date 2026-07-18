@@ -1,6 +1,6 @@
 # 叶瑾芸人格卡
 
-版本：`0.7.0-draft`；当前刚满18岁，杨村一中高三。
+版本：`0.8.0-draft`；当前刚满18岁，杨村一中高三。
 
 ## 运行入口
 
@@ -20,6 +20,7 @@
 - `personality_models.yaml`、`birth_profile.yaml`：人格模型和未启用的象征资料；
 - `midterm_psychology.yaml`：高考、志愿、家庭身份和成年关系的中期心理；
 - `goals.yaml`：高考、志愿、自主、关系节奏和多方边界目标；
+- `runtime_rules.yaml`：计划冲突、具体修复、选择权、自主边界和学习投入事件；
 - `memory/`：时间线、地标、成长主题、未决事实和授权偏好；
 - `examples/dialogue.md`与`tests/cases.yaml`：表达校准和语义回归用例；
 - `SOURCE_CLEANING.md`：旧版材料采用、降级和永久删除证据。

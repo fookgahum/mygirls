@@ -213,6 +213,7 @@ class ContextCompiler:
         active_goal: Mapping[str, Any] | None = None,
         retrieved_memories: list[Mapping[str, Any]] | None = None,
         epistemic_facts: list[Mapping[str, Any]] | None = None,
+        runtime_variables: Mapping[str, Any] | None = None,
     ) -> PromptBundle:
         profile_path = self.personas_root / request.persona_id / "context_profile.yaml"
         profile = load_yaml(profile_path)
@@ -244,6 +245,7 @@ class ContextCompiler:
             "active_goal": active_goal,
             "retrieved_memories": retrieved_memories,
             "epistemic_facts": epistemic_facts,
+            "runtime_variables": runtime_variables,
         }
         dynamic_index = len(candidates) + len(profile.get("context_units", []))
         for name, value in dynamic_values.items():

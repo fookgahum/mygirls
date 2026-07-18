@@ -83,6 +83,27 @@ class StateManager:
                 "new_value": node["value"],
             }
 
+        emotion = event.get("primary_emotion")
+        if emotion is not None:
+            if not isinstance(emotion, Mapping) or not emotion.get("label"):
+                raise PersonaConfigError("primary_emotion requires a label")
+            old_emotion = copy.deepcopy(current.get("primary_emotion", {}))
+            requested_intensity = float(emotion.get("intensity", 20))
+            new_emotion = {
+                "label": str(emotion["label"]),
+                "intensity": max(0.0, min(100.0, requested_intensity)),
+                "target": str(emotion.get("target", "current_event")),
+                "cause_event_ref": str(event.get("event_id", "runtime-event")),
+                "runtime_must_replace_when_scene_provides_evidence": True,
+            }
+            if float(new_emotion["intensity"]).is_integer():
+                new_emotion["intensity"] = int(new_emotion["intensity"])
+            current["primary_emotion"] = new_emotion
+            changes["primary_emotion"] = {
+                "old_value": old_emotion,
+                "new_value": copy.deepcopy(new_emotion),
+            }
+
         event_id = str(event.get("event_id", "runtime-event"))
         metadata = current.setdefault("state_metadata", {})
         refs = metadata.setdefault("source_event_refs", [])
@@ -107,7 +128,8 @@ class StateManager:
         if not 0.0 <= rate <= 1.0:
             raise ValueError("Decay rate must be between 0 and 1")
         result = copy.deepcopy(state)
-        for node in result.get("current_state", {}).values():
+        current = result.get("current_state", {})
+        for node in current.values():
             if not isinstance(node, dict) or not isinstance(node.get("value"), (int, float)):
                 continue
             decay = str(node.get("decay", ""))
@@ -120,6 +142,24 @@ class StateManager:
             value = float(node["value"])
             next_value = value + (baseline - value) * rate
             node["value"] = round(next_value, 3)
+        emotion = current.get("primary_emotion")
+        if isinstance(emotion, dict) and isinstance(emotion.get("intensity"), (int, float)):
+            intensity = float(emotion["intensity"])
+            emotion["intensity"] = round(max(0.0, intensity * (1.0 - rate)), 3)
+            if emotion["intensity"] < 10:
+                persona_id = str(result.get("persona_id", ""))
+                baseline_emotion = {}
+                if persona_id:
+                    baseline_emotion = load_yaml(
+                        self.personas_root / persona_id / "state_memory.yaml"
+                    ).get("current_state_defaults", {}).get("primary_emotion", {})
+                emotion.update(
+                    {
+                        "label": baseline_emotion.get("label", "neutral_calm"),
+                        "target": baseline_emotion.get("target", "none"),
+                        "cause_event_ref": "decay",
+                    }
+                )
         return result
 
     @staticmethod

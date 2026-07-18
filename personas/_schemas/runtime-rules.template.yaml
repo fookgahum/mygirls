@@ -1,0 +1,36 @@
+schema_version: 1
+persona_id: "{{persona_id}}"
+version: "0.8.0-template"
+policy_ref: ../_shared/runtime-interaction-policy.yaml
+updated: "{{date}}"
+
+variables:
+  - name: turn_count
+    scope: session
+    type: integer
+    default: 0
+    min: 0
+    max: 100000
+    frontend_visible: true
+
+semantic_event_catalog:
+  - event_type: example_event
+    description: "只描述可从对话证据中识别的语义事件。"
+
+event_rules:
+  - rule_id: "{{PREFIX}}-RULE-EXAMPLE"
+    priority: 50
+    when:
+      event_type: example_event
+    actions:
+      - type: adjust_state
+        strength: ordinary
+        interpretation: "人物对事件的主观评价。"
+        deltas: {stress: 1}
+        primary_emotion: {label: attentive, intensity: 30, target: current_event}
+
+governance:
+  arbitrary_code_actions: denied
+  variables_never_imply_consent: true
+  raw_user_text_requires_memory_approval: true
+  authored_identity_is_immutable: true

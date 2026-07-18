@@ -113,3 +113,44 @@ class GoalManager:
 
     def snapshot(self) -> dict[str, Any]:
         return {"persona_id": self.persona_id, "goals": copy.deepcopy(self.goals)}
+
+    def runtime_snapshot(self) -> dict[str, Any]:
+        return {
+            "persona_id": self.persona_id,
+            "goals": [
+                {
+                    "goal_id": goal["goal_id"],
+                    "status": goal.get("status"),
+                    "progress": goal.get("progress"),
+                    "updated_at": goal.get("updated_at"),
+                    "runtime_history": copy.deepcopy(goal.get("runtime_history", [])),
+                }
+                for goal in self.goals
+            ],
+        }
+
+    def restore_runtime(self, snapshot: Mapping[str, Any]) -> None:
+        if snapshot.get("persona_id") != self.persona_id:
+            raise PersonaConfigError("Goal runtime snapshot persona mismatch")
+        saved = {
+            str(item.get("goal_id")): item
+            for item in snapshot.get("goals", [])
+            if isinstance(item, Mapping)
+        }
+        declared = {str(goal.get("goal_id")) for goal in self.goals}
+        unknown = set(saved) - declared
+        if unknown:
+            raise PersonaConfigError(f"Unknown goals in runtime snapshot: {sorted(unknown)}")
+        allowed_statuses = {"dormant", "active", "blocked", "completed", "abandoned"}
+        for goal in self.goals:
+            runtime = saved.get(str(goal.get("goal_id")))
+            if runtime is None:
+                continue
+            status = str(runtime.get("status", goal.get("status")))
+            if status not in allowed_statuses:
+                raise PersonaConfigError(f"Invalid restored goal status: {status}")
+            progress = float(runtime.get("progress", goal.get("progress", 0.0)))
+            goal["status"] = status
+            goal["progress"] = round(max(0.0, min(1.0, progress)), 4)
+            goal["updated_at"] = runtime.get("updated_at")
+            goal["runtime_history"] = copy.deepcopy(runtime.get("runtime_history", []))

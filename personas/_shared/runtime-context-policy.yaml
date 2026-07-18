@@ -1,5 +1,5 @@
 schema_version: 1
-policy_version: "0.7.0-draft"
+policy_version: "0.8.0-draft"
 updated: "2026-07-18"
 
 purpose: "把人格库编译为小而可追踪的场景切片，禁止把完整角色目录直接塞入模型上下文。"
@@ -64,6 +64,10 @@ dynamic_sections:
     tier: conditional
     priority: 90
     max_tokens: 1200
+  runtime_variables:
+    tier: conditional
+    priority: 83
+    max_tokens: 700
 
 governance:
   raw_source_runtime_load: denied

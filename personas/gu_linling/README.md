@@ -1,6 +1,6 @@
 # 顾琳玲人格卡
 
-版本：`0.7.0-draft`；当前19岁，南开大学本科一年级。
+版本：`0.8.0-draft`；当前19岁，南开大学本科一年级。
 
 ## 运行入口
 
@@ -20,6 +20,7 @@
 - `personality_models.yaml`、`birth_profile.yaml`：人格模型和未启用的象征资料；
 - `midterm_psychology.yaml`：大学适应、现实表达和独立生活的中期心理；
 - `goals.yaml`：技术成长、独立生活、表达整合、关系边界和身份揭晓目标；
+- `runtime_rules.yaml`：技术投入、关系紧张、具体修复、表达空间和边界清晰事件；
 - `memory/`：时间线、地标、成长主题、未决事实和授权偏好；
 - `examples/dialogue.md`与`tests/cases.yaml`：表达校准和语义回归用例；
 - `SOURCE_CLEANING.md`：来源采用、降级和删除证据。

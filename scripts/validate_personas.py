@@ -12,7 +12,17 @@ import yaml
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PERSONAS_ROOT = REPO_ROOT / "personas"
 PERSONA_IDS = ("gu_linling", "ye_jinyun")
-EXPECTED_PERSONA_VERSION = "0.7.0-draft"
+EXPECTED_PERSONA_VERSION = "0.8.0-draft"
+ALLOWED_RUNTIME_ACTIONS = {
+    "adjust_state",
+    "emit",
+    "increment_variable",
+    "progress_goal",
+    "propose_memory",
+    "set_variable",
+}
+ALLOWED_VARIABLE_SCOPES = {"session", "persona", "shared"}
+ALLOWED_VARIABLE_TYPES = {"boolean", "integer", "number", "string", "list", "object"}
 DEFINITION_ID_KEYS = {
     "candidate_id",
     "chain_id",
@@ -102,6 +112,7 @@ class Validator:
                 "wardrobe",
                 "tests",
                 "rollouts",
+                "runtime_rules",
                 "context_profile",
                 "midterm_psychology",
                 "goals",
@@ -124,6 +135,7 @@ class Validator:
                 "expression_behavior.yaml",
                 "scenes.yaml",
                 "context_profile.yaml",
+                "runtime_rules.yaml",
                 "epistemic_ledger",
             }
             if not required_loads <= load_order:
@@ -222,6 +234,152 @@ class Validator:
         if reserved != int(budget.get("model_context_tokens", -1)):
             self.fail("Runtime context budget does not balance")
 
+    def validate_interaction_runtime(self) -> None:
+        shared_policy = self.data.get(
+            PERSONAS_ROOT / "_shared" / "runtime-interaction-policy.yaml", {}
+        )
+        continuity = shared_policy.get("continuity", {})
+        expected_continuity = {
+            "state_scope": "persona",
+            "goal_scope": "persona",
+            "memory_scope": "persona",
+            "raw_message_scope": "session",
+            "consent_scope": "session",
+            "new_session_inherits_consent": False,
+        }
+        if any(
+            continuity.get(key) != expected
+            for key, expected in expected_continuity.items()
+        ):
+            self.fail(
+                "Runtime continuity must preserve persona state/goals/memory while "
+                "isolating raw messages and consent by session"
+            )
+        if shared_policy.get("event_bus", {}).get("arbitrary_code_execution") != "denied":
+            self.fail("Runtime interaction policy must deny arbitrary code")
+        protected = set(
+            shared_policy.get("protected_concepts", {}).get(
+                "may_not_be_derived_from_variables", []
+            )
+        )
+        if not {"consent", "permission", "authorization"} <= protected:
+            self.fail("Runtime interaction policy is missing protected concepts")
+
+        all_rule_ids: list[str] = []
+        for persona_id in PERSONA_IDS:
+            base = PERSONAS_ROOT / persona_id
+            document = self.data.get(base / "runtime_rules.yaml", {})
+            if document.get("persona_id") != persona_id:
+                self.fail(f"Runtime rule persona mismatch: {persona_id}")
+                continue
+            variables = document.get("variables", [])
+            variable_names: list[str] = []
+            for variable in variables:
+                name = str(variable.get("name", ""))
+                variable_names.append(name)
+                if not re.fullmatch(r"[a-z][a-z0-9_]{1,63}", name):
+                    self.fail(f"Invalid runtime variable name: {persona_id}/{name}")
+                if name.startswith(("consent", "permission", "authorization")):
+                    self.fail(f"Protected runtime variable: {persona_id}/{name}")
+                if variable.get("scope") not in ALLOWED_VARIABLE_SCOPES:
+                    self.fail(f"Invalid variable scope: {persona_id}/{name}")
+                if variable.get("type") not in ALLOWED_VARIABLE_TYPES:
+                    self.fail(f"Invalid variable type: {persona_id}/{name}")
+                if "default" not in variable:
+                    self.fail(f"Variable has no default: {persona_id}/{name}")
+            duplicates = [
+                value
+                for value, count in collections.Counter(variable_names).items()
+                if count > 1
+            ]
+            if duplicates:
+                self.fail(f"Duplicate runtime variables for {persona_id}: {duplicates}")
+
+            catalog = document.get("semantic_event_catalog", [])
+            declared_events = [str(item.get("event_type", "")) for item in catalog]
+            duplicate_events = [
+                value
+                for value, count in collections.Counter(declared_events).items()
+                if count > 1
+            ]
+            if not catalog or duplicate_events:
+                self.fail(
+                    f"Invalid semantic event catalog for {persona_id}: {duplicate_events}"
+                )
+            goal_ids = {
+                str(goal.get("goal_id"))
+                for goal in self.data[base / "goals.yaml"].get("goals", [])
+            }
+            state_axes = set(
+                self.data[base / "state_memory.yaml"]
+                .get("current_state_defaults", {})
+                .keys()
+            )
+            rules = document.get("event_rules", [])
+            if not rules:
+                self.fail(f"Runtime rules are empty: {persona_id}")
+            emitted_events: set[str] = set()
+            handled_events: set[str] = set()
+            for rule in rules:
+                rule_id = str(rule.get("rule_id", ""))
+                all_rule_ids.append(rule_id)
+                if not rule_id or not isinstance(rule.get("when"), dict):
+                    self.fail(f"Incomplete runtime rule: {persona_id}/{rule_id}")
+                handled_events.add(str(rule.get("when", {}).get("event_type", "")))
+                actions = rule.get("actions", [])
+                if not actions:
+                    self.fail(f"Runtime rule has no actions: {rule_id}")
+                for action in actions:
+                    action_type = action.get("type")
+                    if action_type not in ALLOWED_RUNTIME_ACTIONS:
+                        self.fail(f"Unsupported runtime action: {rule_id}/{action_type}")
+                        continue
+                    if action_type in {"set_variable", "increment_variable"}:
+                        if action.get("name") not in variable_names:
+                            self.fail(
+                                f"Rule references undeclared variable: {rule_id}/{action.get('name')}"
+                            )
+                    elif action_type == "progress_goal":
+                        if action.get("target_goal_id") not in goal_ids:
+                            self.fail(
+                                f"Rule references unknown goal: {rule_id}/{action.get('target_goal_id')}"
+                            )
+                    elif action_type == "adjust_state":
+                        unknown_axes = set(action.get("deltas", {})) - state_axes
+                        if unknown_axes:
+                            self.fail(
+                                f"Rule references unknown state axes: {rule_id}/{sorted(unknown_axes)}"
+                            )
+                        if "consent" in action.get("deltas", {}):
+                            self.fail(f"Rule attempts to change consent: {rule_id}")
+                    elif action_type == "emit":
+                        emitted_events.add(str(action.get("event_type", "")))
+                    elif action_type == "propose_memory":
+                        requires_approval = bool(action.get("requires_user_approval"))
+                        auto_commit = bool(action.get("auto_commit"))
+                        if action.get("summary_from") == "text" and not requires_approval:
+                            self.fail(f"Raw text memory lacks approval: {rule_id}")
+                        if requires_approval and auto_commit:
+                            self.fail(f"Approval memory cannot auto-commit: {rule_id}")
+            undeclared_emits = emitted_events - set(declared_events)
+            if undeclared_emits:
+                self.fail(
+                    f"Rules emit undeclared semantic events for {persona_id}: {sorted(undeclared_emits)}"
+                )
+            unhandled_catalog = set(declared_events) - handled_events
+            if unhandled_catalog:
+                self.fail(
+                    f"Semantic events have no handler for {persona_id}: {sorted(unhandled_catalog)}"
+                )
+
+        duplicate_rule_ids = [
+            value
+            for value, count in collections.Counter(all_rule_ids).items()
+            if count > 1
+        ]
+        if duplicate_rule_ids:
+            self.fail(f"Duplicate runtime rule IDs: {duplicate_rule_ids}")
+
     def validate_scene_weights(self) -> None:
         for persona_id in PERSONA_IDS:
             path = PERSONAS_ROOT / persona_id / "scenes.yaml"
@@ -317,6 +475,7 @@ class Validator:
             "DYNAMIC-ACTIVE_GOAL",
             "DYNAMIC-RETRIEVED_MEMORIES",
             "DYNAMIC-EPISTEMIC_FACTS",
+            "DYNAMIC-RUNTIME_VARIABLES",
         }
         for persona_id in PERSONA_IDS:
             path = PERSONAS_ROOT / persona_id / "tests" / "cases.yaml"
@@ -424,6 +583,7 @@ class Validator:
             self.validate_tests()
             self.validate_audits()
             self.validate_runtime_foundation()
+            self.validate_interaction_runtime()
 
         if self.errors:
             print(f"FAIL: {len(self.errors)} validation error(s)")

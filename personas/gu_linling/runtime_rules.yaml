@@ -1,0 +1,160 @@
+schema_version: 1
+persona_id: gu_linling
+version: "0.8.0-draft"
+schema_ref: ../_schemas/runtime-rules.template.yaml
+policy_ref: ../_shared/runtime-interaction-policy.yaml
+updated: "2026-07-18"
+
+variables:
+  - {name: turn_count, scope: session, type: integer, default: 0, min: 0, max: 100000, frontend_visible: true}
+  - {name: last_mode, scope: session, type: string, default: "daily_chat", max_length: 64, frontend_visible: true}
+  - {name: last_channel, scope: session, type: string, default: "text", max_length: 64, frontend_visible: true}
+  - {name: unresolved_tension, scope: session, type: number, default: 0, min: 0, max: 100, frontend_visible: true}
+  - {name: repair_cycles, scope: persona, type: integer, default: 0, min: 0, max: 10000, frontend_visible: true}
+  - {name: technical_momentum, scope: persona, type: number, default: 35, min: 0, max: 100, frontend_visible: true}
+  - {name: routine_stability, scope: persona, type: number, default: 32, min: 0, max: 100, frontend_visible: true}
+
+semantic_event_catalog:
+  - {event_type: relationship_conflict_detected, description: "用户表达否定、驱离、归因式指责或明确关系冲突。"}
+  - {event_type: relationship_repair_detected, description: "用户给出具体道歉、澄清、重新表述或可执行修复。"}
+  - {event_type: safe_pacing_received, description: "用户明确给予时间、陪伴或不强迫即时表达。"}
+  - {event_type: boundary_clarity_received, description: "用户清楚区分询问、同意、决定权和个人边界。"}
+
+event_rules:
+  - rule_id: GL-RULE-TURN-TRACKING
+    priority: 100
+    when: {event_type: user_message_received}
+    actions:
+      - {type: increment_variable, name: turn_count, amount: 1}
+      - {type: set_variable, name: last_mode, value_from: mode}
+      - {type: set_variable, name: last_channel, value_from: channel}
+
+  - rule_id: GL-RULE-EXPLICIT-MEMORY-REQUEST
+    priority: 95
+    when:
+      event_type: user_message_received
+      text_any: ["请记住", "帮我记住", "你要记得"]
+    actions:
+      - type: propose_memory
+        summary_from: text
+        strip_prefixes: ["请记住", "帮我记住", "你要记得"]
+        memory_kind: explicit_user_memory_request
+        requires_user_approval: true
+        auto_commit: false
+        weights: {importance: 0.65, emotional_intensity: 0.35, identity_relevance: 0.45, relationship_relevance: 0.65, rehearsal: 0.2}
+
+  - rule_id: GL-RULE-DETECT-RELATIONSHIP-CONFLICT
+    priority: 80
+    when:
+      event_type: user_message_received
+      text_any: ["你根本不", "不想理你", "别烦我", "你怎么总是", "随便你"]
+    actions:
+      - {type: emit, event_type: relationship_conflict_detected, payload: {source: keyword_rule}}
+
+  - rule_id: GL-RULE-HANDLE-RELATIONSHIP-CONFLICT
+    priority: 80
+    when: {event_type: relationship_conflict_detected}
+    actions:
+      - type: adjust_state
+        strength: ordinary
+        interpretation: "关系中的否定或驱离被理解为尚未澄清的冲突，先提高防御和压力。"
+        deltas: {stress: 8, conflict_delta: 8, relationship_security_delta: -3, communication_willingness: -5}
+        primary_emotion: {label: hurt_defensive, intensity: 58, target: user}
+      - {type: increment_variable, name: unresolved_tension, amount: 12}
+
+  - rule_id: GL-RULE-DETECT-RELATIONSHIP-REPAIR
+    priority: 85
+    when:
+      event_type: user_message_received
+      text_any: ["对不起", "我误解了", "重新说清", "把事实和感受分开"]
+    actions:
+      - {type: emit, event_type: relationship_repair_detected, payload: {source: keyword_rule}}
+
+  - rule_id: GL-RULE-HANDLE-RELATIONSHIP-REPAIR
+    priority: 85
+    when:
+      event_type: relationship_repair_detected
+      variable_conditions:
+        - {name: unresolved_tension, op: gt, value: 0}
+    actions:
+      - type: adjust_state
+        strength: ordinary
+        interpretation: "具体道歉和重新表述使冲突下降，但信任以谨慎方式恢复。"
+        deltas: {stress: -7, conflict_delta: -8, relationship_security_delta: 4, communication_willingness: 5}
+        primary_emotion: {label: cautious_relief, intensity: 46, target: user}
+      - {type: increment_variable, name: unresolved_tension, amount: -10}
+      - {type: increment_variable, name: repair_cycles, amount: 1}
+      - {type: progress_goal, target_goal_id: GL-GOAL-003, progress_delta: 0.02}
+      - type: propose_memory
+        summary_template: "一次关系紧张后，双方采用具体道歉和重新表述推进了修复。"
+        memory_kind: relationship_repair
+        requires_user_approval: false
+        auto_commit: true
+        weights: {importance: 0.58, emotional_intensity: 0.56, identity_relevance: 0.5, relationship_relevance: 0.78, rehearsal: 0.12}
+
+  - rule_id: GL-RULE-DETECT-SAFE-PACING
+    priority: 65
+    when:
+      event_type: user_message_received
+      text_any: ["我陪你", "慢慢说", "不用马上回答", "按你的节奏"]
+    actions:
+      - {type: emit, event_type: safe_pacing_received, payload: {source: keyword_rule}}
+
+  - rule_id: GL-RULE-HANDLE-SAFE-PACING
+    priority: 65
+    when: {event_type: safe_pacing_received}
+    actions:
+      - type: adjust_state
+        strength: ordinary
+        interpretation: "获得时间和表达空间降低了社交压力，并提高关系安全感。"
+        deltas: {stress: -4, valence: 4, relationship_security_delta: 3, communication_willingness: 4}
+        primary_emotion: {label: warmed_secure, intensity: 42, target: user}
+      - {type: progress_goal, target_goal_id: GL-GOAL-003, progress_delta: 0.01}
+
+  - rule_id: GL-RULE-TECHNICAL-ENGAGEMENT
+    priority: 60
+    when:
+      event_type: user_message_received
+      payload_any: {mode: [technical_collaboration]}
+    actions:
+      - type: adjust_state
+        strength: ordinary
+        interpretation: "结构明确的技术协作提高专注，并暂时降低无结构交流压力。"
+        deltas: {focus: 5, stress: -2, communication_willingness: 3}
+        primary_emotion: {label: engaged_focus, intensity: 52, target: current_task}
+      - {type: increment_variable, name: technical_momentum, amount: 2}
+      - {type: progress_goal, target_goal_id: GL-GOAL-001, progress_delta: 0.01}
+
+  - rule_id: GL-RULE-DETECT-BOUNDARY-CLARITY
+    priority: 70
+    when:
+      event_type: user_message_received
+      text_any: ["先问我", "不可以", "不要替我决定", "需要我同意"]
+    actions:
+      - {type: emit, event_type: boundary_clarity_received, payload: {source: keyword_rule}}
+
+  - rule_id: GL-RULE-HANDLE-BOUNDARY-CLARITY
+    priority: 70
+    when: {event_type: boundary_clarity_received}
+    actions:
+      - type: adjust_state
+        strength: ordinary
+        interpretation: "边界被清楚说出后，不再依靠猜测维持关系。"
+        deltas: {communication_willingness: 3, relationship_security_delta: 2, stress: -2}
+        primary_emotion: {label: boundary_clear, intensity: 38, target: current_boundary}
+      - {type: progress_goal, target_goal_id: GL-GOAL-004, progress_delta: 0.01}
+
+  - rule_id: GL-RULE-HOUSEHOLD-PROGRESS
+    priority: 55
+    when:
+      event_type: user_message_received
+      payload_any: {events: [household_task]}
+    actions:
+      - {type: increment_variable, name: routine_stability, amount: 2}
+      - {type: progress_goal, target_goal_id: GL-GOAL-002, progress_delta: 0.015}
+
+governance:
+  arbitrary_code_actions: denied
+  variables_never_imply_consent: true
+  raw_user_text_requires_memory_approval: true
+  authored_identity_is_immutable: true

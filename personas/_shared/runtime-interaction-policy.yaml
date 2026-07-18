@@ -1,0 +1,78 @@
+schema_version: 1
+policy_version: "0.8.0-draft"
+updated: "2026-07-18"
+
+purpose: "把真实聊天转换为可审计事件，再由白名单规则更新状态、目标、变量和记忆候选。"
+
+event_bus:
+  in_memory_history_max: 1000
+  persisted_history_max: 2000
+  max_rule_recursion_depth: 6
+  arbitrary_code_execution: denied
+  subscriber_failures_propagate: true
+
+conversation:
+  model_history_messages_max: 40
+  raw_messages_are_session_records_not_long_term_memory: true
+  assistant_output_cannot_directly_change_consent: true
+  failed_generation_must_emit_event: true
+
+continuity:
+  state_scope: persona
+  goal_scope: persona
+  memory_scope: persona
+  raw_message_scope: session
+  consent_scope: session
+  new_session_inherits_consent: false
+
+state_decay:
+  model: exponential_half_life
+  default_half_life_hours: 12
+  minimum_elapsed_hours: 0.05
+  maximum_elapsed_hours: 720
+  long_term_personality_is_not_decayed_here: true
+
+memory_candidates:
+  summary_max_chars: 240
+  raw_chat_is_not_automatically_long_term_memory: true
+  user_profile_requires_explicit_approval: true
+  safe_character_experience_may_auto_commit: true
+  prohibited_categories:
+    - credentials
+    - precise_address
+    - private_identity_documents
+    - financial_secrets
+    - third_party_intimate_information
+  every_record_requires:
+    - source_event
+    - source_message_ids
+    - known_by
+    - confidence
+    - status
+
+protected_concepts:
+  may_not_be_derived_from_variables:
+    - consent
+    - permission
+    - authorization
+    - guardianship
+  may_not_be_changed_by_rules:
+    - authored_age
+    - authored_identity
+    - world_truth
+    - long_term_relationship_baseline
+
+frontend_contract:
+  transport: subscriber_defined
+  event_payloads_are_json_serializable: true
+  required_event_types:
+    - user_message_received
+    - variable_changed
+    - state_changed
+    - goal_changed
+    - memory_candidate_created
+    - memory_committed
+    - turn_prepared
+    - assistant_message_generated
+    - turn_completed
+    - turn_failed

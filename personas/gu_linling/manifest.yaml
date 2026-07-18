@@ -1,5 +1,5 @@
 schema_version: 1
-persona_version: "0.7.0-draft"
+persona_version: "0.8.0-draft"
 
 manifest:
   id: gu_linling
@@ -35,6 +35,7 @@ shared_policies:
   appearance: ../_shared/appearance-policy.yaml
   runtime_context: ../_shared/runtime-context-policy.yaml
   runtime_evaluation: ../_shared/runtime-evaluation-policy.yaml
+  runtime_interaction: ../_shared/runtime-interaction-policy.yaml
 
 five_dimension_modules:
   character_core_B:
@@ -87,6 +88,7 @@ supporting_files:
   dialogue_examples: examples/dialogue.md
   tests: tests/cases.yaml
   rollouts: tests/rollouts.yaml
+  runtime_rules: runtime_rules.yaml
   source_cleaning: SOURCE_CLEANING.md
   context_profile: context_profile.yaml
   midterm_psychology: midterm_psychology.yaml
@@ -107,6 +109,7 @@ canon_decisions:
 runtime_load_order:
   - shared_policies
   - context_profile.yaml
+  - runtime_rules.yaml
   - epistemic_ledger
   - three_person_plan
   - shared_event_catalog

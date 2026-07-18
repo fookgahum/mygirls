@@ -1,0 +1,30 @@
+schema_version: 1
+persona_id: "{{persona_id}}"
+session_id: "{{session_id}}"
+created_at: "{{timestamp}}"
+updated_at: "{{timestamp}}"
+last_turn_at: null
+
+state:
+  persona_id: "{{persona_id}}"
+  current_state: {}
+  mid_term_state: {}
+  consent:
+    explicitly_given: false
+    withdrawn: false
+    scope: null
+    expires_at_scene_end: true
+    derived_from_scores: false
+  journal: []
+
+goal_state:
+  persona_id: "{{persona_id}}"
+  goals: []
+
+variables: {}
+messages: []
+events: []
+memory_candidates: []
+
+# 人格跨会话连续体另存于 runtime_data/personas/{{persona_id}}/continuity.json；
+# 其中状态、目标和记忆跨会话，consent始终在新会话中重置。

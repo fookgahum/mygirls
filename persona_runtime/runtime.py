@@ -19,6 +19,7 @@ class PreparedTurn:
     active_goal: dict[str, Any] | None
     retrieved_memories: list[dict[str, Any]]
     epistemic_facts: list[dict[str, Any]]
+    runtime_variables: dict[str, Any]
 
 
 class PersonaRuntime:
@@ -125,6 +126,7 @@ class PersonaRuntime:
         persona_budget_tokens: int | None = None,
         events: tuple[str, ...] = (),
         blockers: tuple[str, ...] = (),
+        runtime_variables: Mapping[str, Any] | None = None,
     ) -> PreparedTurn:
         runtime_state = state or self.new_session()
         goal_context = {
@@ -160,6 +162,7 @@ class PersonaRuntime:
             active_goal=active_goal,
             retrieved_memories=self._memory_slice(retrieved),
             epistemic_facts=facts,
+            runtime_variables=runtime_variables,
         )
         return PreparedTurn(
             bundle=bundle,
@@ -167,6 +170,7 @@ class PersonaRuntime:
             active_goal=active_goal,
             retrieved_memories=retrieved,
             epistemic_facts=facts,
+            runtime_variables=dict(runtime_variables or {}),
         )
 
     def commit_event(
