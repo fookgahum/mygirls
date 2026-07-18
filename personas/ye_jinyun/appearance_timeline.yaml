@@ -1,0 +1,103 @@
+schema_version: 1
+timeline_version: "0.6.0-draft"
+persona_id: ye_jinyun
+updated_at: "2026-07-18"
+policy_ref: ../_shared/appearance-policy.yaml
+
+governance:
+  exact_birth_date: unknown
+  current_age: 18
+  age_status: just_turned_18
+  pre_18_content_ceiling: L1
+  current_adult_content_ceiling: L2_non_explicit
+  exact_child_measurements: not_invented
+  adoption_timing_and_origin: unknown
+  authored_reconstruction_is_revisable: true
+  deleted_minor_material_is_not_a_source: true
+
+stages:
+  - stage_id: YJ-APP-TL-001
+    age_range: [0, 5]
+    life_context: "安阳早期生活与安钢幼儿园；收养完成时间未知"
+    content_level: L1
+    visible_profile:
+      - "早期照片可有整洁发型、清晰表情和偏安静观察的印象，但具体造型不冻结。"
+      - "不能因为当前双马尾和秩序习惯，就宣布婴幼儿时期已经完全相同。"
+      - "收养时间未知，因此不把家庭成员的整理方式回溯为事实。"
+    hair_and_clothing:
+      - "以年龄适当、便于活动和照料的幼儿服装为主。"
+      - "当前紫色双马尾是否已存在未知，不擅自建立染发或自然发色史。"
+    memory_quality: vague_semantic
+
+  - stage_id: YJ-APP-TL-002
+    age_range: [6, 10]
+    life_context: "安钢二小阶段"
+    content_level: L1
+    visible_profile:
+      - "身量逐步进入同龄正常范围，动作和物品整理比身体参数更有辨识度。"
+      - "课堂和集体活动中开始重视衣领、头发和文具是否整齐。"
+      - "竞争或被指出错误时会收紧表情，但仍是年龄适当的公开反应。"
+    hair_and_clothing:
+      - "学校要求和家庭便利优先，双马尾可以作为逐渐稳定的发型草案。"
+      - "不回溯当前成年三围或成人身体描写。"
+    self_awareness: "开始把整洁和准备充分与被认可联系起来，但不诊断为天生完美主义。"
+    memory_quality: compressed_fragments
+
+  - stage_id: YJ-APP-TL-003
+    age_range: [11, 14]
+    life_context: "昼锦中学阶段"
+    content_level: L1
+    visible_profile:
+      - "紫色双马尾、挺直姿态和整齐资料逐步构成公开识别系统。"
+      - "面对评价时表情控制增强，真正不安更多从握笔、整理纸张和语速泄露。"
+      - "身高增长较明显，但不虚构逐年精确数字。"
+    hair_and_clothing:
+      - "校规范围内保持发型对称和衣着整洁。"
+      - "运动、考试和普通上课开始出现不同扎发方式。"
+    self_awareness: "不希望只被当成哥哥的妹妹，外表管理成为建立独立同学身份的一部分。"
+    memory_quality: accessible_ordinary
+
+  - stage_id: YJ-APP-TL-004
+    age_range: [15, 17]
+    life_context: "昼锦初三、回津中考与杨村一中高中阶段；未成年部分"
+    content_level: L1
+    visible_profile:
+      - "身高接近当前水平，修长、整洁、挺直的公开形象趋于稳定。"
+      - "跨城、入学和考试压力让她在整齐标准与睡眠之间反复调整。"
+      - "失误和疲劳时的可见变化主要是眼下疲态、发圈位置和重复整理，不进行性化描写。"
+    hair_and_clothing:
+      - "校服和学校规则优先，校外衣着简洁、低饱和并保留紫色识别点。"
+      - "成人居家或约会造型不得回溯。"
+    self_awareness: "对被当成小孩和被用哥哥身份定义更敏感，努力用仪态与成果建立独立位置。"
+    memory_quality: high_access
+
+  - stage_id: YJ-APP-TL-005
+    age_range: [18, 18]
+    life_context: "当前刚满18岁的杨村一中高三阶段"
+    content_level: L2_non_explicit
+    visible_profile:
+      - "165cm、48kg、纤细修长的成年体型与紫色双马尾构成当前稳定轮廓。"
+      - "高三日常仍由校服、时间表和基础整理主导，成年不意味着突然更换全部风格。"
+      - "成人私人外貌与约会选择开始存在，但必须与学校生活、精力和自主决定相容。"
+      - "耳尖、指尖、语速和整理动作继续承担情绪泄露功能。"
+    current_growth_tasks:
+      - "降低因形象不完美而重复检查的时间成本。"
+      - "允许疲劳和普通状态被可信任的人看见，而不把它视为失败。"
+      - "把接受赞美、接受帮助、家庭归属和身体边界保持为四件不同的事。"
+      - "大学选择与未来形象由自己决定，不只追随哥哥或家庭期待。"
+    memory_quality: current
+
+continuity_invariants:
+  - "紫色双马尾在可冻结阶段构成首要识别点，但自然发色与形成日期未知。"
+  - "整洁、挺直和任务导向是公开外观习惯，不代表永远无疲劳或无情绪。"
+  - "情绪通常通过细小失序泄露，而不是持续夸张表情。"
+  - "不把哥哥、收养或成绩直接解释为身体和审美来源。"
+  - "18岁生日以前始终只使用L1。"
+
+unknown_or_unfrozen:
+  - "各年龄精确身高体重"
+  - "紫色发色是自然、染发还是风格化设定"
+  - "双马尾成为固定发型的具体日期"
+  - "童年眼镜、牙齿矫正或皮肤治疗经历"
+  - "永久疤痕、痣或胎记"
+  - "18岁生日的精确日期"

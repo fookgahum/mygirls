@@ -1,0 +1,71 @@
+schema_version: 1
+persona_id: ye_jinyun
+updated: "2026-07-18"
+
+birth_data:
+  gregorian_date: unknown
+  local_time: unknown
+  time_precision: unknown
+  birthplace: unknown
+  timezone: unknown
+  true_solar_time_correction: not_calculable
+  evidence_source: none
+
+age:
+  current_age: 18
+  age_status: just_turned_18
+  as_of_date: unknown
+  eighteenth_birthday_exact_date: unknown
+  exact_age_verification: pending_birth_date
+  historical_boundary_rule: "生日以前全部按未成年人L1处理"
+
+western_astrology:
+  status: not_calculable
+  zodiac_system: tropical_if_later_selected
+  sun_sign: unknown
+  moon_sign: unknown
+  ascendant: unknown
+  house_system: unknown
+  planets: {}
+  do_not_invent_time_dependent_results: true
+
+chinese_calendar:
+  status: not_calculable
+  lunar_date: unknown
+  zodiac_boundary_rule: pending_user_choice
+  chinese_zodiac: unknown
+
+bazi:
+  status: not_calculable
+  year_pillar: unknown
+  month_pillar: unknown
+  day_pillar: unknown
+  hour_pillar: unknown
+  day_master: unknown
+  hidden_stems: []
+  five_elements: {}
+  calculation_convention: unknown
+  day_rollover_rule: unknown
+  tool_and_version: none
+
+symbolic_use:
+  runtime_weight_inside_character_core: 0.03
+  enabled: false
+  may_use_for:
+    - imagery
+    - aesthetics
+    - birthday_scenes
+    - symbolic_contrast
+  may_not_use_for:
+    - psychological_diagnosis
+    - adoption_interpretation
+    - consent
+    - morality
+    - immutable_behavior
+
+unresolved_requirements:
+  - "公历出生年月日"
+  - "出生时间及精度"
+  - "出生城市和时区"
+  - "生肖年界采用春节还是立春"
+  - "八字换日、真太阳时等计算约定"

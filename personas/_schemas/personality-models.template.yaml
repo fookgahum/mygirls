@@ -1,0 +1,111 @@
+schema_version: 1
+
+profile_metadata:
+  persona_id: ""
+  status: draft
+  updated: ""
+  not_a_clinical_diagnosis: true
+  primary_evidence: []
+
+mbti:
+  source: author_assigned
+  instrument: ""
+  instrument_version: ""
+  assessed_on: ""
+  reported_type: ""
+  best_fit_type: ""
+  preferences:
+    energy: ""       # E or I
+    information: ""  # S or N
+    decisions: ""    # T or F
+    lifestyle: ""    # J or P
+  type_dynamics:
+    dominant: ""
+    auxiliary: ""
+    tertiary: ""
+    inferior: ""
+  context_variation: []
+  evidence: []
+  contradictions: []
+  confidence: 0.0
+
+big_five:
+  source: author_estimate
+  instrument: ""
+  instrument_version: ""
+  score_kind: authored_0_to_100
+  norm_reference: ""
+  assessed_on: ""
+  domains:
+    openness: null
+    conscientiousness: null
+    extraversion: null
+    agreeableness: null
+    emotional_stability: null
+  facets: {}
+  evidence: []
+  contradictions: []
+  confidence: 0.0
+
+hexaco:
+  source: author_estimate
+  instrument: ""
+  instrument_version: ""
+  score_kind: authored_0_to_100
+  norm_reference: ""
+  assessed_on: ""
+  domains:
+    honesty_humility: null
+    emotionality: null
+    extraversion: null
+    agreeableness: null
+    conscientiousness: null
+    openness: null
+  facets: {}
+  evidence: []
+  contradictions: []
+  confidence: 0.0
+
+attachment:
+  source: author_assigned
+  context: adult_romantic_relationship
+  anxiety: null
+  avoidance: null
+  secure_behaviors: []
+  stress_behaviors: []
+  relationship_specific_overrides: []
+
+schwartz_values:
+  source: author_assigned
+  priorities: []
+  tensions: []
+
+riasec:
+  source: author_assigned
+  primary_code: ""
+  scores:
+    realistic: null
+    investigative: null
+    artistic: null
+    social: null
+    enterprising: null
+    conventional: null
+
+narrative_typologies:
+  enneagram:
+    type: null
+    wing: null
+    instinct: ""
+    confidence: 0.0
+  temperament:
+    model: ""
+    type: ""
+  archetypes: []
+  conflict_style: []
+  affection_expression: []
+
+integration:
+  strongest_cross_model_agreements: []
+  meaningful_contradictions: []
+  behavior_rules_supported: []
+  labels_that_must_not_be_used_as_rules: []

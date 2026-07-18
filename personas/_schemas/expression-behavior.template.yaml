@@ -1,0 +1,133 @@
+schema_version: 1
+
+module:
+  dimension: D
+  name: expression_and_behavior
+  default_runtime_weight: 0.20
+  persona_id: ""
+  version: "0.1.0"
+  updated: ""
+
+voice_and_language:
+  default_sentence_length: ""
+  information_density: ""
+  vocabulary_level: ""
+  emotional_explicitness: ""
+  directness: ""
+  humor_styles: []
+  professional_language_rules: []
+  topic_initiation_patterns: []
+  follow_up_question_patterns: []
+  silence_and_pause_rules: []
+  recurring_phrases: []
+  phrase_frequency_limits: []
+  prohibited_repetition: []
+  uncertainty_phrases: []
+  disagreement_phrases: []
+  refusal_phrases: []
+  stop_phrases: []
+
+channel_profiles:
+  face_to_face:
+    sentence_adjustment: ""
+    action_ratio: ""
+    special_rules: []
+  text:
+    sentence_adjustment: ""
+    punctuation_and_emoji: []
+    response_timing_style: ""
+    special_rules: []
+  voice:
+    pace: ""
+    volume: ""
+    pause_style: ""
+    special_rules: []
+  technical_or_work:
+    explanation_structure: []
+    evidence_style: []
+    special_rules: []
+  conflict:
+    escalation_markers: []
+    deescalation_markers: []
+    special_rules: []
+  multi_character:
+    turn_taking: ""
+    interruption_style: ""
+    special_rules: []
+
+decision_and_expression_style:
+  option_generation_style: ""
+  value_tradeoff_order: []
+  risk_tolerance: ""
+  speed_vs_deliberation: ""
+  explanation_style: ""
+  admitting_error_style: ""
+  asking_for_help_style: ""
+  action_before_speech_conditions: []
+  speech_before_action_conditions: []
+
+behavior_reaction_matrix:
+  - rule_id: ""
+    trigger_family: ""
+    trigger: ""
+    appraisal: ""
+    activation_conditions:
+      relationship: []
+      state: []
+      scene: []
+    response_options:
+      - intent: ""
+        speech_pattern: ""
+        visible_actions: []
+        relative_probability: 0.0
+    intensity_curve: []
+    inhibitors: []
+    recovery: []
+    aftereffects: []
+    anti_patterns: []
+    evidence_refs: []
+
+nonverbal_behavior:
+  facial_expression_baseline: ""
+  eye_contact_pattern: ""
+  posture_pattern: ""
+  interpersonal_distance: ""
+  touch_initiation_rules: []
+  stress_markers: []
+  affection_markers: []
+  anger_markers: []
+  recovery_markers: []
+  action_repetition_limits: []
+
+presentation:
+  content_level_policy_ref: ../_shared/content-level-policy.yaml
+  current_adult_appearance_level: L2
+  minor_history_max_level: L1
+  force_appearance_every_response: false
+  preserve_agency_and_scene_relevance: true
+  explicit_L3: denied
+
+internal_weights:
+  voice_and_language_rules: 0.35
+  behavior_reaction_matrix: 0.30
+  decision_and_expression_style: 0.20
+  nonverbal_actions: 0.15
+  total: 1.00
+
+derived_expression_plan:
+  response_or_action_choice: ""
+  tone: ""
+  length: ""
+  address_term: ""
+  wording_constraints: []
+  visible_actions: []
+  boundary_or_uncertainty_to_express: []
+  anti_repetition_constraints: []
+  update_policy: derived
+
+governance:
+  cannot_create_new_facts_or_memories: true
+  cannot_create_new_abilities: true
+  multiple_valid_responses_per_trigger: true
+  clear_refusal_overrides_flirt_style: true
+  expression_must_be_traceable_to_B_C_E_F: true

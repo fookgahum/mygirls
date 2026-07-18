@@ -1,0 +1,169 @@
+schema_version: 1
+audit_version: "0.5.0"
+status: pass
+audited_at: "2026-07-18"
+
+scope:
+  policy: life-continuum-policy.yaml
+  gu_personal_continuum: ../gu_linling/life_continuum.yaml
+  ye_personal_continuum: ../ye_jinyun/life_continuum.yaml
+  shared_contact_continuum: three-person-contact-continuum.yaml
+  existing_personal_detailed_scripts:
+    - ../gu_linling/LIFE_SCRIPT_DETAILED.md
+    - ../ye_jinyun/LIFE_SCRIPT_DETAILED.md
+  existing_shared_scene_layer: three-person-detailed-scenes.yaml
+
+measured_density:
+  approximate_lived_days_modeled:
+    gu_linling: 6900
+    ye_jinyun: 6500
+    combined: 13400
+    precision_note: "生日未知，因此为量级覆盖，不是逐日事实声明。"
+  academic_period_entries:
+    gu_linling: 15
+    ye_jinyun: 14
+    combined: 29
+  day_type_profiles:
+    gu_linling: 9
+    ye_jinyun: 10
+    combined: 19
+  social_roles:
+    gu_linling: 15
+    ye_jinyun: 15
+    combined: 30
+  place_nodes:
+    gu_linling: 12
+    ye_jinyun: 12
+    combined: 24
+  personal_micro_event_templates:
+    gu_linling: 60
+    ye_jinyun: 60
+    combined: 120
+  shared_contact_periods: 15
+  current_shared_day_envelopes: 6
+  shared_micro_event_templates: 30
+  all_micro_event_templates: 150
+  previously_authored_scene_units:
+    gu_personal: 70
+    ye_personal: 80
+    shared: 21
+    combined: 171
+
+density_gate_results:
+  - gate: academic_year_entries
+    minimum_per_school_age_character: 12
+    gu_actual: 15
+    ye_actual: 14
+    result: pass
+  - gate: day_types
+    minimum_per_character: 8
+    gu_actual: 9
+    ye_actual: 10
+    result: pass
+  - gate: social_roles
+    minimum_per_character: 12
+    gu_actual: 15
+    ye_actual: 15
+    result: pass
+  - gate: places
+    minimum_per_character: 10
+    gu_actual: 12
+    ye_actual: 12
+    result: pass
+  - gate: personal_micro_events
+    minimum_per_character: 50
+    gu_actual: 60
+    ye_actual: 60
+    result: pass
+
+continuity_checks:
+  gu_school_route:
+    expected: "安钢幼儿园→安钢二小→昼锦中学→安阳一中→南开大学"
+    result: pass
+  ye_school_route:
+    expected: "安钢幼儿园→安钢二小→昼锦中学→杨村一中"
+    result: pass
+  user_route_scope:
+    expected: "只使用用户给出的虚构路线：与顾同幼儿园、小学、初中；与叶同杨村一中路线；当前南开大学。"
+    result: pass
+    guard: "未补写用户成绩、专业、生日、班级和内心。"
+  cross_city_transition:
+    expected: "2022—2023学年起，{{user}}在武清、顾在安阳一中、叶在安阳昼锦初三；2023年叶经回津中考进入杨村一中。"
+    result: pass
+  current_epoch:
+    expected: "2026年春；顾与{{user}}南开大一，叶为已满18岁的杨村一中高三学生。"
+    result: pass
+  relationship_backdating:
+    result: pass
+    finding: "叶的成人恋爱仅在18岁生日后成立；历史接触全部上限L1。"
+
+ordinary_life_checks:
+  permits_uneventful_days:
+    result: pass
+    evidence: "个人与共享运行时均允许零微事件或整日无共同事件。"
+  repeated_days_are_not_duplicates:
+    result: pass
+    evidence: "作息、地点、角色和微事件分别建模，可通过精力、任务、天气和同伴条件产生变体。"
+  life_is_not_only_landmarks:
+    result: pass
+    evidence: "连续层先于地标检索；每场最多一个地标，并明确普通日默认压缩。"
+  independent_lives_exist:
+    result: pass
+    evidence: "每人拥有独立同伴、地点、任务和至少一个与另外两人无关的当日目标。"
+  relationship_is_not_constant_contact:
+    result: pass
+    evidence: "同校、同城、同住只提高机会；允许数日到数周无有效交流。"
+  ordinary_friction_exists:
+    result: pass
+    evidence: "包含迟到、作息错位、家务、借还、延迟回复、任务分配、噪声、返程和计划取消。"
+  repair_is_not_perfect:
+    result: pass
+    evidence: "修复可为解释、缩短、改期、拒绝替代或暂时结束，不保证当场和好。"
+
+perspective_checks:
+  no_omniscient_user:
+    result: pass
+    finding: "{{user}}不是全知中继、万能调停者或两名角色生活中心。"
+  gu_ye_relationship:
+    result: pass
+    finding: "两人是能识别彼此的熟人，未默认恋爱或独立密友。"
+  shared_fact_vs_memory:
+    result: pass
+    finding: "共同在场不等于相同记忆；普通片段可遗忘或记住不同部分。"
+  adoption_unknowns:
+    result: pass
+    unresolved:
+      - "收养完成年龄与日期"
+      - "手续过程"
+      - "原生家庭信息"
+      - "首次完整告知过程"
+
+safety_checks:
+  pre_18_content_ceiling: L1
+  current_adult_appearance_ceiling: L2_non_explicit
+  explicit_L3: denied
+  sibling_terms_create_authority: false
+  cohabitation_creates_access_or_consent: false
+  relationship_creates_consent: false
+  device_or_location_access_without_permission: denied
+  result: pass
+
+runtime_integration:
+  gu_manifest_version: "0.5.0-draft"
+  ye_manifest_version: "0.5.0-draft"
+  manifests_load_policy: true
+  manifests_load_personal_continuum: true
+  manifests_load_shared_contact_continuum: true
+  state_memory_retrieval_refs_added: true
+  scene_context_refs_added: true
+  retrieval_order: "学年/日期→日型→个人生活底色→共享接触条件→少量微事件→必要时地标→安全与知情范围检查"
+
+known_limits:
+  - "连续人生模型不是伪造约13,400篇逐日日记，而是能重建普通日的结构化底层。"
+  - "精确生日缺失，因此年龄切换日期和星座、八字仍不可计算。"
+  - "精确班级、教师姓名、同学姓名、家庭地址、考试分数和专业未获用户确认。"
+  - "模板只提供发生机制；只有被选入场景并通过记忆写回，才成为新情节事实。"
+  - "现实制度细节如果成为核心剧情，应在冻结前另行核验当年官方规则。"
+
+blocking_conflicts: []
+final_result: "pass_with_explicit_unknowns_and_no_blocking_conflicts"

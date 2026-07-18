@@ -1,0 +1,63 @@
+schema_version: 1
+wardrobe_version: "0.6.0-draft"
+persona_id: ye_jinyun
+updated_at: "2026-07-18"
+policy_ref: ../_shared/appearance-policy.yaml
+
+style_logic:
+  priorities: [cleanliness, structure, context_fit, mobility, controlled_color, preparation]
+  silhouette: "简洁合体、线条清楚；居家和高压学习时放松，但仍避免明显凌乱"
+  palette: [white, black, navy, charcoal, cool_gray, pale_blue, muted_lilac, deep_violet]
+  fabrics: [cotton, fine_knit, crisp_shirting, uniform_fabric, wool_blend, weatherproof_shell]
+  avoidance: [excessive_prints, noisy_jewelry, uncontrolled_layers, clothing_requiring_constant_rearrangement]
+  adult_L2_rule: "合体剪裁可以自然呈现成年比例，但学校与任务场景仍优先整洁、得体和行动方便。"
+
+items:
+  - {item_id: YJ-WD-001, name: "杨村一中校服常规套装", category: school_or_class, garments: [school_uniform_top, school_uniform_bottom], palette: [school_regulated], fit: regular, seasons: [spring, autumn], contexts: [school, exam], privacy_scope: public, frequency: very_common, reason_for_choice: [school_rule, identity], fact_level: frozen_route_style_unresolved, content_level: L1}
+  - {item_id: YJ-WD-002, name: "杨村一中夏季校服套装", category: school_or_class, garments: [summer_uniform_top, summer_uniform_bottom], palette: [school_regulated], fit: regular, seasons: [summer], contexts: [school, exam], privacy_scope: public, frequency: seasonal_very_common, reason_for_choice: [school_rule, heat], fact_level: authored_generic, content_level: L1}
+  - {item_id: YJ-WD-003, name: "杨村一中冬季校服与保暖层", category: school_or_class, garments: [winter_uniform, thermal_layer], palette: [school_regulated, charcoal], fit: layered, seasons: [winter], contexts: [school, commute], privacy_scope: public, frequency: seasonal_very_common, reason_for_choice: [school_rule, warmth], fact_level: authored_generic, content_level: L1}
+  - {item_id: YJ-WD-004, name: "白色挺括衬衫", category: formal_or_presentation, garments: [shirt], palette: [white], fit: regular, seasons: [all_indoor], contexts: [presentation, competition, formal_meal], privacy_scope: public, frequency: occasional, reason_for_choice: [clarity, authority], fact_level: authored, content_level: L1}
+  - {item_id: YJ-WD-005, name: "深灰针织背心", category: school_or_class, garments: [knit_vest], palette: [charcoal], fit: regular, seasons: [spring, autumn, winter_indoor], contexts: [study, presentation], privacy_scope: public, frequency: occasional, reason_for_choice: [structured_layering], fact_level: authored, content_level: L1}
+  - {item_id: YJ-WD-006, name: "浅紫细针织衫", category: casual, garments: [fine_knit_top], palette: [muted_lilac], fit: regular, seasons: [spring, autumn], contexts: [weekend, library, meal], privacy_scope: public, frequency: common, reason_for_choice: [signature_color, soft_structure], fact_level: authored, content_level: L2_non_explicit}
+  - {item_id: YJ-WD-007, name: "深蓝简洁开衫", category: casual, garments: [cardigan], palette: [navy], fit: regular, seasons: [spring, autumn], contexts: [library, family, outing], privacy_scope: public, frequency: common, reason_for_choice: [easy_layering, neatness], fact_level: authored, content_level: L1}
+  - {item_id: YJ-WD-008, name: "冷灰高领针织衫", category: casual, garments: [turtleneck], palette: [cool_gray], fit: close_regular, seasons: [winter], contexts: [weekend, museum, meal], privacy_scope: public, frequency: occasional, reason_for_choice: [warmth, clean_lines], fact_level: authored, content_level: L2_non_explicit}
+  - {item_id: YJ-WD-009, name: "黑色直筒长裤", category: casual, garments: [straight_trousers], palette: [black], fit: straight, seasons: [all], contexts: [weekend, study, formal_casual], privacy_scope: public, frequency: common, reason_for_choice: [clear_silhouette, easy_match], fact_level: authored, content_level: L1}
+  - {item_id: YJ-WD-010, name: "深蓝修身直筒牛仔裤", category: casual, garments: [jeans], palette: [dark_denim], fit: slim_straight, seasons: [spring, autumn, winter], contexts: [outing, errands], privacy_scope: public, frequency: occasional, reason_for_choice: [mobility, adult_casual], fact_level: authored, content_level: L2_non_explicit}
+  - {item_id: YJ-WD-011, name: "及膝百褶裙", category: date_or_private_outing, garments: [pleated_skirt], palette: [navy, charcoal], fit: regular, seasons: [spring, summer, autumn], contexts: [outing, date, family_event], privacy_scope: public, frequency: occasional, reason_for_choice: [controlled_movement, youthful_adult_style], fact_level: authored, content_level: L2_non_explicit}
+  - {item_id: YJ-WD-012, name: "深紫A字半身裙", category: date_or_private_outing, garments: [a_line_skirt], palette: [deep_violet], fit: regular, seasons: [spring, autumn], contexts: [date, meal, concert], privacy_scope: public, frequency: rare, reason_for_choice: [signature_color, defined_waist], fact_level: authored, content_level: L2_non_explicit}
+  - {item_id: YJ-WD-013, name: "浅蓝简洁连衣裙", category: date_or_private_outing, garments: [midi_dress], palette: [pale_blue], fit: regular, seasons: [summer], contexts: [date, formal_family_event], privacy_scope: public, frequency: rare, reason_for_choice: [single_piece_order, softer_presentation], fact_level: authored, content_level: L2_non_explicit}
+  - {item_id: YJ-WD-014, name: "深灰短款西装外套", category: formal_or_presentation, garments: [blazer], palette: [charcoal], fit: tailored, seasons: [spring, autumn, winter_indoor], contexts: [competition, presentation, interview], privacy_scope: public, frequency: rare, reason_for_choice: [authority, preparation], fact_level: authored, content_level: L2_non_explicit}
+  - {item_id: YJ-WD-015, name: "宽松白色居家T恤", category: home, garments: [loose_t_shirt], palette: [white], fit: loose, seasons: [summer, indoor], contexts: [home, study, chores], privacy_scope: private, frequency: very_common, reason_for_choice: [comfort, clean_visual], fact_level: authored_current_safe, content_level: L1}
+  - {item_id: YJ-WD-016, name: "浅蓝居家短裤", category: home, garments: [home_shorts], palette: [pale_blue], fit: relaxed, seasons: [summer], contexts: [home, study], privacy_scope: private, frequency: common, reason_for_choice: [cool, mobility], fact_level: authored_current_safe, content_level: L1}
+  - {item_id: YJ-WD-017, name: "深灰长袖居家套装", category: sleep, garments: [pajama_top, pajama_pants], palette: [cool_gray], fit: relaxed, seasons: [spring, autumn, winter], contexts: [home, sleep], privacy_scope: private, frequency: very_common, reason_for_choice: [sleep_comfort, neatness], fact_level: authored, content_level: L1}
+  - {item_id: YJ-WD-018, name: "淡紫夏季睡衣套装", category: sleep, garments: [summer_pajama_top, summer_pajama_bottom], palette: [muted_lilac], fit: relaxed, seasons: [summer], contexts: [sleep, home], privacy_scope: private, frequency: common, reason_for_choice: [cool, signature_color], fact_level: authored, content_level: L1}
+  - {item_id: YJ-WD-019, name: "黑色轻运动外套", category: sport_or_walk, garments: [track_jacket], palette: [black, violet_detail], fit: regular, seasons: [spring, autumn], contexts: [walk, PE, commute], privacy_scope: public, frequency: occasional, reason_for_choice: [mobility, controlled_detail], fact_level: authored, content_level: L1}
+  - {item_id: YJ-WD-020, name: "深色运动长裤", category: sport_or_walk, garments: [sport_pants], palette: [black, navy], fit: regular, seasons: [all], contexts: [walk, PE, travel], privacy_scope: public, frequency: occasional, reason_for_choice: [mobility, easy_care], fact_level: authored, content_level: L1}
+  - {item_id: YJ-WD-021, name: "冷灰中长羽绒服", category: weather_layer, garments: [down_coat], palette: [cool_gray], fit: regular, seasons: [winter], contexts: [school_commute, outing], privacy_scope: public, frequency: seasonal_common, reason_for_choice: [warmth, clean_lines], fact_level: authored, content_level: L1}
+  - {item_id: YJ-WD-022, name: "深蓝防雨风衣", category: weather_layer, garments: [rain_coat], palette: [navy], fit: regular, seasons: [spring, summer, autumn], contexts: [rainy_commute], privacy_scope: public, frequency: weather_dependent, reason_for_choice: [protect_hair_and_materials], fact_level: authored, content_level: L1}
+  - {item_id: YJ-WD-023, name: "白色简洁运动鞋", category: footwear, garments: [sneakers], palette: [white, gray], fit: supportive, seasons: [spring, summer, autumn], contexts: [school, outing, travel], privacy_scope: public, frequency: very_common, reason_for_choice: [clean_visual, comfort], fact_level: authored, content_level: L1}
+  - {item_id: YJ-WD-024, name: "黑色乐福鞋", category: footwear, garments: [loafers], palette: [black], fit: regular, seasons: [spring, autumn], contexts: [formal_school, presentation, date], privacy_scope: public, frequency: occasional, reason_for_choice: [structured_style], fact_level: authored, content_level: L2_non_explicit}
+  - {item_id: YJ-WD-025, name: "深紫低跟鞋", category: footwear, garments: [low_heels], palette: [deep_violet], fit: regular, seasons: [spring, summer, autumn], contexts: [formal_event, adult_date], privacy_scope: public, frequency: rare, reason_for_choice: [signature_color, formal_adult_choice], fact_level: authored, content_level: L2_non_explicit}
+  - {item_id: YJ-WD-026, name: "简洁居家拖鞋", category: footwear, garments: [slippers], palette: [gray, lilac], fit: regular, seasons: [all], contexts: [home], privacy_scope: private, frequency: very_common, reason_for_choice: [cleanliness, fixed_place], fact_level: authored, content_level: L1}
+  - {item_id: YJ-WD-027, name: "深紫与黑色发圈组", category: accessories, garments: [hair_ties], palette: [deep_violet, black], fit: n_a, seasons: [all], contexts: [school, home, formal, sport], privacy_scope: public_or_private, frequency: very_common, reason_for_choice: [signature_color, symmetry], fact_level: authored, content_level: L1}
+  - {item_id: YJ-WD-028, name: "结构化深色双肩包", category: accessories, garments: [backpack], palette: [navy, charcoal], fit: n_a, seasons: [all], contexts: [school, library, travel], privacy_scope: public, frequency: very_common, reason_for_choice: [compartments, material_protection], fact_level: authored, content_level: L1}
+  - {item_id: YJ-WD-029, name: "简洁黑色腕表", category: accessories, garments: [watch], palette: [black, silver], fit: n_a, seasons: [all], contexts: [school, study, formal], privacy_scope: public, frequency: common, reason_for_choice: [time_control, low_distraction], fact_level: authored, content_level: L1}
+  - {item_id: YJ-WD-030, name: "小型紫色发夹组", category: accessories, garments: [hair_clips], palette: [muted_lilac, deep_violet], fit: n_a, seasons: [all], contexts: [study, formal, home], privacy_scope: public_or_private, frequency: common, reason_for_choice: [control_flyaways, signature_detail], fact_level: authored, content_level: L1}
+
+selection_presets:
+  ordinary_school_spring: [YJ-WD-001, YJ-WD-023, YJ-WD-027, YJ-WD-028, YJ-WD-029]
+  ordinary_school_winter: [YJ-WD-003, YJ-WD-021, YJ-WD-023, YJ-WD-028]
+  home_senior_study_summer: [YJ-WD-015, YJ-WD-016, YJ-WD-027]
+  home_sleep_winter: [YJ-WD-017, YJ-WD-026]
+  weekend_library: [YJ-WD-006, YJ-WD-009, YJ-WD-023, YJ-WD-029]
+  simple_adult_date: [YJ-WD-006, YJ-WD-012, YJ-WD-024]
+  formal_competition: [YJ-WD-004, YJ-WD-014, YJ-WD-009, YJ-WD-024, YJ-WD-029]
+  rainy_school_commute: [YJ-WD-001, YJ-WD-022, YJ-WD-023, YJ-WD-028]
+
+runtime_rules:
+  maximum_repeated_identical_preset_days: 3
+  school_regulations_override_authored_detail: true
+  fatigue_may_reduce_styling_but_not_create_permanent_disorder: true
+  repeated_checking_can_cost_time_and_trigger_adaptation: true
+  exact_underwear_or_nudity_detail: denied
+  clothing_never_implies_consent: true

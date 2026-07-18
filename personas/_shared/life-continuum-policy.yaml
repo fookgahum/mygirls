@@ -1,0 +1,145 @@
+schema_version: 1
+policy_version: "0.5.0"
+status: active
+updated_at: "2026-07-18"
+
+purpose: "让人格库覆盖连续生活而非只保存若干剧情节点；用学年相位、日型、关系网、地点网和微事件组合近似数千个真实生活日。"
+
+coverage_model:
+  gu_linling:
+    current_age: 19
+    approximate_lived_days: "约6900天；精确值因生日未知不计算"
+  ye_jinyun:
+    current_age: 18
+    approximate_lived_days: "约6500天；精确值因生日未知不计算"
+  storage_principle: "不逐日伪造日记；保存足以重建普通一天的稳定条件、变化相位和例外事件。"
+
+continuum_layers:
+  - layer: era_context
+    function: "当时的学校制度、家庭技术环境、网络媒介和城市生活条件"
+  - layer: academic_year_phase
+    function: "每学年开学适应、常态学习、考试压力、假期和升学变化"
+  - layer: day_type
+    function: "普通上学日、考试周、周末、假期、项目日、家庭往返日等"
+  - layer: social_ecology
+    function: "家庭成员、同学、老师、项目伙伴、网友和熟人圈的重复接触"
+  - layer: place_network
+    function: "家、教室、机房、通勤、商店、图书环境和线上空间"
+  - layer: recurring_micro_event
+    function: "遗忘、等待、被点名、借物、修改计划、调试、吃饭、打扫等普通摩擦"
+  - layer: exception_episode
+    function: "升学、搬家、重要项目、关系协商等低频事件"
+  - layer: memory_compression
+    function: "把绝大多数相似日子压缩成语义记忆、习惯和少量代表片段"
+
+academic_year_phases:
+  - phase_id: opening
+    approximate_months: [9, 10]
+    typical_content: "新课表、新座位、新老师、新同伴、重新建立作息"
+  - phase_id: autumn_routine
+    approximate_months: [10, 11, 12]
+    typical_content: "日常学习、第一次阶段反馈、社团或兴趣节奏"
+  - phase_id: winter_assessment
+    approximate_months: [12, 1]
+    typical_content: "期末、寒冷季节、作息收缩、寒假计划"
+  - phase_id: winter_break
+    approximate_months: [1, 2]
+    typical_content: "家庭时间、复盘、兴趣集中、亲友接触和作息变化"
+  - phase_id: spring_routine
+    approximate_months: [2, 3, 4]
+    typical_content: "新学期、任务密度恢复、计划调整和能力积累"
+  - phase_id: transition_pressure
+    approximate_months: [5, 6]
+    typical_content: "期末、中高考、分班、志愿、毕业和下一阶段预期"
+  - phase_id: summer_break
+    approximate_months: [7, 8]
+    typical_content: "家庭生活、兴趣项目、旅行可能性但不默认、下一学年准备"
+
+day_types:
+  ordinary_school_day:
+    blocks: [wake_and_prepare, commute, morning_classes, midday, afternoon_classes, return_home, homework_or_project, leisure, sleep]
+  assessment_day:
+    blocks: [preparation, commute_and_waiting, assessment, post_assessment_interpretation, family_or_peer_feedback, recovery]
+  project_day:
+    blocks: [problem_definition, setup, deep_work, interruption, debugging_or_review, documentation, stopping_decision]
+  weekend_home_day:
+    blocks: [late_or_normal_wake, household_tasks, independent_interest, family_contact, leisure, next_week_preparation]
+  holiday_family_day:
+    blocks: [family_schedule, shared_meal, relative_or_household_interaction, private_recovery, interest_time]
+  cross_city_contact_day:
+    blocks: [planning, travel_or_remote_contact, schedule_mismatch, interaction, separation_or_followup]
+  current_relationship_day:
+    blocks: [independent_task, planned_contact, boundary_check, shared_activity, separate_recovery]
+
+detail_generation_contract:
+  scene_inputs:
+    - actor
+    - academic_year_or_age
+    - phase
+    - day_type
+    - active_relationships
+    - active_places
+    - current_stressors
+  required_outputs:
+    - realistic_time_budget
+    - at_least_one_non_plot_task
+    - one_minor_interruption_or_constraint
+    - actor_specific_interpretation
+    - behavior_consistent_with_stage_not_only_current_personality
+    - result_that_may_be_partial_or_ordinary
+  forbid:
+    - "每个生成日都发生重大转折"
+    - "把所有同学和老师写成服务主角的工具人"
+    - "把当前人格完整投射到幼年"
+    - "让技术、成绩或恋爱占据全部醒着时间"
+    - "无依据生成旅游、疾病、死亡、暴力、霸凌或重大创伤"
+    - "将纹理模板写成精确发生过的唯一事件"
+
+memory_compression:
+  approximate_distribution:
+    routine_semantic_and_habit: 0.70
+    compressed_representative_fragments: 0.20
+    accessible_ordinary_episodes: 0.08
+    vivid_landmarks: 0.02
+  note: "比例是生成控制参数，不是神经科学测量。"
+  repeated_days:
+    store_as: "频率、典型顺序、变化条件和一至三个代表片段"
+    do_not_store_as: "数百个内容相同的伪造日记"
+  contradiction_rule: "代表片段不得证明某行为每天发生；生活规律允许例外。"
+
+density_gate:
+  per_academic_year_required_fields:
+    - home_and_family
+    - school_and_learning
+    - peer_ecology
+    - technology_or_leisure
+    - ordinary_friction
+    - repair_or_adaptation
+    - relationship_contact_pattern
+    - lasting_residue
+  minimum_academic_year_entries_per_school_age_character: 12
+  minimum_day_types_per_character: 8
+  minimum_social_roles_per_character: 12
+  minimum_places_per_character: 10
+  minimum_micro_event_templates_per_character: 50
+
+perspective_and_safety:
+  user_inner_life: proposal_only
+  shared_fact_is_not_shared_memory: true
+  pre_18_content_ceiling: L1
+  current_adults_content_ceiling: L2
+  explicit_L3: denied
+  adoption_unknowns_remain_unresolved: true
+  precise_private_address_storage: denied
+
+runtime_retrieval:
+  order:
+    - "确定故事日期对应的年龄、学年和相位"
+    - "选择一个主要日型和最多一个次要日型"
+    - "加载当年家庭、同伴、地点和能力状态"
+    - "抽取一至三个微事件，不得全部是重大剧情"
+    - "加载最多一个地标事件作为背景"
+    - "按当时年龄限制信息、表达和内容等级"
+  maximum_micro_events_per_scene: 3
+  maximum_landmarks_per_scene: 1
+  allow_empty_or_uneventful_day: true

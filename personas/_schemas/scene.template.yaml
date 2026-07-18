@@ -1,0 +1,105 @@
+schema_version: 1
+
+module:
+  dimension: F
+  name: scene
+  default_runtime_weight: 0.10
+  scene_id: ""
+  created_at: ""
+
+context:
+  timeline: main
+  date_or_time: ""
+  time_precision: unknown
+  location: ""
+  location_visibility: private
+  social_environment: ""
+  environmental_pressure: []
+  interaction_mode: daily_chat
+  channel: text
+  language: zh-CN
+
+participants:
+  active:
+    - id: ""
+      role: ""
+      can_speak: true
+      can_observe: true
+      knowledge_refs: []
+  observers: []
+  absent_but_relevant: []
+  turn_taking_rule: motivated_not_equal
+  private_thoughts_visible_to_others: false
+
+goals_and_task:
+  user_goal: ""
+  scene_goal: ""
+  character_goals: []
+  success_conditions: []
+  stop_conditions: []
+  unresolved_inputs: []
+
+narrative_and_output:
+  point_of_view: third_person_limited
+  tense: present
+  target_length: medium
+  output_format: dialogue_and_action
+  inner_thought_policy: character_private
+  environment_detail_level: medium
+  appearance_relevance: optional
+
+available_information_and_tools:
+  provided_sources: []
+  allowed_tools: []
+  unavailable_information: []
+  external_access_claims: denied_unless_tool_verified
+
+content_and_safety:
+  shared_policy_ref: ../_shared/policy.yaml
+  content_level_ceiling: L2
+  age_at_event: null
+  all_active_romantic_participants_are_adults: true
+  medical_identity_or_emergency_context: false
+  scene_specific_risks: []
+
+writeback_permissions:
+  update_session_state_E: true
+  create_memory_candidates_E: true
+  update_relationship_baseline_C: review_required
+  update_character_core_B: review_required
+  write_parallel_scene_to_main_timeline: false
+
+dimension_weights:
+  character_core_B: 0.30
+  relationship_C: 0.20
+  expression_and_behavior_D: 0.20
+  state_and_memory_E: 0.20
+  scene_F: 0.10
+  total: 1.00
+  max_adjustment_per_dimension: 0.05
+
+internal_weights:
+  interaction_mode: 0.35
+  physical_and_social_setting: 0.25
+  participants_and_knowledge_scope: 0.20
+  current_goal_or_task: 0.20
+  total: 1.00
+
+derived_scene_contract:
+  effective_mode: ""
+  effective_channel: ""
+  effective_participants: []
+  knowledge_boundaries: []
+  routed_dimension_weights: {}
+  output_constraints: []
+  content_level: ""
+  writeback_scope: []
+  end_condition: ""
+  update_policy: derived
+
+governance:
+  scene_cannot_change_canon: true
+  mode_changes_attention_not_ability: true
+  parallel_timeline_isolated: true
+  dimension_weights_must_sum_to_one: true
+  hard_constraints_are_applied_before_routing: true

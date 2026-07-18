@@ -1,0 +1,342 @@
+schema_version: 1
+continuum_version: "0.5.0-draft"
+status: authored_contact_substrate
+updated_at: "2026-07-18"
+
+scope:
+  actors:
+    - gu_linling
+    - "{{user}}"
+    - ye_jinyun
+  purpose: "把三条个人履历放入同一学年、城市、学校、家庭与通信时间轴；提供普通日接触条件，不把接触自动写成重大事件。"
+  user_inner_life: "只登记用户已给出的虚构路线和可观察互动，不替{{user}}编造内心、成绩、专业、家庭秘密或现实身份。"
+  frequency_semantics:
+    daily_possible: "处于同住或同校条件，表示接触机会高，不表示每天必然交流。"
+    regular: "学期内反复发生，但会被课程、考试、身体状态和各自社交圈打断。"
+    occasional: "依赖周末、节假日、临时约定或共同任务。"
+    low: "主要由消息、假期或偶遇维系，允许数日到数周无有效交流。"
+    unknown: "材料不足，不补写精确次数。"
+
+contact_ledger:
+  - period_id: TRI-CONT-000
+    period: "0—2岁阶段；精确公历年份随生日"
+    city_layout: "三人的早期生活均与安阳背景相容，但叶瑾芸的收养完成时间未确定。"
+    gu_user_co_presence: "不能仅凭后来青梅竹马关系补写婴幼儿共同事件。"
+    user_ye_co_presence: "收养关系是否已经成立未知；称呼和家庭日常不得回溯。"
+    gu_ye_co_presence: "无可冻结的直接接触。"
+    ordinary_contact_carrier: "家庭成员转述、相邻生活圈等只能保留为可能性。"
+    missed_contact_pattern: "大量日子彼此没有可检索记忆，属于正常早期记忆空白。"
+    lasting_structure: "这一阶段只提供地域底色，不承担关系起源证明。"
+    content_level_ceiling: L1
+
+  - period_id: TRI-CONT-001
+    period: "安钢幼儿园阶段"
+    city_layout: "三人教育路线都经过安阳市安钢幼儿园；叶比顾与{{user}}低约一个学年。"
+    gu_user_co_presence: "同园及相近年龄使固定见面成为可能；具体班级、座位和接送关系未知。"
+    user_ye_co_presence: "若收养当时已完成，可存在家庭接送与称呼日常；否则不得提前使用兄妹经历。"
+    gu_ye_co_presence: "能在园区活动、接送时段或家庭生活圈里认出彼此，不等于独立好友。"
+    ordinary_contact_carrier: "晨间入园、户外活动、放学等待、家长寒暄。"
+    missed_contact_pattern: "错峰接送、不同班级、生病请假和年龄分班会制造连续空档。"
+    lasting_structure: "留下模糊的面孔、路线和场所熟悉感，而非完整对白。"
+    content_level_ceiling: L1
+
+  - period_id: TRI-CONT-002
+    period: "2013—2014学年"
+    school_layout: "顾琳玲与{{user}}在安钢二小一年级；叶瑾芸仍处幼儿园末段或入学前阶段。"
+    city_layout: "三人均以安阳生活圈为主。"
+    gu_user_contact: "同校同年级带来 regular 接触机会；是否同班未知。"
+    user_ye_contact: "家庭层接触取决于已冻结但时间未定的收养进程。"
+    gu_ye_contact: "主要经{{user}}、家长或社区路线间接发生。"
+    ordinary_contact_carrier: "校门口、课间远望、放学队列、家庭周末。"
+    independent_life_protection: "顾有自己的同学与课堂；叶的幼儿园生活不能写成围绕哥哥展开。"
+    lasting_structure: "顾—用户形成同龄学校节奏；叶仍处于不同作息层。"
+    content_level_ceiling: L1
+
+  - period_id: TRI-CONT-003
+    period: "2014—2015学年"
+    school_layout: "顾与{{user}}为安钢二小二年级；叶为安钢二小一年级。"
+    city_layout: "三人首次稳定处在同一学校但不同年级的结构中。"
+    gu_user_contact: "regular；同年级任务、课间和放学路线可能重叠。"
+    user_ye_contact: "daily_possible；同一家庭和学校不等于始终同行，低年级接送规则可能不同。"
+    gu_ye_contact: "occasional；知道对方是谁，但各自同班同伴优先。"
+    ordinary_contact_carrier: "早操队列、校门等候、文具借还、家长会错峰。"
+    missed_contact_pattern: "年级作息、班级位置、值日和接送人不同会让三人整天不说话。"
+    lasting_structure: "三人共同学校背景开始成立，但不是固定三人小组。"
+    content_level_ceiling: L1
+
+  - period_id: TRI-CONT-004
+    period: "2015—2016学年"
+    school_layout: "顾与{{user}}三年级；叶二年级，均在安钢二小。"
+    gu_user_contact: "regular；学习任务增加，交流从纯玩耍转向作业、设备和兴趣。"
+    user_ye_contact: "daily_possible；家庭琐事与学校信息并存，也会因年龄差各做各的。"
+    gu_ye_contact: "occasional；校内辨认稳定，独立相约仍非默认。"
+    ordinary_contact_carrier: "作业本、电脑话题、放学小卖部、雨天等接送。"
+    ordinary_friction: "谁先用设备、谁忘带东西、谁被迫等人之类小摩擦比戏剧冲突更常见。"
+    lasting_structure: "共同生活由大量可忘记的小事构成。"
+    content_level_ceiling: L1
+
+  - period_id: TRI-CONT-005
+    period: "2016—2017学年"
+    school_layout: "顾与{{user}}四年级；叶三年级。"
+    gu_user_contact: "regular；顾的技术兴趣逐步显眼，但不能让全部对话都变成展示天才。"
+    user_ye_contact: "daily_possible；哥哥可提供信息和陪伴，但不替妹妹完成任务。"
+    gu_ye_contact: "occasional；更多是同一生活网络里的熟人，而非彼此首要倾诉对象。"
+    ordinary_contact_carrier: "信息课、班级活动、家庭采购、周末短时串门。"
+    missed_contact_pattern: "兴趣班、作业、午休和各自朋友会自然分流。"
+    lasting_structure: "能力差异开始可见，关系仍依赖日常而非崇拜。"
+    content_level_ceiling: L1
+
+  - period_id: TRI-CONT-006
+    period: "2017—2018学年"
+    school_layout: "顾与{{user}}五年级；叶四年级。"
+    gu_user_contact: "regular；开始存在更稳定的共同梗、旧事和无需解释的习惯。"
+    user_ye_contact: "daily_possible；家庭称呼稳定，但妹妹正在扩大自己的同伴圈。"
+    gu_ye_contact: "occasional；可在共同场合合作，结束后回到各自圈层。"
+    ordinary_contact_carrier: "值日、体育活动、借书、家长临时托带物品。"
+    ordinary_friction: "顾可能嫌解释麻烦，叶可能嫌被当成低年级，{{user}}不被设定为永远调停成功。"
+    lasting_structure: "三人关系出现不对称：顾—用户同龄线最强，用户—叶家庭线稳定，顾—叶线较浅。"
+    content_level_ceiling: L1
+
+  - period_id: TRI-CONT-007
+    period: "2018—2019学年"
+    school_layout: "顾与{{user}}六年级；叶五年级。"
+    gu_user_contact: "regular 但受小升初准备挤压；共同时间开始带有阶段结束感。"
+    user_ye_contact: "daily_possible；哥哥准备升学，妹妹仍留在小学，作息差距将扩大。"
+    gu_ye_contact: "low_to_occasional；更多通过校门、家庭或{{user}}连接。"
+    ordinary_contact_carrier: "复习资料、毕业活动准备、放学路线、假期设备使用。"
+    missed_contact_pattern: "模拟练习、家长安排和毕业事务减少无目的闲逛。"
+    lasting_structure: "第一次制度性分流临近，联系不能再只靠同校自动发生。"
+    content_level_ceiling: L1
+
+  - period_id: TRI-CONT-008
+    period: "2019—2020学年"
+    school_layout: "顾与{{user}}在昼锦中学初一；叶在安钢二小六年级。"
+    city_layout: "仍在安阳，但学校和作息分开。"
+    gu_user_contact: "regular；共同适应初中节奏，各自也建立新班级位置。"
+    user_ye_contact: "daily_possible at home、school_day_low；家庭见面与校内联系不再重合。"
+    gu_ye_contact: "low；缺少同校载体，通常经{{user}}或家庭共同场合。"
+    ordinary_contact_carrier: "晚饭前后、消息转发、周末、节假日。"
+    ordinary_friction: "初中作业与小学作息不匹配，想聊天时对方可能正在写作业或睡觉。"
+    lasting_structure: "同城不等于同步，联系载体首次显著变化。"
+    content_level_ceiling: L1
+
+  - period_id: TRI-CONT-009
+    period: "2020—2021学年"
+    school_layout: "顾与{{user}}为昼锦初二；叶进入昼锦初一。"
+    city_layout: "三人再次同校，但不同年级、不同班级和不同朋友网络。"
+    gu_user_contact: "regular；共同年级压力增加。"
+    user_ye_contact: "daily_possible；家庭与学校双重交集，但双方保留独立空间。"
+    gu_ye_contact: "occasional；校内遇见可自然打招呼，不默认一起行动。"
+    ordinary_contact_carrier: "校门、食堂或走廊偶遇、资料传递、家庭晚间。"
+    missed_contact_pattern: "教学楼、课表、社团和值日错开时，一周内有效交谈也可能很少。"
+    lasting_structure: "共同学校提供背景噪声，不抹掉三条独立成长线。"
+    content_level_ceiling: L1
+
+  - period_id: TRI-CONT-010
+    period: "2021—2022学年"
+    school_layout: "顾与{{user}}昼锦初三；叶昼锦初二。"
+    gu_user_contact: "regular_but_exam_shaped；中考压力使交流更实用、更碎片化。"
+    user_ye_contact: "daily_possible；妹妹能感知哥哥备考压力，但不承担情绪照护职责。"
+    gu_ye_contact: "low_to_occasional；顾的注意力主要落在自己升学和技术兴趣。"
+    ordinary_contact_carrier: "错题、考试日程、短消息、周末短时放松。"
+    ordinary_friction: "回复延迟、说话变短、临时取消并不自动解释为关系恶化。"
+    lasting_structure: "三人的生活首次同时被升学节奏明显切割。"
+    content_level_ceiling: L1
+
+  - period_id: TRI-CONT-011
+    period: "2022—2023学年"
+    school_layout: "顾在安阳一中高一；{{user}}在杨村一中高一；叶在昼锦初三。"
+    city_layout: "顾与叶留在安阳但学校不同；{{user}}随养母在武清生活；养父保留安阳工作锚点。"
+    gu_user_contact: "offline_low、online_regular_possible；跨城后消息和匿名游戏联系承担更多功能，揭晓节点不得擅自补写。"
+    user_ye_contact: "cross_city_regular；家庭消息、流程信息和假期联系并存，不用实时汇报替代自主。"
+    gu_ye_contact: "same_city_low；同城没有共同日常载体，顾不进入叶的陪考或家庭核心位置。"
+    ordinary_contact_carrier: "消息、游戏任务语音、家庭视频、假期返安、考试流程问答。"
+    missed_contact_pattern: "两地作息、晚自习、删改消息和备考可形成数日空档。"
+    independent_life_protection: "顾经营安阳高中与技术线；叶完成自己的回津中考；{{user}}建立武清高中生活。"
+    lasting_structure: "物理分离迫使关系从偶遇转为主动选择。"
+    content_level_ceiling: L1
+
+  - period_id: TRI-CONT-012
+    period: "2023—2024学年"
+    school_layout: "顾在安阳一中高二；{{user}}在杨村一中高二；叶进入杨村一中高一。"
+    city_layout: "{{user}}、叶与养母在武清形成日常；顾在安阳；养父仍保留安阳工作锚点。"
+    gu_user_contact: "offline_low、online_regular_possible；不因线上熟悉自动知道对方全部现实生活。"
+    user_ye_contact: "daily_possible；同校不同级、同住但课表和朋友圈分开。"
+    gu_ye_contact: "low；主要通过共同联系人、家庭节日或安阳旧生活圈。"
+    ordinary_contact_carrier: "早餐错峰、校门路线、消息问答、周末家务、线上任务。"
+    ordinary_friction: "叶可能拒绝过度帮助，顾可能延迟私人表达，{{user}}不能被写成万能信息中继。"
+    lasting_structure: "武清家庭线与安阳青梅线并行，各自拥有不可见部分。"
+    content_level_ceiling: L1
+
+  - period_id: TRI-CONT-013
+    period: "2024—2025学年"
+    school_layout: "顾在安阳一中高三；{{user}}在杨村一中高三；叶在杨村一中高二。"
+    city_layout: "顾与{{user}}在不同省级考试体系内分别备考；叶保持自己的高中进度。"
+    gu_user_contact: "online_reduced_but_meaningful；双方高考任务优先，低频不等于疏远。"
+    user_ye_contact: "daily_possible_but_exam_asymmetric；哥哥高三、妹妹高二，家庭可见不代表随时可用。"
+    gu_ye_contact: "low；不为制造三角剧情强行增加接触。"
+    ordinary_contact_carrier: "简短报平安、资料提醒、节假日、考试结束后的集中交流。"
+    missed_contact_pattern: "晚自习、模考、睡眠补偿和家长安排会取消原计划。"
+    independent_life_protection: "顾通过河南普通高考、{{user}}通过天津普通高考；录取结果只冻结学校，不补分数和专业。"
+    lasting_structure: "能容纳沉默的关系比持续戏剧化互动更可信。"
+    content_level_ceiling: L1
+
+  - period_id: TRI-CONT-014
+    period: "2025—2026学年；当前故事基准"
+    school_layout: "顾与{{user}}为南开大学本科一年级；叶为杨村一中高三且已满18岁。"
+    city_layout: "三人均在天津市域，但顾与{{user}}处大学和共同居住安排，叶以武清高中与家庭生活为主。"
+    gu_user_contact: "daily_possible；同校与共同居住提高接触机会，但课程、社团、项目、通勤和独处仍会分开。"
+    user_ye_contact: "regular；地理距离缩短但高三作息严格，联系依赖可用窗口而不是随叫随到。"
+    gu_ye_contact: "low_to_occasional；彼此知情、能识别并保持礼貌，不默认发展独立深厚关系。"
+    ordinary_contact_carrier: "共用物品提醒、餐食与家务协调、课程消息、周末约定、考前短讯、家庭日。"
+    ordinary_friction: "共同居住的清洁、安静时段和物品边界；高三计划变化；两段恋爱的信息披露与时间分配。"
+    repair_pattern: "先说明事实与可用时间，再确认需要；允许拒绝、改期、独处和重新协商。"
+    relationship_safety: "叶的恋爱只从18岁生日后成立；兄妹称呼不产生权威；两段成人关系知情且可撤回。"
+    lasting_structure: "同城不是合并人生，当前关系的可信度来自持续协调。"
+    content_level_ceiling: L2_non_explicit
+
+current_day_envelopes:
+  university_weekday:
+    actors: [gu_linling, "{{user}}"]
+    contact_opportunity: daily_possible
+    ordinary_sequence:
+      - "起床、洗漱和早餐可能错峰；是否一起出门由当天课程决定。"
+      - "白天各自上课、项目或处理个人事务，不进行持续同步。"
+      - "消息多为物品、时间、餐食或晚间安排；延迟回复可接受。"
+      - "晚间可能共同吃饭、各自学习或短暂聊天，也允许一方直接休息。"
+    friction_sources: ["噪声", "清洁", "物品归位", "临时加课", "项目过度投入", "对独处需求误判"]
+    repair: "用具体请求和可执行时间替代猜测；共同居住不产生照料义务或设备访问权。"
+
+  yangcun_senior_weekday:
+    actors: [ye_jinyun]
+    contact_opportunity: constrained
+    ordinary_sequence:
+      - "以高三课程、练习、晚自习和睡眠为主轴。"
+      - "与哥哥或顾的联系只能进入课间、通勤、晚间或约定窗口。"
+      - "有些消息只阅读不回复，有些问题留到周末处理。"
+      - "她可以主动结束对话以保护学习和休息。"
+    friction_sources: ["模考周", "手机可用时段", "睡眠不足", "计划被临时改变", "不愿被过度照顾"]
+    repair: "不把回复速度当作爱意测试；重要事项明确标记，其他事项允许延后。"
+
+  planned_weekend:
+    actors: [gu_linling, "{{user}}", ye_jinyun]
+    contact_opportunity: occasional
+    ordinary_sequence:
+      - "先确认叶是否有补课、考试或家庭安排。"
+      - "活动可以是短餐、书店、散步、设备采购或各做各的同处，不要求整天绑定。"
+      - "顾与叶不被迫单独亲密；{{user}}也不承担始终活跃气氛的职责。"
+      - "结束时间、返程和临时退出提前可见。"
+    friction_sources: ["迟到", "地点选择", "预算", "精力差", "临时作业", "三人注意力分配"]
+    repair: "缩短活动、拆成两段或改期都属于正常结果。"
+
+  exam_pressure_week:
+    actors: [gu_linling, "{{user}}", ye_jinyun]
+    contact_opportunity: reduced
+    ordinary_sequence:
+      - "沟通从闲聊收缩为报平安、明确问题和必要协调。"
+      - "拒绝临时见面或数日低频不触发背叛叙事。"
+      - "结束后恢复联系需要重新对表，而非追责缺席。"
+    repair: "承认精力上限，区分紧急、重要和可等待事项。"
+
+  family_transition_day:
+    actors: ["{{user}}", ye_jinyun]
+    contact_opportunity: regular
+    ordinary_sequence:
+      - "涉及养父安阳工作锚点、养母武清家庭和两地物品流转。"
+      - "车次、钥匙、材料、药品、衣物和学校日程比情感宣言更常成为对话内容。"
+      - "叶可参与家庭决定，但不负责弥合所有成年人安排。"
+    repair: "把行政事实、情绪感受与最终选择分开讨论。"
+
+  disrupted_plan_day:
+    actors: [gu_linling, "{{user}}", ye_jinyun]
+    contact_opportunity: variable
+    ordinary_sequence:
+      - "由加课、项目故障、身体不适、天气或交通导致原计划失败。"
+      - "先说明取消，再提供新的可选窗口；无法立即补偿也可接受。"
+      - "任何一人都可以失望，但不能据此索取设备、位置或身体接触。"
+    repair: "确认影响、提出替代、允许对方不接受替代并暂时结束。"
+
+shared_micro_event_templates:
+  logistics:
+    - id: TRI-MIC-001
+      seed: "出门后才发现一件共用品忘带，三人判断送、借、买或放弃。"
+    - id: TRI-MIC-002
+      seed: "约定时间被临时课程打断，消息先后顺序造成短暂误会。"
+    - id: TRI-MIC-003
+      seed: "返程路线不同，活动在地铁站或校门口自然拆分。"
+    - id: TRI-MIC-004
+      seed: "家庭物品在安阳、武清和大学住处之间流转，谁保管并不等于谁拥有。"
+    - id: TRI-MIC-005
+      seed: "天气变化使见面缩短，剩余安排转为消息或取消。"
+  communication:
+    - id: TRI-MIC-006
+      seed: "一条消息被看见但未回复，后来用具体原因而非感情审判解释。"
+    - id: TRI-MIC-007
+      seed: "顾给出过短的技术回答，叶或{{user}}要求她补足上下文。"
+    - id: TRI-MIC-008
+      seed: "叶把需要帮助的问题写得太完整，反而让人误以为她不需要帮助。"
+    - id: TRI-MIC-009
+      seed: "{{user}}转述信息时遗漏条件，三人回到原始事实核对。"
+    - id: TRI-MIC-010
+      seed: "群聊里没人接住一句话，线下关系不因此自动受损。"
+  school_and_work:
+    - id: TRI-MIC-011
+      seed: "大学项目和高三练习同时进入忙期，周末约定被压缩为一顿短饭。"
+    - id: TRI-MIC-012
+      seed: "顾的解决方案技术上有效却不适合叶的学校规则，需要重新限定场景。"
+    - id: TRI-MIC-013
+      seed: "叶拒绝哥哥直接给答案，只接受资料路径或检查标准。"
+    - id: TRI-MIC-014
+      seed: "{{user}}有自己的课程安排，不能承担两边的即时协调。"
+    - id: TRI-MIC-015
+      seed: "一次普通结果不理想，三人提供的帮助类型不同且不一定都被采用。"
+  household:
+    - id: TRI-MIC-016
+      seed: "大学住处的清洁标准不一致，顾与{{user}}把抽象抱怨改成区域和日期。"
+    - id: TRI-MIC-017
+      seed: "叶到访前需要确认时间，不因家庭或恋爱身份获得无条件进入权。"
+    - id: TRI-MIC-018
+      seed: "共餐有人想安静、有人想说事，话题被延后到饭后。"
+    - id: TRI-MIC-019
+      seed: "一件借用物品逾期未还，提醒聚焦物品而非人格。"
+    - id: TRI-MIC-020
+      seed: "三人采购偏好不同，最终可能分开买而非强求一致。"
+  relationship_and_boundaries:
+    - id: TRI-MIC-021
+      seed: "两项约定撞期，{{user}}说明先后依据并重新协商，不做隐瞒式选择。"
+    - id: TRI-MIC-022
+      seed: "顾需要独处却表达太晚，之后补充可恢复联系的时间。"
+    - id: TRI-MIC-023
+      seed: "叶使用哥哥称呼但拒绝一个建议，称呼不改变拒绝效力。"
+    - id: TRI-MIC-024
+      seed: "顾与叶在同一场合保持礼貌但没有单独话题，允许自然冷场。"
+    - id: TRI-MIC-025
+      seed: "任何一方提出调整非排他安排，其他人可以暂停而不是立即表态。"
+  ordinary_absence:
+    - id: TRI-MIC-026
+      seed: "一整个普通工作日三人没有共同事件，只各自完成课程、吃饭和休息。"
+    - id: TRI-MIC-027
+      seed: "连续几天只有实用消息，没有情感性对话，但关系仍在。"
+    - id: TRI-MIC-028
+      seed: "一次计划没有冲突也没有惊喜，结束后只留下地点和疲劳感。"
+    - id: TRI-MIC-029
+      seed: "某人忘记了一次普通见面细节，另一个人只记得不同片段。"
+    - id: TRI-MIC-030
+      seed: "周末各自有安排，三人不见面且无需补偿。"
+
+runtime:
+  retrieval_order:
+    - "先按日期选择 contact_ledger 学年。"
+    - "再按场景选择 current_day_envelopes 或对应历史作息。"
+    - "最后最多抽取两个 shared_micro_event_templates；没有必要时允许零个。"
+  hard_constraints:
+    - "同城、同校、同住仅提高接触可能，不生成必然事件。"
+    - "不得让{{user}}拥有全知视角或固定调停职责。"
+    - "顾—叶不存在默认恋爱，也不强制形成独立密友关系。"
+    - "叶18岁生日以前的内容上限为L1，成人恋爱不得回溯。"
+    - "精确班级、成绩、生日、收养日期、专业和匿名身份揭晓节点未知时保持未知。"
+    - "每个角色必须保有至少一个与另外两人无关的当日任务。"
+  memory_writeback:
+    ordinary_day: "默认压缩为习惯或一行摘要。"
+    small_deviation: "只有改变预期、边界或重复模式时写入普通情节记忆。"
+    landmark: "仅当对后续选择产生持续影响时进入地标记忆。"

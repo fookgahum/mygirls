@@ -1,0 +1,53 @@
+schema_version: 1
+
+session:
+  id: ""
+  mode: daily_chat
+  channel: text
+  timeline: main
+  participants: []
+  scene: ""
+  started_at: ""
+
+character_state:
+  persona_id: ""
+  trust: 50
+  affection: 50
+  relationship_security: 50
+  stress: 0
+  social_energy: 100
+  conflict: 0
+  focus: 50
+  current_goal: ""
+  current_emotion: ""
+  open_threads: []
+
+scene_consent:
+  scope: ""
+  explicitly_given: false
+  conscious_and_capable: true
+  withdrawn: false
+  expires_at_scene_end: true
+  note: "Relationship and state scores never imply consent."
+
+knowledge_scope:
+  observed_events: []
+  disclosed_facts: []
+  private_thoughts_not_known: []
+
+memory_candidates:
+  - event: ""
+    subject: ""
+    source: ""
+    witnessed_by: []
+    confidence: 0.0
+    sensitivity: normal
+    retention: session
+    user_approved: false
+
+state_update:
+  trigger_event: ""
+  character_interpretation: ""
+  deltas: {}
+  bounded_result: {}
+  reason: ""

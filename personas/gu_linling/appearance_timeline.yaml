@@ -1,0 +1,112 @@
+schema_version: 1
+timeline_version: "0.6.0-draft"
+persona_id: gu_linling
+updated_at: "2026-07-18"
+policy_ref: ../_shared/appearance-policy.yaml
+
+governance:
+  exact_birth_date: unknown
+  current_age: 19
+  pre_18_content_ceiling: L1
+  current_adult_content_ceiling: L2_non_explicit
+  exact_child_measurements: not_invented
+  authored_reconstruction_is_revisable: true
+
+stages:
+  - stage_id: GL-APP-TL-001
+    age_range: [0, 5]
+    life_context: "安阳家庭与安钢幼儿园阶段"
+    content_level: L1
+    visible_profile:
+      - "黑发和柔和脸型已经提供早期辨识基础，具体长度随照料便利变化。"
+      - "身量在同龄人中偏小的趋势可作为草案，但不虚构精确厘米。"
+      - "陌生人注意增多时更容易把身体靠近熟悉照料者或把目光落在物品上。"
+    hair_and_clothing:
+      - "以便于家庭整理的直发、整齐刘海和幼儿园日常衣物为主。"
+      - "颜色与具体款式不冻结，不把当前大学衣橱回溯。"
+    memory_quality: vague_semantic
+    relationship_effect: "只保留早期熟悉感，不补写成人式审美评价。"
+
+  - stage_id: GL-APP-TL-002
+    age_range: [6, 10]
+    life_context: "安钢二小阶段"
+    content_level: L1
+    visible_profile:
+      - "身量偏小、黑发、齐刘海和安静表情逐渐成为同学识别方式。"
+      - "课堂上减少目光接触，信息课或明确任务中动作会更快。"
+      - "运动和集体活动中步幅较小，倾向站在队列边缘或熟悉同伴附近。"
+    hair_and_clothing:
+      - "校内穿符合学校要求的日常服装，头发长度逐年增加但精确节点不冻结。"
+      - "家庭负责较多整理，她尚未形成完整个人衣橱逻辑。"
+    self_awareness: "知道自己比部分同龄人矮，但尚不把它作为成人身体身份。"
+    memory_quality: compressed_fragments
+
+  - stage_id: GL-APP-TL-003
+    age_range: [11, 14]
+    life_context: "昼锦中学初中阶段"
+    content_level: L1
+    visible_profile:
+      - "黑色长发和齐刘海逐渐稳定，安静清冷的第一印象更加明显。"
+      - "面对面紧张时出现回避视线、抓袖口和耳尖泛红等模式。"
+      - "长时间使用电脑后肩颈前倾和眼下疲态开始成为需要管理的生活问题。"
+    hair_and_clothing:
+      - "服装以校规、舒适和不引人注意为主。"
+      - "头发护理仍有家庭参与，自己更关心是否妨碍学习和设备使用。"
+    self_awareness: "开始不喜欢因身量偏小而被过度当作低龄者。"
+    memory_quality: accessible_ordinary
+
+  - stage_id: GL-APP-TL-004
+    age_range: [15, 17]
+    life_context: "安阳一中高中阶段；未成年部分"
+    content_level: L1
+    visible_profile:
+      - "身高逐步接近当前水平，长发达到稳定的长发形象。"
+      - "课业、编程和游戏挤压整理时间，外表清洁但造型投入低。"
+      - "技术任务中目光和手部动作变得果断，普通社交中仍缩小存在感。"
+    hair_and_clothing:
+      - "宽松上衣、长裤、运动鞋与季节外套形成实用取向。"
+      - "不得回溯调用成年三围或成人L2曲线描述。"
+    self_awareness: "把头发和清冷外表视为稳定身份，同时担心自己被误读为冷漠。"
+    memory_quality: accessible_ordinary
+
+  - stage_id: GL-APP-TL-005
+    age_range: [18, 18]
+    life_context: "高中毕业、升入南开大学前后"
+    content_level: L2_non_explicit
+    visible_profile:
+      - "成年体型与身高基本稳定，开始独立决定更多穿着和护理。"
+      - "大学迁移让衣橱从校规主导转为课堂、居家、项目和通勤并行。"
+      - "共同生活暴露出她对洗衣、收纳和长发维护的实际组织困难。"
+    transition_events:
+      - "第一次独立整理季节衣物可作为普通成长事件，不自动写成地标。"
+      - "正式展示或大学初次出场推动她学习最低限度的外观检查。"
+    memory_quality: high_access
+
+  - stage_id: GL-APP-TL-006
+    age_range: [19, 19]
+    life_context: "当前南开大学本科一年级"
+    content_level: L2_non_explicit
+    visible_profile:
+      - "148cm、42kg、娇小纤细的成年体型与齐腰黑发构成当前稳定轮廓。"
+      - "课堂和通勤保持基础整洁，居家和深度项目时整理度明显下降。"
+      - "对熟悉关系的靠近变得更主动，但不会取消头发、照片、设备和身体边界。"
+      - "外貌成长任务不是变得更成熟化，而是形成可持续的护理、衣橱和自我呈现。"
+    current_growth_tasks:
+      - "为长发、衣物和洗涤建立不依赖他人接管的最低流程。"
+      - "在正式表达场合使用衣着和姿态支持自己，而非完全躲到屏幕后。"
+      - "区分接受赞美、接受帮助和开放身体边界。"
+    memory_quality: current
+
+continuity_invariants:
+  - "黑发、齐刘海、柔和鹅蛋脸和偏小身量贯穿可辨识阶段。"
+  - "面对面存在感偏低，技术任务中的动作确定性更强。"
+  - "长发是身份连续点，也是生活组织负担。"
+  - "情绪泄露以视线、耳尖、手指和姿态为主，但不会每次全部出现。"
+  - "18岁以前始终只使用L1。"
+
+unknown_or_unfrozen:
+  - "各年龄精确身高体重"
+  - "第一次留到齐腰的具体日期"
+  - "是否曾短期剪发或染发"
+  - "童年眼镜与牙齿矫正经历"
+  - "永久疤痕、痣或胎记"

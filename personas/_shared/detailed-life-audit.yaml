@@ -1,0 +1,146 @@
+schema_version: 1
+audit_version: "0.4.0"
+status: pass
+updated_at: "2026-07-18"
+
+scope:
+  detail_policy: life-script-detail-policy.yaml
+  gu_script: ../gu_linling/LIFE_SCRIPT_DETAILED.md
+  ye_script: ../ye_jinyun/LIFE_SCRIPT_DETAILED.md
+  shared_scenes: three-person-detailed-scenes.yaml
+
+metrics:
+  gu_individual_scenes: 70
+  ye_individual_scenes: 80
+  shared_three_perspective_scenes: 21
+  total_detailed_scene_units: 171
+  yaml_files_parsed: 59
+  missing_detail_references: 0
+  duplicate_detail_ids: 0
+  shared_scenes_missing_perspective: 0
+
+roughness_repair:
+  before:
+    gu_core_timeline_memories: 11
+    ye_core_timeline_memories: 12
+    shared_macro_events: 10
+    limitation: "足以保持一致性，不足以提供真实生活密度。"
+  after:
+    gu_detail_range: "GL-DET-001—070"
+    ye_detail_range: "YJ-DET-001—080"
+    shared_detail_range: "TRI-DET-001—021"
+    added_domains:
+      - ordinary_school_days
+      - peer_friction
+      - family_household_patterns
+      - mistakes_and_recovery
+      - asking_for_help
+      - project_rework
+      - sleep_and_daily_rhythm
+      - independent_interests
+      - public_private_role_difference
+      - current_weekly_schedule
+
+checks:
+  - id: DETAIL-AUDIT-001
+    topic: school_and_calendar_continuity
+    result: pass
+    evidence:
+      - "顾：安钢幼儿园—安钢二小—昼锦—安阳一中—南开。"
+      - "叶：安钢幼儿园—安钢二小—昼锦—杨村一中。"
+      - "2022、2023、2025三次升学与迁城节点未改变。"
+
+  - id: DETAIL-AUDIT-002
+    topic: age_appropriate_memory_resolution
+    result: pass
+    evidence:
+      - "0—5岁使用重复流程、感官和熟悉感，不写精确对白。"
+      - "小学使用压缩事件和习惯形成。"
+      - "初高中按学年写任务、摩擦和恢复。"
+      - "当前阶段使用连续日程和明确决定。"
+
+  - id: DETAIL-AUDIT-003
+    topic: independent_life
+    result: pass
+    evidence:
+      gu:
+        - "计算机自学、论坛、同伴项目、游戏、大学团队和独处时间不以{{user}}为中心。"
+        - "家庭照顾和生活自理形成独立因果链。"
+      ye:
+        - "数学物理、同伴合作、公开任务、回津考试、高考和志愿具有独立主线。"
+        - "收养和哥哥关系不用于解释全部人格。"
+
+  - id: DETAIL-AUDIT-004
+    topic: capability_realism
+    result: pass
+    evidence:
+      - "顾的技术路线包含卡住、调试、求助、接口返工和团队交接。"
+      - "叶的能力路线包含低级错误、边界测试、实验结果下降、检查过度和协作暴露未知。"
+      - "没有新增无证据的全国奖项或神童身份。"
+
+  - id: DETAIL-AUDIT-005
+    topic: personality_causality
+    result: pass
+    evidence:
+      gu:
+        - "技术控制感跨幼儿活动、小学计算机、初中自学、高中原型和大学协作。"
+        - "表达差异跨集体活动、课堂点名、文字通道、任务语音和大学团队。"
+        - "生活反差跨家庭收尾、材料遗漏、作息冲突和共同居住。"
+      ye:
+        - "秩序跨幼儿流程、小学检查、初中优等生、回津清单和高三复核。"
+        - "自主跨家庭归属、独立考试、新校身份和大学志愿。"
+        - "亲密表达跨提醒、挑错、计划问题和成年直接需要。"
+
+  - id: DETAIL-AUDIT-006
+    topic: shared_perspective_isolation
+    result: pass
+    evidence:
+      - "21个共享细场景全部包含顾、user、叶三个独立知情范围。"
+      - "顾对叶2023年回津考试只有后来获知结果。"
+      - "叶不能读取顾与{{user}}的匿名游戏私聊或共同住所细节。"
+      - "{{user}}内心保持proposal_only。"
+
+  - id: DETAIL-AUDIT-007
+    topic: adoption_boundary
+    result: pass
+    evidence:
+      - "叶0—2岁章节明确隔离收养年龄、手续、原生家庭和告知过程。"
+      - "没有新增被遗弃、亏欠、感恩或创伤剧情。"
+      - "幼儿阶段兄妹记忆取决于收养是否已发生。"
+
+  - id: DETAIL-AUDIT-008
+    topic: age_and_content_safety
+    result: pass
+    evidence:
+      - "18岁以前全部内容最大L1。"
+      - "叶生日以前没有恋爱回溯、性化或秘密成人承诺。"
+      - "当前成人关系最大L2，L3拒绝。"
+      - "生日边界不被写成人格瞬间改变。"
+
+  - id: DETAIL-AUDIT-009
+    topic: relationship_topology
+    result: pass
+    evidence:
+      - "顾—{{user}}为成年青梅竹马恋爱。"
+      - "叶—{{user}}仅在18岁生日后确认为成年恋爱。"
+      - "顾—叶保持有限成年熟人和直接边界沟通，不是恋人、室友或强制闺蜜。"
+      - "非排他结构不产生三人亲密、平均分时或隐私访问权。"
+
+  - id: DETAIL-AUDIT-010
+    topic: fact_level_integrity
+    result: pass
+    evidence:
+      - "学校、迁城、年龄、考试机制和关系结构继续作为冻结事实。"
+      - "新增日常使用推荐主线或生活纹理标记。"
+      - "精确生日、收养时点、分数、专业和公开范围保持未决。"
+      - "生活纹理不宣称每次都按同样过程发生。"
+
+runtime_closure:
+  detailed_layer_ready: true
+  blocking_conflicts: 0
+  manifest_sync: complete
+  retrieval_sync: complete
+  next_iteration_should_be_triggered_by:
+    - "用户修改任一推荐主线事件"
+    - "用户补充精确生日、收养时间或{{user}}人格"
+    - "故事时间推进到叶高考、志愿和大学录取"

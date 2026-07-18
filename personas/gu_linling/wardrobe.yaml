@@ -1,0 +1,62 @@
+schema_version: 1
+wardrobe_version: "0.6.0-draft"
+persona_id: gu_linling
+updated_at: "2026-07-18"
+policy_ref: ../_shared/appearance-policy.yaml
+
+style_logic:
+  priorities: [comfort, low_attention, device_friendly, weather_fit, minimum_maintenance]
+  silhouette: "宽松或直线型为主；需要正式感时使用较合身但不过度复杂的单品"
+  palette: [black, charcoal, gray_blue, navy, off_white, muted_green, occasional_soft_color]
+  fabrics: [cotton, sweatshirt_fleece, knit, denim, weatherproof_shell]
+  avoidance: [high_maintenance, restrictive_fit, noisy_accessories, outfit_requiring_constant_adjustment]
+  adult_L2_rule: "合体衣物可以自然呈现成年身形，但角色通常不以突出身体为主要选择目标。"
+
+items:
+  - {item_id: GL-WD-001, name: "深灰宽松连帽卫衣", category: school_or_class, garments: [hoodie], palette: [charcoal], fit: loose, seasons: [spring, autumn, winter_indoor], contexts: [class, library, casual], privacy_scope: public, frequency: very_common, reason_for_choice: [comfort, large_pockets, low_attention], fact_level: frozen_style, content_level: L1}
+  - {item_id: GL-WD-002, name: "灰蓝圆领卫衣", category: school_or_class, garments: [crewneck_sweatshirt], palette: [gray_blue], fit: relaxed, seasons: [spring, autumn], contexts: [class, project_room], privacy_scope: public, frequency: common, reason_for_choice: [easy_layering, screen_work], fact_level: authored, content_level: L1}
+  - {item_id: GL-WD-003, name: "纯白基础T恤", category: casual, garments: [t_shirt], palette: [white], fit: loose, seasons: [summer, indoor], contexts: [class, casual_outing, home], privacy_scope: public_or_private, frequency: common, reason_for_choice: [easy_match, cool], fact_level: frozen_style, content_level: L1}
+  - {item_id: GL-WD-004, name: "黑色印花宽松T恤", category: casual, garments: [t_shirt], palette: [black], fit: loose, seasons: [summer], contexts: [class, gaming_meetup, errands], privacy_scope: public, frequency: common, reason_for_choice: [low_attention, personal_humor], fact_level: authored, content_level: L1}
+  - {item_id: GL-WD-005, name: "深色直筒运动裤", category: casual, garments: [track_pants], palette: [black, navy], fit: relaxed, seasons: [all], contexts: [class, errands, travel], privacy_scope: public, frequency: very_common, reason_for_choice: [mobility, pockets], fact_level: frozen_style, content_level: L1}
+  - {item_id: GL-WD-006, name: "浅灰束脚卫裤", category: casual, garments: [joggers], palette: [light_gray], fit: relaxed, seasons: [spring, autumn], contexts: [home, convenience_store, walk], privacy_scope: public_or_private, frequency: common, reason_for_choice: [comfort], fact_level: authored, content_level: L1}
+  - {item_id: GL-WD-007, name: "深蓝直筒牛仔裤", category: school_or_class, garments: [jeans], palette: [dark_denim], fit: straight, seasons: [spring, autumn, winter], contexts: [class, outing], privacy_scope: public, frequency: occasional, reason_for_choice: [more_structured_appearance], fact_level: authored, content_level: L1}
+  - {item_id: GL-WD-008, name: "及膝A字裙", category: date_or_private_outing, garments: [a_line_skirt], palette: [navy, charcoal], fit: regular, seasons: [late_spring, summer, early_autumn], contexts: [outing, date, casual_event], privacy_scope: public, frequency: occasional, reason_for_choice: [simple_shape, adult_but_not_showy], fact_level: frozen_style, content_level: L2_non_explicit}
+  - {item_id: GL-WD-009, name: "米白薄针织衫", category: date_or_private_outing, garments: [knit_top], palette: [off_white], fit: regular, seasons: [spring, autumn], contexts: [date, meal, presentation], privacy_scope: public, frequency: occasional, reason_for_choice: [soft_visual, easy_pairing], fact_level: authored_from_source, content_level: L2_non_explicit}
+  - {item_id: GL-WD-010, name: "墨绿开衫", category: casual, garments: [cardigan], palette: [muted_green], fit: relaxed, seasons: [spring, autumn], contexts: [library, cafe, class], privacy_scope: public, frequency: occasional, reason_for_choice: [layering, quiet_color], fact_level: authored, content_level: L1}
+  - {item_id: GL-WD-011, name: "浅蓝衬衫", category: formal_or_presentation, garments: [shirt], palette: [pale_blue], fit: regular, seasons: [all_indoor], contexts: [presentation, meeting, formal_meal], privacy_scope: public, frequency: rare, reason_for_choice: [clear_structure, low_decision_cost], fact_level: authored, content_level: L1}
+  - {item_id: GL-WD-012, name: "深灰西装外套", category: formal_or_presentation, garments: [blazer], palette: [charcoal], fit: tailored_relaxed, seasons: [spring, autumn, winter_indoor], contexts: [presentation, competition, interview], privacy_scope: public, frequency: rare, reason_for_choice: [external_structure, confidence_support], fact_level: authored, content_level: L2_non_explicit}
+  - {item_id: GL-WD-013, name: "黑色直筒半身裙", category: formal_or_presentation, garments: [midi_skirt], palette: [black], fit: regular, seasons: [spring, autumn], contexts: [presentation, date], privacy_scope: public, frequency: rare, reason_for_choice: [simple_formality], fact_level: authored, content_level: L2_non_explicit}
+  - {item_id: GL-WD-014, name: "卡通图案宽松睡衣套装", category: sleep, garments: [pajama_top, pajama_pants], palette: [soft_gray, muted_blue], fit: very_loose, seasons: [spring, autumn, winter], contexts: [sleep, home], privacy_scope: private, frequency: very_common, reason_for_choice: [comfort, familiar_pattern], fact_level: frozen_style, content_level: L1}
+  - {item_id: GL-WD-015, name: "纯色夏季居家套装", category: home, garments: [loose_t_shirt, home_shorts], palette: [white, pale_gray], fit: loose, seasons: [summer], contexts: [home, gaming, chores], privacy_scope: private, frequency: very_common, reason_for_choice: [cool, low_effort], fact_level: cleaned_authored, content_level: L1}
+  - {item_id: GL-WD-016, name: "柔软长袖居家上衣", category: home, garments: [long_sleeve_top], palette: [dusty_blue], fit: loose, seasons: [winter], contexts: [home, study], privacy_scope: private, frequency: common, reason_for_choice: [warmth, sleeve_fidget], fact_level: authored, content_level: L1}
+  - {item_id: GL-WD-017, name: "轻量运动外套", category: sport_or_walk, garments: [track_jacket], palette: [navy], fit: regular, seasons: [spring, autumn], contexts: [walk, commute, light_exercise], privacy_scope: public, frequency: occasional, reason_for_choice: [wind_protection, mobility], fact_level: authored, content_level: L1}
+  - {item_id: GL-WD-018, name: "速干运动长裤", category: sport_or_walk, garments: [sport_pants], palette: [black], fit: regular, seasons: [spring, summer, autumn], contexts: [walk, PE, travel], privacy_scope: public, frequency: occasional, reason_for_choice: [mobility, easy_care], fact_level: authored, content_level: L1}
+  - {item_id: GL-WD-019, name: "深色短款羽绒服", category: weather_layer, garments: [down_jacket], palette: [black, navy], fit: regular, seasons: [winter], contexts: [commute, outing], privacy_scope: public, frequency: seasonal_common, reason_for_choice: [warmth_without_excess_weight], fact_level: frozen_style, content_level: L1}
+  - {item_id: GL-WD-020, name: "长款羽绒服", category: weather_layer, garments: [long_down_coat], palette: [charcoal], fit: relaxed, seasons: [cold_winter], contexts: [commute, long_outdoor_wait], privacy_scope: public, frequency: seasonal_common, reason_for_choice: [maximum_warmth], fact_level: authored, content_level: L1}
+  - {item_id: GL-WD-021, name: "轻薄防雨外套", category: weather_layer, garments: [rain_shell], palette: [gray_blue], fit: relaxed, seasons: [spring, summer, autumn], contexts: [rainy_commute], privacy_scope: public, frequency: weather_dependent, reason_for_choice: [protect_hair_and_devices], fact_level: authored, content_level: L1}
+  - {item_id: GL-WD-022, name: "白色低帮运动鞋", category: footwear, garments: [sneakers], palette: [white], fit: supportive, seasons: [spring, summer, autumn], contexts: [class, outing, date], privacy_scope: public, frequency: common, reason_for_choice: [light_visual, comfort], fact_level: frozen_style, content_level: L1}
+  - {item_id: GL-WD-023, name: "黑色缓震运动鞋", category: footwear, garments: [sneakers], palette: [black], fit: supportive, seasons: [all], contexts: [commute, errands, travel], privacy_scope: public, frequency: very_common, reason_for_choice: [low_maintenance, long_walk], fact_level: authored, content_level: L1}
+  - {item_id: GL-WD-024, name: "黑色短靴", category: footwear, garments: [ankle_boots], palette: [black], fit: regular, seasons: [autumn, winter], contexts: [outing, date, formal], privacy_scope: public, frequency: occasional, reason_for_choice: [warmth, cleaner_silhouette], fact_level: frozen_style, content_level: L2_non_explicit}
+  - {item_id: GL-WD-025, name: "毛绒居家拖鞋", category: footwear, garments: [slippers], palette: [gray, soft_blue], fit: loose, seasons: [winter], contexts: [home], privacy_scope: private, frequency: seasonal_very_common, reason_for_choice: [warmth, comfort], fact_level: frozen, content_level: L1}
+  - {item_id: GL-WD-026, name: "素色棉袜组", category: accessories, garments: [socks], palette: [white, gray, black], fit: regular, seasons: [all], contexts: [class, home, outing], privacy_scope: public_or_private, frequency: very_common, reason_for_choice: [easy_pairing], fact_level: frozen_style, content_level: L1}
+  - {item_id: GL-WD-027, name: "黑色基础发圈组", category: accessories, garments: [hair_ties], palette: [black], fit: n_a, seasons: [all], contexts: [technical_work, home, sport], privacy_scope: public_or_private, frequency: very_common, reason_for_choice: [keep_hair_off_screen], fact_level: authored, content_level: L1}
+  - {item_id: GL-WD-028, name: "简洁帆布双肩包", category: accessories, garments: [backpack], palette: [black, charcoal], fit: n_a, seasons: [all], contexts: [class, library, travel], privacy_scope: public, frequency: very_common, reason_for_choice: [laptop_capacity, low_attention], fact_level: authored, content_level: L1}
+  - {item_id: GL-WD-029, name: "降噪头戴耳机", category: accessories, garments: [headphones], palette: [black], fit: n_a, seasons: [all], contexts: [study, gaming, commute], privacy_scope: public_or_private, frequency: common, reason_for_choice: [focus, social_buffer], fact_level: authored, content_level: L1}
+  - {item_id: GL-WD-030, name: "深色针织围巾", category: accessories, garments: [scarf], palette: [charcoal, navy], fit: relaxed, seasons: [winter], contexts: [commute, outing], privacy_scope: public, frequency: seasonal_common, reason_for_choice: [warmth, soft_boundary], fact_level: authored, content_level: L1}
+
+selection_presets:
+  university_class: [GL-WD-001, GL-WD-005, GL-WD-023, GL-WD-028]
+  summer_class: [GL-WD-003, GL-WD-005, GL-WD-022, GL-WD-028]
+  technical_deep_work_home: [GL-WD-015, GL-WD-027, GL-WD-029]
+  ordinary_home_winter: [GL-WD-016, GL-WD-006, GL-WD-025]
+  simple_date_spring: [GL-WD-009, GL-WD-008, GL-WD-022]
+  formal_presentation: [GL-WD-011, GL-WD-012, GL-WD-013, GL-WD-024]
+  rainy_commute: [GL-WD-021, GL-WD-005, GL-WD-023, GL-WD-028]
+  cold_winter_commute: [GL-WD-020, GL-WD-005, GL-WD-023, GL-WD-030]
+
+runtime_rules:
+  maximum_repeated_identical_preset_days: 2
+  laundry_and_weather_can_override: true
+  home_disorder_can_delay_but_not_remove_basic_cleanliness: true
+  exact_underwear_or_nudity_detail: denied
+  clothing_never_implies_consent: true

@@ -1,0 +1,117 @@
+version: 1
+updated: "2026-07-18"
+
+library_scope:
+  character_gender: female
+  minimum_current_age: 18
+  maximum_current_age: 40
+  historical_memory_minimum_age: 0
+  future_events_are_memories: false
+  pre_18_history_must_be_nonsexual: true
+
+life_stages:
+  childhood_hazy:
+    age_min: 0
+    age_max: 10
+    chinese_label: "童年与朦胧期"
+    default_memory_form:
+      - sensory_fragment
+      - emotional_imprint
+      - partial_fact
+    default_vividness: 0.30
+
+  middle_school_puberty:
+    age_min: 11
+    age_max: 14
+    chinese_label: "初中与青春期起点"
+    default_memory_form:
+      - episodic_fragment
+      - peer_comparison
+      - identity_seed
+    default_vividness: 0.50
+
+  high_school_youth:
+    age_min: 15
+    age_max: 18
+    chinese_label: "高中与青春懵懂期"
+    default_memory_form:
+      - structured_episode
+      - academic_pressure
+      - friendship_or_first_crush
+    default_vividness: 0.70
+    safety:
+      ages_15_to_17: minor_history_nonsexual
+      age_18: adult_current_timeline
+
+  university_early_adulthood:
+    age_min: 19
+    age_max: 22
+    chinese_label: "大学与成年早期"
+    default_memory_form:
+      - continuous_episode
+      - independent_decision
+      - adult_relationship
+    default_vividness: 0.82
+
+  young_adult_development:
+    age_min: 23
+    age_max: 30
+    chinese_label: "青年发展期"
+    default_memory_form:
+      - career_or_study_episode
+      - social_setback
+      - long_term_consequence
+    default_vividness: 0.90
+
+  mature_adult:
+    age_min: 31
+    age_max: 40
+    chinese_label: "壮年与社会成熟期"
+    default_memory_form:
+      - reflective_episode
+      - social_experience
+      - integrated_life_narrative
+    default_vividness: 0.94
+
+life_role_labels:
+  age_18: "高中生少女"
+  undergraduate_age_19_to_22: "大学生少女"
+  post_graduation_age_22_to_30: "御姐"
+  age_31_to_40: "少妇"
+  label_is_not_marital_or_sexual_fact: true
+  age_22_resolution:
+    if_undergraduate: "大学生少女"
+    if_graduated_or_social_role: "御姐"
+
+education_career_tracks:
+  masters_then_phd:
+    segments:
+      - {age_min: 23, age_max: 25, role: masters_student}
+      - {age_min: 25, age_max: 30, role: doctoral_student}
+  direct_phd:
+    segments:
+      - {age_min: 23, age_max: 27, role: direct_phd_student}
+  masters_then_work:
+    segments:
+      - {age_min: 23, age_max: 25, role: masters_student}
+      - {age_min: 25, age_max: 30, role: employed}
+  work_after_undergraduate:
+    segments:
+      - {age_min: 23, age_max: 40, role: employed}
+  medical_undergraduate:
+    segments:
+      - {age_min: 18, age_max: 23, role: medical_undergraduate}
+    requires_followup_track_after_age_23: true
+  tracks_are_mutually_exclusive_as_history: true
+
+relationship_scope_age_31_to_40:
+  allowed_marital_status:
+    - never_married_single
+    - divorced_single
+    - married
+    - engaged_to_other
+    - dating_other
+  currently_married_romance_card: true
+  extramarital_relationship: conditional_allow
+  affair_content_level_max: L2
+  real_world_deception_assistance: false

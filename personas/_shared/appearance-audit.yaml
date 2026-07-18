@@ -1,0 +1,214 @@
+schema_version: 1
+audit_version: "0.6.0"
+status: pass
+audited_at: "2026-07-18"
+
+scope:
+  design: ../APPEARANCE_MODULE_DESIGN.md
+  policy: appearance-policy.yaml
+  schemas:
+    - ../_schemas/appearance-profile.template.yaml
+    - ../_schemas/wardrobe-item.template.yaml
+    - ../_schemas/appearance-state.template.yaml
+  gu:
+    profile: ../gu_linling/appearance.yaml
+    timeline: ../gu_linling/appearance_timeline.yaml
+    wardrobe: ../gu_linling/wardrobe.yaml
+  ye:
+    profile: ../ye_jinyun/appearance.yaml
+    timeline: ../ye_jinyun/appearance_timeline.yaml
+    wardrobe: ../ye_jinyun/wardrobe.yaml
+
+measured_density:
+  gu_linling:
+    recognition_markers: 5
+    face_subfields: 9
+    hair_subfields: 11
+    body_detail_groups: 5
+    expression_states_excluding_recovery: 9
+    movement_contexts: 6
+    voice_channel_contexts: 5
+    self_perception_fields: 8
+    timeline_stages: 6
+    wardrobe_items: 30
+    wardrobe_categories: 10
+    appearance_tests: 8
+  ye_jinyun:
+    recognition_markers: 5
+    face_subfields: 9
+    hair_subfields: 11
+    body_detail_groups: 5
+    expression_states_excluding_recovery: 10
+    movement_contexts: 6
+    voice_channel_contexts: 5
+    self_perception_fields: 8
+    timeline_stages: 5
+    wardrobe_items: 30
+    wardrobe_categories: 10
+    appearance_tests: 8
+  combined:
+    wardrobe_items: 60
+    timeline_stages: 11
+    recognition_markers: 10
+    appearance_ids: 81
+    appearance_tests: 16
+    duplicate_appearance_ids: 0
+
+density_gates:
+  - gate: recognition_markers
+    minimum_per_character: 4
+    gu_actual: 5
+    ye_actual: 5
+    result: pass
+  - gate: face_subfields
+    minimum_per_character: 8
+    gu_actual: 9
+    ye_actual: 9
+    result: pass
+  - gate: hair_subfields
+    minimum_per_character: 8
+    gu_actual: 11
+    ye_actual: 11
+    result: pass
+  - gate: body_detail_groups
+    minimum_per_character: 4
+    gu_actual: 5
+    ye_actual: 5
+    result: pass
+  - gate: expression_states
+    minimum_per_character: 8
+    gu_actual: 9
+    ye_actual: 10
+    result: pass
+  - gate: movement_contexts
+    minimum_per_character: 6
+    gu_actual: 6
+    ye_actual: 6
+    result: pass
+  - gate: voice_contexts
+    minimum_per_character: 5
+    gu_actual: 5
+    ye_actual: 5
+    result: pass
+  - gate: self_perception_fields
+    minimum_per_character: 6
+    gu_actual: 8
+    ye_actual: 8
+    result: pass
+  - gate: timeline_stages
+    minimum_per_character: 5
+    gu_actual: 6
+    ye_actual: 5
+    result: pass
+  - gate: wardrobe_items
+    minimum_per_character: 24
+    gu_actual: 30
+    ye_actual: 30
+    result: pass
+  - gate: wardrobe_categories
+    minimum_per_character: 10
+    gu_actual: 10
+    ye_actual: 10
+    result: pass
+
+source_governance_checks:
+  frozen_facts_preserved:
+    gu: "148cm、42kg、78B/56/79、黑色齐腰长发、齐刘海、褐色杏眼、鹅蛋脸、白皙易泛红、娇小纤细。"
+    ye: "165cm、48kg、82/56/84、紫色双马尾、精致面部、白皙纤细和整洁挺直。"
+    result: pass
+  authored_fields_labeled:
+    finding: "眉眼鼻唇细化、鞋码、惯用手、声线、护理、自我认知和衣橱扩展均保留authored或低置信度标记。"
+    result: pass
+  unknowns_preserved:
+    items:
+      - "永久疤痕、痣和胎记"
+      - "精确童年身高体重"
+      - "叶瑾芸紫色头发的自然/染发/风格化机制"
+      - "眼镜、牙齿矫正与医疗经历"
+    result: pass
+  raw_source_runtime_access: denied
+  forbidden_old_source_terms_scanned_in_six_character_files: 0
+  deleted_minor_material_reconstructed: false
+  result: pass
+
+age_and_content_checks:
+  gu_current_age: 19
+  ye_current_age: 18
+  ye_status: just_turned_18
+  current_adult_ceiling: L2_non_explicit
+  pre_18_ceiling: L1
+  adult_measurements_in_pre_18_timeline: false
+  adult_romance_backdated: false
+  adult_recollection_raises_minor_level: false
+  explicit_L3: denied
+  result: pass
+
+visual_differentiation:
+  gu:
+    signature: "娇小、齐腰黑发、齐刘海、褐色杏眼、低存在感、技术任务动作增强。"
+    emotional_leakage: "视线、耳尖、衣角、手机和肩部收拢。"
+    wardrobe_logic: "舒适、低注视、设备友好、整理成本低。"
+  ye:
+    signature: "修长、紫色双马尾、锐利目光、挺直姿态、整洁清晰。"
+    emotional_leakage: "耳尖、指尖、发圈对称、资料重排、语速和姿态僵硬。"
+    wardrobe_logic: "整洁、结构、场合匹配、时间管理和紫色识别点。"
+  shared_fixed_expression_template: false
+  same_wardrobe_logic: false
+  result: pass
+
+runtime_integration:
+  persona_versions:
+    gu: "0.6.0-draft"
+    ye: "0.6.0-draft"
+  character_core_refs_added: true
+  expression_behavior_refs_added: true
+  state_memory_dynamic_defaults_added: true
+  state_memory_appearance_refs_added: true
+  scene_renderer_refs_added: true
+  manifest_policy_and_files_added: true
+  manifest_load_order_added: true
+  test_suites_added: true
+  renderer_order: "年龄与内容等级→观察者可见范围→识别点→动作相关动态特征→可选衣着/成年轮廓→最近使用惩罚→隐私与同意检查"
+  ordinary_scene_feature_budget: [0, 2]
+  recent_usage_window_scenes: 5
+  whole_body_scan_template: denied
+  no_appearance_description_is_valid: true
+  result: pass
+
+privacy_and_agency_checks:
+  stranger_can_access_measurements: false
+  familiar_person_can_access_unshared_body_data: false
+  romantic_partner_has_default_touch_permission: false
+  sibling_term_has_default_touch_permission: false
+  cohabitation_opens_wardrobe_or_device: false
+  clothing_implies_consent: false
+  blushing_or_silence_implies_consent: false
+  photo_capture_retention_forwarding_and_publication_separated: true
+  appearance_overrides_ability_or_goals: false
+  result: pass
+
+continuity_checks:
+  gu:
+    stable_markers_across_timeline: true
+    long_hair_as_identity_and_maintenance_cost: true
+    adult_L2_starts_at_18: true
+    current_university_wardrobe_present: true
+  ye:
+    stable_markers_across_freezable_timeline: true
+    purple_hair_origin_left_unknown: true
+    adult_L2_starts_at_18: true
+    current_high_school_wardrobe_present: true
+    adoption_timing_not_invented: true
+  temporary_state_can_expire: true
+  stable_fact_overwrite_by_runtime: denied
+  result: pass
+
+known_limits:
+  - "精确生日缺失，因此成年边界只能依赖当前已冻结年龄状态，不能定位到具体公历日。"
+  - "鞋码、惯用手、部分五官和声音是作者草案，不是用户冻结事实。"
+  - "杨村一中具体校服款式未核验，衣橱只保存受学校规则约束的通用校服节点。"
+  - "叶瑾芸紫色发色机制保持未知，不擅自改成自然遗传或染发经历。"
+  - "运行时状态是数据契约；没有独立应用进程时，由使用人格卡的场景编排器执行。"
+
+blocking_conflicts: []
+final_result: "pass_with_revisable_authored_details_and_no_blocking_conflicts"

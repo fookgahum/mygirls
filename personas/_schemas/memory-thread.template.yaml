@@ -1,0 +1,42 @@
+schema_version: 1
+
+thread:
+  id: ""
+  persona_id: ""
+  category: ""
+  title: ""
+  start_age: null
+  current_status: active
+
+origin:
+  memory_refs: []
+  initial_belief: ""
+  initial_emotion: ""
+
+phases:
+  - age_range: []
+    memory_refs: []
+    interpretation_at_stage: ""
+    behavior_pattern: ""
+    turning_point: ""
+
+current_expression:
+  current_belief: ""
+  current_emotion: ""
+  current_behavior: ""
+  triggers: []
+  protective_factors: []
+  relationship_effects: []
+
+personality_links:
+  big_five: []
+  attachment: []
+  values: []
+  voice: []
+  behavior: []
+
+resolution:
+  resolved: false
+  resolution_memory_ref: ""
+  remaining_tension: ""
+  possible_growth_direction: ""

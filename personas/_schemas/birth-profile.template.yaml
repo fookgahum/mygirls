@@ -1,0 +1,104 @@
+schema_version: 1
+
+persona_id: ""
+
+canonical_birth_data:
+  gregorian_date: ""
+  local_time: ""
+  time_precision: unknown
+  birthplace:
+    country: ""
+    region: ""
+    city: ""
+    latitude: null
+    longitude: null
+  timezone: ""
+  daylight_saving_applied: false
+  true_solar_time_applied: false
+  source: author_assigned
+  confidence: 0.0
+
+age_reference:
+  reference_date: ""
+  age_on_reference_date: null
+
+lunar_calendar:
+  calendar_system: chinese_lunisolar
+  lunar_date: ""
+  is_leap_month: false
+  conversion_tool: ""
+  calculation_version: ""
+
+western_astrology:
+  zodiac_system: tropical
+  house_system: placidus
+  sun_sign: ""
+  moon_sign: ""
+  rising_sign: ""
+  planets: {}
+  houses: {}
+  aspects: []
+  calculation_tool: ""
+  uncertainty: []
+  narrative_keywords: []
+
+chinese_zodiac:
+  animal: ""
+  element: ""
+  year_boundary: lichun
+  uncertainty: []
+
+bazi:
+  calculation_convention:
+    year_boundary: lichun
+    month_boundary: solar_terms
+    day_rollover: midnight
+    time_basis: local_standard_time
+    true_solar_time_applied: false
+  pillars:
+    year:
+      heavenly_stem: ""
+      earthly_branch: ""
+    month:
+      heavenly_stem: ""
+      earthly_branch: ""
+    day:
+      heavenly_stem: ""
+      earthly_branch: ""
+    hour:
+      heavenly_stem: ""
+      earthly_branch: ""
+  day_master: ""
+  hidden_stems: {}
+  ten_gods: {}
+  five_elements:
+    wood: null
+    fire: null
+    earth: null
+    metal: null
+    water: null
+  yin_yang_balance: {}
+  luck_cycles: []
+  calculation_tool: ""
+  calculation_version: ""
+  uncertainty: []
+  narrative_keywords: []
+
+usage_policy:
+  narrative_weight: low
+  may_influence:
+    - imagery
+    - aesthetic_preferences
+    - birthday_scenes
+    - symbolic_contrasts
+  must_not_determine:
+    - consent
+    - moral_worth
+    - clinical_diagnosis
+    - fixed_behavior
+    - relationship_outcome
+
+validation:
+  recomputed: false
+  checked_against_canonical_age: false
+  notes: []

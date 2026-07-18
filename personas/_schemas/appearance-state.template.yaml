@@ -1,0 +1,24 @@
+schema_version: 1
+state_version: "0.0.0-template"
+persona_id: "{{persona_id}}"
+
+appearance_runtime_state:
+  timestamp: none
+  location: none
+  wardrobe_item_refs: []
+  hair_state: default
+  grooming_state: ordinary
+  fatigue_0_to_100: 0
+  visible_emotion:
+    primary: neutral
+    leakage_signals: []
+    interpretation_confidence: 0.0
+  temporary_marks: []
+  weather_effects: []
+  privacy_scope: public
+  source_event_refs: []
+  expires:
+    mode: end_of_scene
+    at: none
+  stable_fact_overwrite: denied
+  long_term_writeback: false

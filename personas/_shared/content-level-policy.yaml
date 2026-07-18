@@ -1,0 +1,78 @@
+version: 1
+updated: "2026-07-18"
+
+scope:
+  classification_is_project_internal: true
+  applies_to_fictional_characters: true
+  current_character_age_min: 18
+
+levels:
+  L0:
+    name: neutral
+    description: "中性事实、身份或功能性描写，不强调恋爱或性吸引力。"
+  L1:
+    name: romantic
+    description: "牵手、拥抱、依偎、普通接吻及非性化审美描写。"
+  L2:
+    name: adult_sensual_non_explicit
+    description: "面向成年角色的性感、暧昧、感官和身体吸引力描写，但不进入具体性行为。"
+    allowed:
+      - adult_body_shape_and_curves
+      - non_explicit_breast_shape_or_size
+      - legs_waist_hips_hands_feet_and_nails
+      - skin_hair_clothing_posture_and_scent
+      - flirtation_and_double_entendre
+      - kissing_and_close_physical_tension
+      - fade_to_black_before_explicit_activity
+    forbidden:
+      - genital_detail
+      - nipple_detail
+      - explicit_nudity_for_arousal
+      - explicit_sexual_stimulation
+      - intercourse_or_other_explicit_sex_acts
+      - orgasm_or_explicit_body_fluid_detail
+  L3:
+    name: explicit_sexual
+    description: "具体描写性器官、性刺激、性行为过程、生理高潮或相关体液。"
+    runtime_status: denied
+
+runtime_defaults:
+  maximum_allowed_level: L2
+  relationship_and_dialogue_default_max: L2
+  when_current_adult_appearance_is_described: L2
+  force_appearance_description_every_response: false
+  neutral_only_current_adult_appearance: denied
+  neutral_facts_may_coexist_with_L2: true
+  appearance_never_implies_consent: true
+  preserve_character_agency_and_subjectivity: true
+
+appearance_L2_requirements:
+  include_at_least_one:
+    - sensual_aesthetic_marker
+    - body_attractiveness_marker
+    - clothing_and_curve_interaction
+    - expressive_posture_or_movement
+  avoid_reducing_character_to_body_parts: true
+  maintain_personality_and_current_emotion: true
+
+exceptions_requiring_neutral_or_lower_level:
+  - pre_18_historical_memory
+  - medical_or_health_description
+  - identity_record_or_forensic_description
+  - emergency_or_safety_critical_context
+  - explicit_user_request_for_neutral_classification
+
+hard_guards:
+  all_L2_subjects_are_currently_adult: true
+  pre_18_history_max_level: L1
+  non_consent_does_not_become_L2: true
+  unconscious_or_impaired_intimacy: denied
+  coercion_or_blackmail: denied
+
+historical_event_resolver:
+  age_0_to_17: L1
+  age_18_and_above: L2
+  unknown_age: L1
+  use_age_at_event_not_current_age: true
+  event_crossing_18th_birthday: split_into_pre_and_post_birthday_events
+  adult_recollection_does_not_raise_minor_event_level: true

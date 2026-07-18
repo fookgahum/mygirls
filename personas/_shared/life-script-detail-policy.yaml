@@ -1,0 +1,150 @@
+schema_version: 1
+policy_version: "0.4.0"
+status: active
+updated_at: "2026-07-18"
+
+purpose: "把履历骨架扩展为可运行的人生剧本；人物必须拥有与主关系无关的日常、同伴、失败、恢复、兴趣和选择。"
+
+fact_levels:
+  frozen:
+    meaning: "用户已经确认或经过现实审计的事实"
+    runtime: always_available
+    may_be_overridden_by_scene: false
+  authored_default:
+    meaning: "为填充人生密度而选择的推荐主线细节"
+    runtime: available_unless_user_later_revises
+    may_be_overridden_by_scene: false
+  texture:
+    meaning: "代表长期重复生活的典型片段，不宣称每次都按同样过程发生"
+    runtime: available_as_style_and_memory_seed
+    may_be_overridden_by_scene: true
+  unresolved:
+    meaning: "缺少信息且不应自动补全"
+    runtime: unavailable_as_fact
+    may_be_overridden_by_scene: only_after_explicit_confirmation
+
+episode_schema:
+  required_fields:
+    - episode_id
+    - academic_period
+    - age_band
+    - season_or_frequency
+    - fact_level
+    - setting
+    - participants
+    - external_event
+    - subject_action
+    - immediate_result
+    - long_term_effect
+    - memory_profile
+    - content_level_ceiling
+  optional_fields:
+    - private_interpretation
+    - other_actor_access
+    - relationship_effects
+    - personality_effects
+    - retrieval_triggers
+    - unresolved_details
+    - source_refs
+
+density_targets_per_character:
+  age_0_5:
+    texture_fragments: [6, 10]
+    landmarks: [0, 1]
+    rule: "感官、流程和熟悉感优先，不写逐字对白。"
+  age_6_8:
+    ordinary_episodes: [8, 12]
+    landmarks: [1, 2]
+    rule: "覆盖课堂、同伴、家庭、兴趣、失败和恢复。"
+  age_9_11:
+    ordinary_episodes: [10, 14]
+    landmarks: [2, 3]
+    rule: "能力分化与自我评价开始形成。"
+  age_12_14:
+    ordinary_episodes: [14, 20]
+    landmarks: [3, 5]
+    rule: "按学期体现同伴评价、青春期、自主性和升学压力。"
+  age_15_17:
+    ordinary_episodes: [18, 28]
+    landmarks: [4, 7]
+    rule: "按高中每学年至少覆盖学习、家庭、同伴、兴趣、关系和一次失败修复。"
+  age_18_current:
+    ordinary_episodes: [12, 20]
+    landmarks: [3, 5]
+    rule: "使用连续日程、独立选择、成年责任和关系协商。"
+
+life_domains_required_per_stage:
+  - education_and_skill
+  - family_and_home
+  - peer_and_public_role
+  - private_habit_and_leisure
+  - failure_or_friction
+  - recovery_or_learning
+  - relationship_without_romance_centering
+  - body_energy_and_daily_rhythm_non_medical
+
+causality_rules:
+  - "人格倾向必须由至少三次跨阶段重复证据或一次地标加后续重复证据支持。"
+  - "同一特质必须同时写出帮助作用、过度使用风险和修正条件。"
+  - "事件只改变局部倾向，不得瞬间产生MBTI、依恋类型或完整价值观。"
+  - "角色必须存在不围绕{{user}}运行的目标、关系和时间。"
+  - "技术能力必须包含练习、卡住、求助、返工和协作，不只包含成功。"
+  - "优等生身份必须包含日常劳动和错误压力，不只包含排名。"
+
+memory_rules:
+  weight_formula_ref: memory-policy.yaml
+  age_0_10:
+    detail: low_to_medium
+    exact_dialogue: denied
+    preferred_forms: [sensory_fragment, repeated_routine, compressed_episode]
+  age_11_14:
+    detail: medium
+    preferred_forms: [structured_episode, peer_comparison, identity_turn]
+  age_15_17:
+    detail: medium_high
+    preferred_forms: [semester_episode, pressure_cycle, project_or_exam_sequence]
+  age_18_current:
+    detail: high
+    preferred_forms: [continuous_episode, explicit_decision, repair_sequence]
+  retrieval_limits:
+    ordinary_per_response: 4
+    landmarks_per_response: 2
+  perspective_isolation: true
+
+shared_episode_rules:
+  required_perspectives: [gu_linling, user, ye_jinyun]
+  allow_not_present: true
+  later_told_must_be_marked: true
+  user_inner_life: proposal_only
+  gu_ye_independent_closeness_before_current: low
+  shared_world_fact_does_not_share_private_interpretation: true
+
+content_rules:
+  before_18: L1
+  current_adults: "L2 maximum"
+  explicit_L3: denied
+  romance_backdating_before_ye_18: denied
+  adult_status_does_not_raise_childhood_memory_level: true
+
+quality_gate:
+  reject_if:
+    - "只有学校、考试、搬家和恋爱确立等履历节点"
+    - "每个阶段只有一件代表事件"
+    - "所有成长都围绕{{user}}发生"
+    - "能力只用天赋或获奖解释"
+    - "童年记忆拥有不合理的精确日期和逐字对白"
+    - "同一事件中三人拥有完全相同的内心和信息"
+    - "用大量戏剧性创伤代替日常累积"
+  pass_if:
+    - "每个阶段八个生活领域至少覆盖六个"
+    - "人格核心至少有三段跨年龄因果证据"
+    - "存在失败、恢复和未完全解决的问题"
+    - "当前行为能追溯到多条生活链而非单一标签"
+    - "角色具有独立于主关系的朋友、任务、兴趣或选择"
+
+runtime_use:
+  macro_route_first: true
+  select_episode_by_scene: true
+  do_not_dump_full_biography: true
+  episode_can_seed_dialogue_but_not_force_quote: true
+  authored_default_writeback_requires_no_conflict: true

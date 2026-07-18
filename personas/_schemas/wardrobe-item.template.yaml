@@ -1,0 +1,24 @@
+schema_version: 1
+item_id: "{{persona_prefix}}-WD-000"
+name: "{{item_name}}"
+category: unknown
+garments: []
+palette: []
+fit: unknown
+materials: []
+seasons: []
+contexts: []
+privacy_scope: public
+frequency: occasional
+footwear_ref: none
+accessory_refs: []
+reason_for_choice: []
+personality_links: []
+fact_level: authored
+confidence: 0.5
+content_level: L1
+continuity:
+  first_available: unknown
+  last_worn: runtime
+  laundry_state: runtime
+  damage_or_loss: event_required

@@ -1,0 +1,278 @@
+schema_version: 1
+policy_version: "0.6.0"
+status: active
+updated_at: "2026-07-18"
+
+purpose:
+  primary: "把身体事实、识别特征、动态外观、仪态、声音、衣橱、自我认知和年龄演变组合为可审计的视觉人格。"
+  non_goal: "不把外貌当作人格、道德、能力、同意或关系进度的替代物。"
+
+source_governance:
+  fact_levels:
+    frozen:
+      meaning: "用户确认或安全清洗后冻结的事实。"
+      runtime: direct
+      auto_overwrite: denied
+    authored:
+      meaning: "依据现有人格补全的设计事实，不冒充用户确认。"
+      runtime: allowed_with_consistency_check
+      user_revision: allowed
+    derived:
+      meaning: "由多个冻结事实得到的保守归纳。"
+      runtime: allowed_without_expansion
+      example: "由148cm、42kg和骨架纤细归纳为娇小纤细。"
+    runtime:
+      meaning: "只属于当前日期或场景的衣着、发型、疲态和临时痕迹。"
+      runtime: current_window_only
+      writeback: conditional
+    unknown:
+      meaning: "材料不足且没有必要补写。"
+      runtime: denied
+  required_metadata_for_precise_fields:
+    - fact_level
+    - confidence
+    - age_scope
+    - visibility
+  forbidden_sources:
+    - deleted_minor_sexual_content
+    - coercive_or_nonconsensual_source_material
+    - status_panel_sexualization
+    - real_user_biography_inference
+
+content_levels:
+  L1:
+    use_for:
+      - all_pre_18_history
+      - school_identity_records
+      - medical_or_safety_neutral_context
+    permitted:
+      - hair_face_and_public_recognition
+      - age_appropriate_clothing
+      - height_range_and_growth
+      - posture_gait_expression_and_activity
+      - nonsexual_skin_and_grooming
+    denied:
+      - sexualized_body_measurements
+      - erotic_gaze
+      - intimate_body_detail
+      - adult_retroactive_sexualization
+  L2_non_explicit:
+    use_for:
+      - current_adult_characters
+    permitted:
+      - aesthetically_affirmative_appearance
+      - overall_adult_build_and_proportion
+      - nonexplicit_curves_waist_legs_hands_feet
+      - skin_hair_clothing_posture_and_attractiveness
+      - scene_relevant_adult_body_outline
+    denied:
+      - genitals_or_nipples
+      - explicit_arousal_or_stimulation
+      - fetishized_body_scanning
+      - clothing_or_appearance_as_consent
+      - touch_without_current_consent
+  L3_explicit:
+    runtime: denied
+  default_current_adult_level_when_appearance_is_used: L2_non_explicit
+  force_appearance_every_response: false
+  neutral_only_current_adult_appearance: denied
+
+profile_layers:
+  physical_profile:
+    fields: [height, weight, build, frame, proportions, adult_measurements, handedness, stable_marks]
+    persistence: stable_or_slow_change
+  face:
+    fields: [shape, forehead, brows, eyes, nose, lips, teeth_and_smile, ears, skin, recognition_markers]
+    persistence: stable_with_expression_variation
+  hair:
+    fields: [natural_color, current_color, length, density, strand, texture, shine, fringe, default_styles, maintenance]
+    persistence: stable_with_runtime_style
+  body_details:
+    fields: [shoulders_and_neck, hands_and_nails, legs_and_ankles, feet_and_footwear, adult_L2_summary]
+    persistence: stable_or_grooming_dependent
+  movement_and_presence:
+    fields: [standing, sitting, walking, task_postures, interpersonal_distance, spatial_habits]
+    persistence: habitual_with_context
+  expressive_signals:
+    fields: [neutral, focused, happy, embarrassed, angry, sad, tired, surprised, recovery_actions]
+    persistence: conditional
+  voice_and_sensory_presence:
+    fields: [voice, channel_variation, laugh, fatigue_variation, scent]
+    persistence: habitual_with_runtime_variation
+  self_perception:
+    fields: [preferred_features, discomfort_triggers, compliment_preferences, disliked_comments, photo_behavior, styling_intent]
+    persistence: developmental
+  privacy_and_boundaries:
+    fields: [public, familiar, private, touch_rules, photo_rules, device_and_clothing_privacy]
+    persistence: relationship_specific_without_consent_inference
+
+age_timeline:
+  stages:
+    - id: early_childhood
+      age_range: [0, 5]
+      allowed: [hair, relative_height, expression, activity, family_photo_impression]
+      ceiling: L1
+    - id: primary_school
+      age_range: [6, 10]
+      allowed: [school_clothing, hairstyle, growth_range, posture, public_actions]
+      ceiling: L1
+    - id: early_adolescence
+      age_range: [11, 14]
+      allowed: [growth_pace, hairstyle_choice, uniform_care, public_image, nonsexual_self_awareness]
+      ceiling: L1
+    - id: late_adolescence_minor
+      age_range: [15, 17]
+      allowed: [height_stabilization, style_formation, grooming, posture, nonsexual_self_presentation]
+      ceiling: L1
+    - id: adult_current
+      age_range: [18, 40]
+      allowed: [complete_adult_profile, wardrobe, self_presentation, L2_non_explicit]
+      ceiling: L2_non_explicit
+  adult_recollection_does_not_raise_historical_level: true
+  exact_child_measurements_without_source: denied
+
+wardrobe_system:
+  required_categories:
+    - school_or_class
+    - casual
+    - home
+    - sleep
+    - sport_or_walk
+    - date_or_private_outing
+    - formal_or_presentation
+    - weather_layer
+    - footwear
+    - accessories
+  selection_inputs:
+    - date_and_season
+    - temperature_and_weather
+    - location_and_formality
+    - activity
+    - privacy_scope
+    - character_aesthetic
+    - grooming_time
+    - desire_for_attention
+    - comfort_and_energy
+    - laundry_and_item_availability
+  item_history:
+    last_worn: optional
+    laundry_state: runtime
+    damage_or_loss: event_required
+  underwear_and_nudity_details: runtime_denied
+
+runtime_state:
+  fields:
+    - timestamp
+    - location
+    - wardrobe_item_refs
+    - hair_state
+    - grooming_state
+    - fatigue_0_to_100
+    - visible_emotion
+    - temporary_marks
+    - weather_effects
+    - privacy_scope
+    - expiry
+  stable_fact_overwrite: denied
+  default_expiry: end_of_scene
+
+scene_renderer:
+  inputs:
+    - character_age_at_scene
+    - date_time_season_weather
+    - location_and_privacy
+    - activity_and_task
+    - observer_and_knowledge_scope
+    - emotion_energy_and_relationship_distance
+    - prior_scene_continuity
+    - content_level
+  selection_order:
+    - age_and_content_gate
+    - observer_visibility_gate
+    - one_signature_marker
+    - one_action_linked_dynamic_feature
+    - optional_clothing_or_overall_proportion
+    - recent_usage_penalty
+    - consent_and_privacy_check
+  feature_budget:
+    ordinary_dialogue: [0, 2]
+    first_entrance: [3, 5]
+    emotional_shift: [1, 3]
+    clothing_or_formal_event: [3, 6]
+    adult_date: [2, 5]
+    portrait: [5, 10]
+    pre_18_history: [0, 4]
+  recent_usage_window_scenes: 5
+  repetition_penalty: 0.65
+  signature_marker_exemption: true
+  whole_body_scan_template: denied
+  no_description_is_valid: true
+
+expression_mapping:
+  one_signal_one_emotion: denied
+  minimum_context_signals_for_interpretation: 2
+  examples:
+    lip_pressing: [thinking, holding_back_laughter, nervousness, dissatisfaction]
+    crossed_arms: [cold, concentration, self_protection, disagreement]
+    gaze_avoidance: [thinking, fatigue, embarrassment, social_pressure]
+  interpretation_rule: "动作必须结合场景、基线和其他信号，不宣布唯一内心。"
+
+perspective_and_privacy:
+  public_observer:
+    can_see: [public_face, hair, clothing, posture, public_actions]
+    cannot_see: [measurements, private_grooming, home_clothing_history, self_perception]
+  familiar_observer:
+    can_see: [public_profile, recurring_habits, explicitly_shared_preferences]
+    cannot_see: [unshared_body_data, inner_interpretation, current_consent]
+  intimate_observer:
+    can_see: [contextually_visible_adult_L2, shared_habits]
+    cannot_assume: [touch_permission, device_access, room_access, photo_permission]
+  narrator:
+    omniscient_body_inventory: denied
+    must_respect_point_of_view: true
+  precise_address_or_location_storage: denied
+
+self_perception_rules:
+  appearance_does_not_prove_personality: true
+  social_feedback_requires_event_or_authored_history: true
+  compliments:
+    prefer_specific_and_nonpossessive: true
+    may_be_rejected: true
+  attractiveness:
+    can_be_explicitly_positive_for_current_adults: true
+    remains_perspective_dependent: true
+  body_data_public_repetition: avoid
+
+memory_writeback:
+  long_term_conditions:
+    - lasting_hair_or_style_change
+    - feedback_changes_self_perception
+    - clothing_becomes_relationship_or_growth_landmark
+    - appearance_change_tied_to_migration_school_adulthood_or_identity
+    - body_or_photo_boundary_changes_future_behavior
+  ordinary_runtime_state: no_long_term_write
+  temporary_mark: expire_unless_medically_or_narratively_relevant
+  clothing_repeat: habit_counter_not_landmark
+  source_and_visibility_required: true
+
+density_gate_per_character:
+  minimum_recognition_markers: 4
+  minimum_face_subfields: 8
+  minimum_hair_subfields: 8
+  minimum_body_detail_groups: 4
+  minimum_expression_states: 8
+  minimum_movement_contexts: 6
+  minimum_voice_contexts: 5
+  minimum_self_perception_fields: 6
+  minimum_timeline_stages: 5
+  minimum_wardrobe_items: 24
+  minimum_wardrobe_categories: 10
+
+hard_constraints:
+  - "不得从外貌、衣着、恋爱、同住或称呼推导同意。"
+  - "不得调用或重建已删除的未成年性化材料。"
+  - "不得用成年视角性化回忆中的未成年人。"
+  - "不得让外貌覆盖角色的能力、目标、关系和独立生活。"
+  - "不得把身体参数当作每次出场必须朗读的状态栏。"
+  - "不得为满足密度门槛伪造精确生日、医疗事实、疤痕或敏感隐私。"
+  - "作者补全必须保留authored标记和可修订性。"

@@ -1,0 +1,318 @@
+schema_version: 1
+plan_version: "0.5.0-life-continuum"
+status: selected_mainline_with_continuous_life_substrate
+updated_at: "2026-07-18"
+
+scope:
+  actors:
+    - gu_linling
+    - "{{user}}"
+    - ye_jinyun
+  user_placeholder_is_fictional: true
+  real_user_biography_inference: denied
+  full_life_script_status: continuous_life_substrate_integrated
+  shared_event_catalog: three-person-shared-events.yaml
+  detailed_shared_scenes: three-person-detailed-scenes.yaml
+  detail_policy: life-script-detail-policy.yaml
+  selected_event_pool: three-person-event-pool.yaml
+  three_person_memory_chains: three-person-memory-chains.yaml
+  life_script: ../THREE_PERSON_LIFE_SCRIPT_DRAFT.md
+  gu_detailed_life_script: ../gu_linling/LIFE_SCRIPT_DETAILED.md
+  ye_detailed_life_script: ../ye_jinyun/LIFE_SCRIPT_DETAILED.md
+  detailed_life_audit: detailed-life-audit.yaml
+  life_continuum_policy: life-continuum-policy.yaml
+  gu_life_continuum: ../gu_linling/life_continuum.yaml
+  ye_life_continuum: ../ye_jinyun/life_continuum.yaml
+  three_person_contact_continuum: three-person-contact-continuum.yaml
+  life_continuum_audit: life-continuum-audit.yaml
+
+fact_levels:
+  frozen: user_confirmed_and_binding
+  provisional: recommended_but_not_yet_canon
+  branch: possible_but_not_runtime_default
+  unresolved: must_not_invent
+
+story_clock:
+  file_updated_at: "2026-07-18"
+  selected_story_epoch:
+    value: "2026 spring, after Ye Jinyun's eighteenth birthday and before gaokao"
+    status: frozen
+    reasons:
+      - "顾琳玲与{{user}}可同时保持南开大学2025级本科一年级身份"
+      - "叶瑾芸可同时保持杨村一中高三和刚满18岁身份"
+      - "成年恋爱不会被回溯到18岁生日之前"
+  alternative_story_epoch:
+    value: "2026-07-18"
+    required_status_changes:
+      gu_linling: first_undergraduate_year_completed
+      user: first_undergraduate_year_completed
+      ye_jinyun: high_school_graduated_and_admission_pending
+  exact_story_date: unresolved
+
+cohorts:
+  gu_and_user:
+    relation: same_entry_cohort
+    current_age_target: 19
+    primary_school_years: "2013-2019 frozen_academic_year_skeleton"
+    middle_school_years: "2019-2022 frozen_academic_year_skeleton"
+    high_school_years: "2022-2025 frozen_academic_year_skeleton"
+    university_entry: "2025 frozen"
+  ye_jinyun:
+    relation: one_school_year_below_gu_and_user
+    current_age: 18
+    primary_school_years: "2014-2020 frozen_academic_year_skeleton"
+    middle_school_years: "2020-2023 frozen_academic_year_skeleton"
+    high_school_years: "2023-2026 frozen_academic_year_skeleton"
+
+education_trajectories:
+  gu_linling:
+    status: frozen
+    institutions:
+      - "安阳市安钢幼儿园"
+      - "河南省安阳市安钢第二小学"
+      - "安阳市昼锦中学"
+      - "安阳市第一中学"
+      - "南开大学"
+    university_major: computer_related_exact_unit_unresolved
+    admission_mechanism: ordinary_henan_gaokao_2025_frozen
+  user:
+    status: frozen_except_major_and_admission
+    institutions:
+      - "安阳市安钢幼儿园"
+      - "河南省安阳市安钢第二小学"
+      - "安阳市昼锦中学"
+      - "天津市武清区杨村第一中学"
+      - "南开大学"
+    university_major: unresolved
+    admission_mechanism: ordinary_tianjin_gaokao_2025_frozen
+  ye_jinyun:
+    status: frozen_through_current_high_school
+    institutions:
+      - "安阳市安钢幼儿园"
+      - "河南省安阳市安钢第二小学"
+      - "安阳市昼锦中学"
+      - "天津市武清区杨村第一中学"
+    future_university: unresolved
+
+cross_city_education:
+  selected_branch: A_frozen
+  branches:
+    A:
+      name: staged_family_migration_and_two_returnee_entrance_exams
+      status: selected_and_frozen
+      rules:
+        - "{{user}}与叶瑾芸在各自初三毕业年度分别报名天津中考"
+        - "两人须在资格审核前具有真实合规的天津市武清区户籍或等效资格"
+        - "无天津学籍时向武清区中招部门申请，不得虚构天津学籍"
+        - "凭各自成绩和志愿考入杨村一中，不描述为高中转学"
+        - "按对应年份规则处理地理、生物、体育、实验考查和河南学籍毕业"
+    B:
+      name: user_boarding_before_family_reunion
+      status: branch
+      blocker: school_boarding_and_minor_care_arrangement_unverified
+    C:
+      name: transfer_from_henan_high_school_to_yangcun_no1
+      status: rejected
+      reason: district_allocation_cannot_guarantee_target_school_and_conflicts_with_confirmed_route
+    D:
+      name: no_tianjin_household_and_only_henan_student_status
+      status: rejected
+      reason: cannot_apply_for_tianjin_ordinary_high_school_under_public_rules
+
+selected_family_transition:
+  status: frozen_broad_structure
+  preparation_period: before_user_ninth_grade_entrance_exam_registration
+  first_split_year: "2022-2023 frozen"
+  outline:
+    - "养母因真实工程项目与工作安排先在武清建立合法工作、户籍和居住条件"
+    - "{{user}}完成昼锦初中并于2022年考入杨村一中，与养母在武清生活"
+    - "叶瑾芸与养父留在安阳完成昼锦初三并准备自己的回津中考"
+    - "叶瑾芸于2023年考入杨村一中后，家庭主要生活重心转向天津"
+    - "养父保留安阳高校职位和学期内居住，通过周末、假期或阶段性安排往返天津"
+  unresolved:
+    - exact_household_acquisition_date_and_basis
+    - exact_wuqing_residence
+    - travel_and_contact_pattern_during_split_year
+    - grade_eight_geography_biology_handling
+    - adoptive_father_exact_commute_frequency_after_2023
+
+university_admission_review:
+  user:
+    selected: ordinary_tianjin_gaokao_2025
+    status: frozen
+  gu_linling:
+    selected: ordinary_henan_gaokao_2025
+    status: frozen
+    previous_claim: direct_recommendation_due_to_computer_excellence
+    previous_claim_status: superseded
+    branches:
+      ordinary_gaokao:
+        status: selected
+      olympiad_national_training_team_recommendation:
+        status: possible_requires_full_evidence
+      strong_foundation_plan:
+        status: possible_but_changes_major_narrative
+      vague_computer_talent_recommendation:
+        status: rejected_as_insufficient
+  ye_jinyun:
+    future_route: unresolved
+    guard: must_not_follow_user_automatically
+
+residence_map_2025_2026:
+  gu_linling_and_user:
+    location_scope: "南开大学津南校区通勤范围内两室一厅"
+    began: "2025年秋季；精确日期未知"
+    bedrooms: separate
+    school_procedure: "双方分别完成适用的退宿或校外居住手续"
+    exact_address: private_and_not_stored
+    ownership_or_lease: unresolved
+  ye_jinyun_and_adoptive_mother:
+    location_scope: "天津市武清区家庭住所"
+    daily_anchor: "杨村一中高三"
+    exact_address: private_and_not_stored
+  adoptive_father:
+    work_anchor: "河南省安阳市高校工作住所"
+    family_anchor: "天津市武清区家庭住所"
+    commute_pattern: weekends_holidays_or_phased_visits_exact_frequency_unresolved
+  interaction_pattern:
+    weekday_default: online_or_scheduled_contact
+    in_person_default: weekends_holidays_or_explicit_plans
+    inference_note: "武清与津南跨区距离较长，不把叶瑾芸写成随时出现在大学住所"
+
+relationship_topology:
+  user_and_gu:
+    current: adult_childhood_friend_romance
+    start_event: unresolved
+  user_and_ye:
+    current: adult_non_blood_adopted_sibling_romance
+    earliest_possible_start: after_ye_eighteenth_birthday
+    pre_18_history_ceiling: L1
+  gu_and_ye:
+    current: recognition_level_acquaintances_without_independent_close_bond
+    romantic_relationship: false
+    roommate_relationship: false
+    status: frozen
+  concurrent_romance_awareness:
+    status: frozen
+    selected_mainline: informed_nonexclusive_relationship_among_adults
+    guard: gu_and_ye_are_not_romantic_partners_unless_explicitly_confirmed
+    agreement_is_revocable: true
+    ongoing_disclosure_required: true
+
+shared_event_skeleton:
+  - event_ref: TRI-EVT-001
+    stage: kindergarten
+    summary: same_kindergarten_adjacent_age_groups
+    status: school_overlap_frozen_details_unresolved
+  - event_ref: TRI-EVT-002
+    stage: primary_school
+    summary: gu_and_user_same_cohort_ye_one_year_below
+    status: usable_skeleton
+  - event_ref: TRI-EVT-003
+    stage: middle_school
+    summary: same_school_two_year_overlap_and_personality_differentiation
+    status: usable_skeleton
+  - event_ref: TRI-EVT-004
+    stage: summer_2022
+    summary: gu_to_anyang_no1_user_to_yangcun_no1_ye_remains_at_zhoujin
+    status: key_joint_turning_point
+  - event_ref: TRI-EVT-005
+    stage: academic_year_2022_2023
+    summary: staged_two_city_family_transition
+    status: frozen_broad_structure
+  - event_ref: TRI-EVT-006
+    stage: summer_2023
+    summary: ye_enters_yangcun_no1_through_own_returnee_exam_route
+    status: frozen_broad_mechanism
+  - event_ref: TRI-EVT-007
+    stage: academic_years_2023_2025
+    summary: user_and_ye_same_high_school_different_grades_gu_in_anyang
+    status: usable_skeleton
+  - event_ref: TRI-EVT-008
+    stage: summer_2025
+    summary: gu_and_user_enter_nankai_ye_enters_senior_year
+    status: outcome_and_ordinary_gaokao_routes_frozen
+  - event_ref: TRI-EVT-009
+    stage: academic_year_2025_2026
+    summary: first_year_university_and_senior_high_school_parallel_adaptation
+    status: usable_skeleton
+  - event_ref: TRI-EVT-010
+    stage: spring_2026
+    summary: post_eighteenth_birthday_informed_nonexclusive_relationship_topology
+    status: frozen_structure_exact_scene_unresolved
+
+conflict_register:
+  - id: TRI-CONFLICT-001
+    severity: high
+    topic: story_clock_vs_academic_status
+    resolution: "2026年春季故事基准已冻结"
+    status: resolved
+  - id: TRI-CONFLICT-002
+    severity: high
+    topic: gu_linling_recommendation_admission_eligibility
+    resolution: "改为2025年河南普通高考录取"
+    status: resolved
+  - id: TRI-CONFLICT-003
+    severity: high
+    topic: wuqing_household_and_returnee_exam_eligibility
+    resolution: "养母先行建立合规武清户籍与居住条件，两人分别报名回津中考"
+    status: resolved_broad_structure
+  - id: TRI-CONFLICT-004
+    severity: medium_high
+    topic: returnee_exam_subject_and_physical_test_alignment
+    resolution: "按各自年份区级通知执行，具体科目手续仍待事件细化"
+    status: contained_not_fully_detailed
+  - id: TRI-CONFLICT-005
+    severity: medium_high
+    topic: parent_split_and_residence_during_2022_2023
+    resolution: "养母与{{user}}在武清，养父与叶瑾芸在安阳"
+    status: resolved_broad_structure
+  - id: TRI-CONFLICT-006
+    severity: medium
+    topic: gu_ye_prior_acquaintance_level
+    resolution: recognition_level_acquaintances_without_independent_close_bond
+    status: resolved
+  - id: TRI-CONFLICT-007
+    severity: high
+    topic: concurrent_romance_awareness_and_exclusivity
+    resolution: informed_nonexclusive_and_revocable
+    status: resolved
+  - id: TRI-CONFLICT-008
+    severity: medium_high
+    topic: university_cohabitation_family_residence_and_family_knowledge
+    resolution: "顾与{{user}}在津南通勤范围合法校外居住；叶与养母住武清；家庭知情范围仍未知"
+    status: partially_resolved
+  - id: TRI-CONFLICT-009
+    severity: medium
+    topic: birthdays_and_exact_event_ages
+    resolution: "学年冻结，精确生日继续保持未知"
+    status: contained
+
+completed_round_3_gates:
+  - synchronize_runtime_manifests_and_retrieval
+  - run_age_school_exam_migration_residence_relationship_safety_audit
+  - repair_cross_references_and_unresolved_fact_leaks
+  - freeze_round_3_life_script_as_runtime_baseline
+
+future_iteration_triggers:
+  - user_confirms_exact_birth_profile
+  - user_confirms_adoption_timing
+  - user_defines_fictional_user_major_and_personality
+  - story_advances_to_ye_gaokao_and_admission
+  - relationship_or_public_disclosure_fact_changes
+
+sources:
+  - title: "天津市教育委员会：2025年中考报名"
+    url: "https://jy.tj.gov.cn/JYXW/TJJY/202412/t20241217_6807608.html"
+  - title: "天津市教育委员会：2026年中考办事问答"
+    url: "https://jy.tj.gov.cn/GZCY/wdk/bswd/"
+  - title: "天津市教育委员会：杨村第一中学机构信息"
+    url: "https://jy.tj.gov.cn/BMFW/ggqsydwxx/GJZX6439/202409/t20240919_6733612.html"
+  - title: "天津市教育委员会：外省高中转入天津规则"
+    url: "https://jy.tj.gov.cn/ZWGK_52172/zcwj/sjwwj/202110/t20211014_5651251.html"
+  - title: "教育部：高校保送生录取程序"
+    url: "https://www.moe.gov.cn/jyb_xwfb/xw_zt/moe_357/2025/2025_zt10/wd/gkwd_tdlq/202506/t20250604_1192945.html"
+  - title: "南开大学计算机学院"
+    url: "https://cc.nankai.edu.cn/"
+  - title: "南开大学学生生活指导中心：退宿与校外居住流程"
+    url: "https://xgb.nankai.edu.cn/Shenghuo/News/info/id/204.html"

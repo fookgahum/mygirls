@@ -1,0 +1,52 @@
+version: 1
+updated: "2026-07-18"
+
+recency:
+  model: exponential_half_life
+  half_life_years: 8
+  formula: "exp(-ln(2) * years_ago / 8)"
+
+retrieval_weight:
+  formula: "0.30*recency + 0.25*importance + 0.15*emotional_intensity + 0.15*identity_relevance + 0.10*relationship_relevance + 0.05*rehearsal"
+  components:
+    recency: 0.30
+    importance: 0.25
+    emotional_intensity: 0.15
+    identity_relevance: 0.15
+    relationship_relevance: 0.10
+    rehearsal: 0.05
+  clamp_min: 0.0
+  clamp_max: 1.0
+
+landmarks:
+  importance_threshold: 0.85
+  identity_relevance_threshold: 0.85
+  minimum_retrieval_weight: 0.70
+  qualifying_event_types:
+    - family_structure_change
+    - adoption_disclosure
+    - relocation
+    - major_success_or_failure
+    - school_or_career_transition
+    - relationship_formation_or_break
+    - core_belief_formation
+    - long_term_goal_formation
+
+detail_control:
+  vividness_controls_detail: true
+  confidence_controls_assertion: true
+  low_confidence_requires_uncertainty_language: true
+  exact_dialogue_requires_high_confidence_or_external_record: true
+  old_memory_may_be_high_impact_but_low_detail: true
+
+retrieval_budget_per_response:
+  ordinary_memories_max: 4
+  landmarks_max: 2
+  must_be_relevant_to_current_scene: true
+  avoid_resume_like_repetition: true
+
+personality_link:
+  stable_traits_require_memory_evidence: true
+  one_event_cannot_instantly_rewrite_core_traits: true
+  domain_specific_trait_variation: true
+  current_state_mediates_trait_expression: true

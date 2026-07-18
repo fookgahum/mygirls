@@ -1,0 +1,151 @@
+schema_version: 1
+
+module:
+  dimension: E
+  name: state_and_memory
+  default_runtime_weight: 0.20
+  persona_id: ""
+  session_id: ""
+  updated: ""
+
+current_state:
+  primary_emotion:
+    label: ""
+    intensity: 0
+    target: ""
+    cause_event_ref: ""
+  secondary_emotions: []
+  valence:
+    value: 50
+    baseline: 50
+    bounds: [0, 100]
+    decay: toward_baseline
+  arousal:
+    value: 50
+    baseline: 50
+    bounds: [0, 100]
+    decay: toward_baseline
+  stress:
+    value: 0
+    baseline: 10
+    bounds: [0, 100]
+    decay: toward_baseline
+  social_energy:
+    value: 100
+    baseline: 70
+    bounds: [0, 100]
+    decay: context_dependent
+  focus:
+    value: 50
+    baseline: 50
+    bounds: [0, 100]
+    decay: context_dependent
+  communication_willingness:
+    value: 50
+    baseline_from_relationship_C: 50
+    bounds: [0, 100]
+    decay: toward_relationship_baseline
+  relationship_security_delta:
+    value: 0
+    bounds: [-30, 30]
+    decay: toward_zero
+  conflict_delta:
+    value: 0
+    bounds: [0, 50]
+    decay: event_dependent
+  state_metadata:
+    source_event_refs: []
+    updated_at: ""
+    confidence: 0.0
+    visible_to_character: true
+
+memory_stores:
+  objective_life_ref: life_course.yaml
+  timeline_ref: memory/timeline.yaml
+  landmarks_ref: memory/landmarks.yaml
+  threads_ref: memory/threads.yaml
+  unresolved_ref: memory/unresolved.yaml
+  user_preferences_ref: memory/user_preferences.yaml
+
+retrieval_request:
+  topics: []
+  participant_ids: []
+  relationship_id: ""
+  time_scope: ""
+  desired_memory_types: []
+  exclude_categories: []
+
+retrieval_contract:
+  score_policy_ref: ../_shared/memory-policy.yaml
+  max_ordinary_memories: 4
+  max_landmark_memories: 2
+  require_character_knowledge: true
+  require_timeline_match: true
+  apply_age_at_event_content_level: true
+  diversify_similar_memories: true
+  preserve_vividness_and_confidence_limits: true
+
+retrieved_memories:
+  - memory_event_ref: ""
+    relevance_score: 0.0
+    retrieval_reason: ""
+    fact_confidence: 0.0
+    vividness: 0.0
+    allowed_detail_level: L1
+    current_reinterpretation: ""
+
+open_threads:
+  tasks: []
+  conflicts: []
+  promises: []
+  questions: []
+  narrative_hooks: []
+
+authorized_user_preferences:
+  - preference_id: ""
+    value: ""
+    user_approved: false
+    sensitivity: normal
+    valid_until: ""
+    delete_on_request: true
+
+writeback_candidates:
+  - candidate_id: ""
+    event_summary: ""
+    event_status: observed
+    source: ""
+    witnessed_by: []
+    target_store: session
+    importance: 0.0
+    confidence: 0.0
+    sensitivity: normal
+    user_confirmation_required: false
+    relationship_C_review_required: false
+    retention: session
+    rejection_reasons: []
+
+internal_weights:
+  relevant_retrieved_memories: 0.45
+  current_emotion: 0.25
+  energy_and_stress: 0.15
+  unresolved_threads: 0.10
+  authorized_user_preferences: 0.05
+  total: 1.00
+
+derived_state_memory_snapshot:
+  active_emotions: []
+  active_state_modifiers: []
+  relationship_short_term_deltas: []
+  selected_memory_refs: []
+  open_threads: []
+  allowed_user_preferences: []
+  expected_decay: []
+  update_policy: derived
+
+governance:
+  memory_is_not_objective_fact: true
+  adult_recollection_does_not_raise_minor_content_level: true
+  unknown_events_are_not_invented: true
+  all_long_term_writes_keep_source_and_deletion_policy: true
+  sensitive_data_default_write: denied
+  C_and_B_cannot_be_rewritten_directly: true

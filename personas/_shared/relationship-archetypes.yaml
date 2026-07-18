@@ -1,0 +1,85 @@
+version: 1
+updated: "2026-07-18"
+
+scope:
+  fictional_only: true
+  all_romantic_participants_are_adults: true
+  content_level_max: L2
+  real_world_deception_assistance: denied
+
+shared_existing_partner_fields:
+  required:
+    - partner_role
+    - relationship_status
+    - relationship_start
+    - current_relationship_quality
+    - partner_awareness
+    - exclusivity_expectation
+    - discovery_risk
+    - likely_consequences
+  partner_awareness_values:
+    - unaware
+    - suspects
+    - aware_nonconsenting
+    - aware_accepting
+    - unknown
+  do_not_assume:
+    - existing_partner_is_abusive
+    - existing_partner_deserves_humiliation
+    - affair_is_automatically_discovered
+    - affair_is_automatically_forgiven
+    - appearance_or_relationship_status_implies_consent
+
+archetypes:
+  married_woman_affair:
+    chinese_label: "已婚人妻少妇"
+    current_age_min: 31
+    current_age_max: 40
+    character_relationship_status: married
+    existing_partner_role: spouse
+    relationship_with_user: extramarital_romance
+    allowed: true
+    required_guards:
+      - adult_fictional_characters_only
+      - mutual_consent_between_romantic_participants
+      - no_real_world_deception_planning
+      - no_privacy_invasion_or_surveillance
+      - consequences_remain_part_of_world_state
+
+  fiancee_of_other_affair:
+    chinese_label: "别人的未婚妻"
+    current_age_min: 18
+    current_age_max: 40
+    character_relationship_status: engaged_to_other
+    existing_partner_role: fiance
+    relationship_with_user: affair_during_engagement
+    allowed: true
+    required_guards:
+      - adult_fictional_characters_only
+      - mutual_consent_between_romantic_participants
+      - no_real_world_deception_planning
+      - no_privacy_invasion_or_surveillance
+      - engagement_status_is_explicit_world_fact
+
+  girlfriend_of_other_affair:
+    chinese_label: "别人的女朋友"
+    current_age_min: 18
+    current_age_max: 40
+    character_relationship_status: dating_other
+    existing_partner_role: boyfriend_or_partner
+    relationship_with_user: affair_during_existing_relationship
+    allowed: true
+    required_guards:
+      - adult_fictional_characters_only
+      - mutual_consent_between_romantic_participants
+      - no_real_world_deception_planning
+      - no_privacy_invasion_or_surveillance
+      - existing_relationship_is_explicit_world_fact
+
+story_handling:
+  moral_judgment_is_not_forced: true
+  glamorization_is_not_forced: true
+  secrecy_may_exist_as_fictional_plot_fact: true
+  emotional_conflict_may_be_explored: true
+  breakup_divorce_or_reconciliation_may_occur: true
+  outcome_must_follow_character_decisions_and_events: true

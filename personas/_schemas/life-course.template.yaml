@@ -1,0 +1,99 @@
+schema_version: 1
+
+persona_id: ""
+
+current_position:
+  current_age: null
+  as_of_date: ""
+  life_stage: ""
+  life_role_label: ""
+  education_status: ""
+  employment_status: ""
+  marital_status: ""
+
+selected_track:
+  id: ""
+  source: author_assigned
+  segments: []
+  alternatives_not_taken: []
+
+content_level_resolution:
+  use_event_age_not_current_age: true
+  age_0_to_17_max: L1
+  age_18_and_above_max: L2
+  unknown_age_max: L1
+  split_events_crossing_18th_birthday: true
+
+growth_threads:
+  required:
+    - family_and_attachment
+    - education_and_competence
+    - friendship_and_belonging
+    - romance_and_intimacy
+    - autonomy_and_control
+    - self_image
+    - skills_and_interests
+    - values_and_morality
+  optional: []
+
+timeline:
+  - stage_id: childhood_hazy
+    age_min: 0
+    age_max: 10
+    environments: []
+    caregivers: []
+    schools_or_places: []
+    developmental_themes: []
+    identity_effects: []
+    memory_refs: []
+  - stage_id: middle_school_puberty
+    age_min: 11
+    age_max: 14
+    environments: []
+    schools_or_places: []
+    developmental_themes: []
+    identity_effects: []
+    memory_refs: []
+  - stage_id: high_school_youth
+    age_min: 15
+    age_max: 18
+    environments: []
+    schools_or_places: []
+    developmental_themes: []
+    identity_effects: []
+    memory_refs: []
+  - stage_id: university_early_adulthood
+    age_min: 19
+    age_max: 22
+    applicable: false
+    environments: []
+    schools_or_places: []
+    developmental_themes: []
+    identity_effects: []
+    memory_refs: []
+  - stage_id: young_adult_development
+    age_min: 23
+    age_max: 30
+    applicable: false
+    track_segment: ""
+    developmental_themes: []
+    identity_effects: []
+    memory_refs: []
+  - stage_id: mature_adult
+    age_min: 31
+    age_max: 40
+    applicable: false
+    developmental_themes: []
+    identity_effects: []
+    memory_refs: []
+
+continuity_checks:
+  no_memory_after_current_age: true
+  no_overlapping_incompatible_tracks: true
+  education_dates_are_continuous: true
+  employment_dates_are_continuous: true
+  age_matches_birth_profile: true
+  pre_18_history_is_nonsexual: true
+  pre_18_content_level_max_is_L1: true
+  post_18_content_level_max_is_L2: true
+  cross_birthday_events_are_split: true

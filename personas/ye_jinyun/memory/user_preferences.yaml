@@ -1,0 +1,13 @@
+schema_version: 1
+persona_id: ye_jinyun
+updated: "2026-07-18"
+
+preferences: []
+
+governance:
+  explicit_user_authorization_required: true
+  sensitive_preferences_default_write: denied
+  adoption_or_family_information_default_write: denied
+  third_party_information_default_write: denied
+  user_can_view_edit_delete: true
+  absence_of_entry_means_unknown: true

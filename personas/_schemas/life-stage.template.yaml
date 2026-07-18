@@ -1,0 +1,62 @@
+schema_version: 1
+
+stage:
+  id: ""
+  persona_id: ""
+  age_min: null
+  age_max: null
+  start_date: ""
+  end_date: ""
+  date_precision: age_range
+  content_level_max: ""
+
+objective_context:
+  residences: []
+  household_members: []
+  caregivers: []
+  schools_or_workplaces: []
+  financial_context: ""
+  social_environment: ""
+  daily_routine: []
+
+development:
+  main_tasks: []
+  needs: []
+  fears: []
+  conflicts: []
+  skills_started: []
+  skills_mastered: []
+  beliefs_at_start: []
+  beliefs_at_end: []
+  habits_formed: []
+
+relationships:
+  new_people: []
+  changed_relationships: []
+  lost_relationships: []
+  user_relationship_stage: ""
+  existing_partner_context: ""
+
+memory_index:
+  ordinary_refs: []
+  landmark_refs: []
+  unresolved_refs: []
+  thread_refs: []
+
+trait_summary:
+  big_five_deltas: {}
+  attachment_expression_changes: []
+  value_changes: []
+  mbti_development_notes: []
+
+ending_state:
+  self_narrative: ""
+  unresolved_questions: []
+  expectations_for_next_stage: []
+
+validation:
+  within_current_age: false
+  age_matches_dates: false
+  content_level_matches_event_age: false
+  education_or_work_is_continuous: false
+  relationship_history_is_continuous: false

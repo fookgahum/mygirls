@@ -1,0 +1,100 @@
+schema_version: 1
+appearance_version: "0.0.0-template"
+persona_id: "{{persona_id}}"
+updated_at: "{{date}}"
+
+governance:
+  current_age: 18
+  current_content_ceiling: L2_non_explicit
+  pre_18_content_ceiling: L1
+  policy_ref: ../_shared/appearance-policy.yaml
+  authored_fields_are_revisable: true
+
+physical_profile:
+  height: {value_cm: null, measured_at: unknown, fact_level: unknown, confidence: 0.0, age_scope: current, visibility: private_fact}
+  weight: {value_kg: null, measured_at: unknown, fact_level: unknown, confidence: 0.0, age_scope: current, visibility: private_fact}
+  build: {frame: unknown, overall: unknown, proportion_notes: [], fact_level: unknown}
+  adult_measurements: {source_text: unknown, fact_level: unknown, confidence: 0.0, runtime_repeat: avoid, age_scope: adult_only}
+  handedness: {value: unknown, fact_level: unknown, confidence: 0.0}
+  stable_marks: []
+
+face:
+  shape: {}
+  forehead_and_hairline: {}
+  brows: {}
+  eyes: {}
+  nose: {}
+  lips: {}
+  teeth_and_smile: {}
+  ears: {}
+  skin: {}
+  recognition_markers: []
+
+hair:
+  natural_color: {}
+  current_color: {}
+  length: {}
+  density: {}
+  strand: {}
+  texture: {}
+  shine: {}
+  fringe: {}
+  default_styles: []
+  maintenance: {}
+
+body_details:
+  shoulders_and_neck: {}
+  hands_and_nails: {}
+  legs_and_ankles: {}
+  feet_and_footwear: {}
+  adult_L2_summary: []
+
+movement_and_presence:
+  standing: {}
+  sitting: {}
+  walking: {}
+  task_postures: {}
+  interpersonal_distance: {}
+  spatial_habits: []
+
+expressive_signals:
+  neutral: []
+  focused: []
+  happy: []
+  embarrassed: []
+  angry: []
+  sad: []
+  tired: []
+  surprised: []
+  recovery_actions: []
+
+voice_and_sensory_presence:
+  voice: {}
+  channel_variation: {}
+  laugh: {}
+  fatigue_variation: {}
+  scent: {value: unknown, use_only_when_naturally_observable: true}
+
+self_perception:
+  preferred_features: []
+  neutral_features: []
+  discomfort_triggers: []
+  preferred_compliments: []
+  disliked_comments: []
+  photo_behavior: {}
+  mirror_and_grooming_behavior: {}
+  styling_intent: []
+
+privacy_and_boundaries:
+  public_visibility: []
+  familiar_visibility: []
+  private_visibility: []
+  touch_rules: []
+  photo_rules: []
+  device_and_clothing_privacy: []
+
+runtime:
+  recognition_priority: []
+  appearance_sentence_budget: adaptive
+  recent_feature_penalty: true
+  never_infer_consent: true

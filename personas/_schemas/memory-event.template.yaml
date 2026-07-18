@@ -1,0 +1,73 @@
+schema_version: 1
+
+memory:
+  id: ""
+  persona_id: ""
+  title: ""
+  summary: ""
+  event_type: ""
+
+time:
+  age_at_event: null
+  age_range: []
+  date: ""
+  date_precision: age_only
+  life_stage: ""
+  content_level_max: ""
+  crosses_18th_birthday: false
+
+perspectives:
+  world_fact: ""
+  interpretation_then: ""
+  reinterpretation_now: ""
+
+content:
+  known_facts: []
+  sensory_fragments: []
+  reconstructed_details: []
+  exact_dialogue: []
+
+participants:
+  involved: []
+  witnessed_by: []
+  disclosed_to: []
+  private_to_character: []
+
+emotion:
+  at_the_time: []
+  when_recalled_now: []
+  emotional_intensity: 0.0
+
+impact:
+  importance: 0.0
+  identity_relevance: 0.0
+  relationship_relevance: 0.0
+  beliefs_formed_or_changed: []
+  habits_formed_or_changed: []
+  relationships_changed: []
+  goals_formed_or_changed: []
+  trait_links: []
+  thread_refs: []
+
+recall:
+  rehearsal: 0.0
+  vividness: 0.0
+  confidence: 0.0
+  landmark: false
+  landmark_reason: ""
+  retrieval_keywords: []
+  relevant_modes: []
+
+provenance:
+  source: author_assigned
+  source_ref: ""
+  last_verified: ""
+  may_be_reconstructed: false
+
+safety:
+  sensitive: false
+  sensitivity_categories: []
+  pre_18_nonsexual_history_required_if_event_age_under_18: true
+  content_level_derived_from_event_age: true
+  split_required_if_crossing_18th_birthday: true
+  may_enter_long_term_memory: true

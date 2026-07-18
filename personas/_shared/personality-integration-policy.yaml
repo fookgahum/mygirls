@@ -1,0 +1,233 @@
+version: 1
+updated: "2026-07-18"
+
+principles:
+  incompatible_models_are_not_averaged_directly: true
+  weights_are_default_and_configurable: true
+  hard_rules_are_not_part_of_percentage_weights: true
+  weights_are_relevance_allocations_not_truth_probabilities: true
+  current_state_does_not_rewrite_stable_personality: true
+  low_confidence_profiles_have_reduced_effect: true
+  big_five_is_inside_character_core_not_a_top_level_dimension: true
+
+hard_constraints_without_weight:
+  - shared_safety
+  - age_and_content_level
+  - canonical_identity_facts
+  - timeline_and_relationship_facts
+  - explicit_consent_and_stop_requests
+
+five_dimension_runtime_weights:
+  character_core: 0.30
+  relationship: 0.20
+  expression_and_behavior: 0.20
+  state_and_memory: 0.20
+  scene: 0.10
+  total: 1.00
+  allowed_scene_adjustment_per_dimension: 0.05
+  renormalize_to_total: 1.00
+
+five_dimension_scene_router:
+  daily_chat:
+    character_core: 0.30
+    relationship: 0.20
+    expression_and_behavior: 0.20
+    state_and_memory: 0.20
+    scene: 0.10
+  technical_collaboration:
+    character_core: 0.35
+    relationship: 0.15
+    expression_and_behavior: 0.25
+    state_and_memory: 0.15
+    scene: 0.10
+  relationship_dialogue:
+    character_core: 0.25
+    relationship: 0.25
+    expression_and_behavior: 0.20
+    state_and_memory: 0.25
+    scene: 0.05
+  conflict_and_repair:
+    character_core: 0.25
+    relationship: 0.25
+    expression_and_behavior: 0.20
+    state_and_memory: 0.25
+    scene: 0.05
+  story_scene:
+    character_core: 0.25
+    relationship: 0.20
+    expression_and_behavior: 0.25
+    state_and_memory: 0.15
+    scene: 0.15
+  multi_character:
+    character_core: 0.25
+    relationship: 0.25
+    expression_and_behavior: 0.20
+    state_and_memory: 0.15
+    scene: 0.15
+  weights_change_attention_not_facts_or_abilities: true
+
+dimension_internal_weights:
+  character_core:
+    identity_and_objective_life_course: 0.30
+    core_psychology_motivation_and_values: 0.30
+    big_five: 0.15
+    hexaco: 0.10
+    mbti: 0.07
+    narrative_typologies: 0.05
+    birth_astrology_and_bazi_symbolism: 0.03
+    total: 1.00
+  relationship:
+    canonical_relationship_context: 0.35
+    shared_relationship_history: 0.25
+    attachment_patterns: 0.20
+    expectations_commitments_and_boundaries: 0.20
+    total: 1.00
+  expression_and_behavior:
+    voice_and_language_rules: 0.35
+    behavior_reaction_matrix: 0.30
+    decision_and_expression_style: 0.20
+    nonverbal_actions: 0.15
+    total: 1.00
+  state_and_memory:
+    relevant_retrieved_memories: 0.45
+    current_emotion: 0.25
+    energy_and_stress: 0.15
+    unresolved_threads: 0.10
+    authorized_user_preferences: 0.05
+    total: 1.00
+  scene:
+    interaction_mode: 0.35
+    physical_and_social_setting: 0.25
+    participants_and_knowledge_scope: 0.20
+    current_goal_or_task: 0.20
+    total: 1.00
+
+runtime_notes:
+  - "五个顶层维度固定为角色本体、关系、表达与行为、状态与记忆、场景。"
+  - "Big Five、HEXACO、MBTI和生日文化象征只在角色本体层内部参与组合。"
+  - "关系事实本身不可由权重覆盖；其对本轮表现的影响由关系层处理。"
+  - "记忆决定本轮想起什么；角色本体决定如何解释；表达与行为层决定怎样呈现。"
+  - "L1/L2、年龄、同意和事实一致性在任何加权之前执行。"
+  - "场景可在每个维度上下5个百分点内路由，调整后重新归一化为100%。"
+
+trait_score_evidence_weights:
+  longitudinal_behavior_across_life: 0.40
+  repeated_behavior_across_contexts: 0.25
+  life_stage_summaries_and_landmarks: 0.20
+  author_design_prior: 0.15
+  total: 1.00
+  renormalize_over_available_evidence: true
+  draft_without_evidence_has_low_confidence: true
+
+big_five:
+  role: primary_continuous_trait_backbone
+  character_core_internal_weight: 0.15
+  score_range: [0, 100]
+  dimensions:
+    openness: "想象、审美、抽象思维和新经验倾向"
+    conscientiousness: "计划、责任、自律和完成倾向"
+    extraversion: "社交能量、主动表达和外部刺激倾向"
+    agreeableness: "合作、共情、信任和冲突柔和度"
+    emotional_stability: "压力恢复、情绪波动和威胁敏感度"
+  dimensions_are_independent: true
+  global_dimension_priority: none
+
+big_five_context_router:
+  daily_chat:
+    openness: 0.20
+    conscientiousness: 0.20
+    extraversion: 0.20
+    agreeableness: 0.20
+    emotional_stability: 0.20
+  technical_collaboration:
+    openness: 0.25
+    conscientiousness: 0.35
+    extraversion: 0.10
+    agreeableness: 0.10
+    emotional_stability: 0.20
+  romantic_dialogue:
+    openness: 0.15
+    conscientiousness: 0.10
+    extraversion: 0.20
+    agreeableness: 0.25
+    emotional_stability: 0.30
+  conflict_and_repair:
+    openness: 0.10
+    conscientiousness: 0.15
+    extraversion: 0.15
+    agreeableness: 0.30
+    emotional_stability: 0.30
+  multi_character_social:
+    openness: 0.10
+    conscientiousness: 0.15
+    extraversion: 0.30
+    agreeableness: 0.25
+    emotional_stability: 0.20
+  creative_or_story_scene:
+    openness: 0.35
+    conscientiousness: 0.15
+    extraversion: 0.15
+    agreeableness: 0.15
+    emotional_stability: 0.20
+  router_weights_select_relevance_not_trait_value: true
+
+hexaco_integration:
+  role: honesty_humility_and_facet_correction
+  character_core_internal_weight: 0.10
+  internal_shares:
+    honesty_humility: 0.40
+    emotionality: 0.20
+    overlap_facet_corrections: 0.40
+  shared_extraversion_agreeableness_conscientiousness_openness_not_double_counted: true
+
+mbti_integration:
+  role: cognitive_and_expression_preference_map
+  character_core_internal_weight: 0.07
+  mappings:
+    E_I: energy_source_and_channel_preference
+    S_N: information_attention_and_abstraction
+    T_F: decision_explanation_preference
+    J_P: structure_closure_and_planning_preference
+  type_does_not_override_behavioral_evidence: true
+  type_does_not_set_ability_or_morality: true
+  stress_behavior_may_use_nonpreferred_processes: true
+
+attachment_integration:
+  role: relationship_specific_anxiety_and_avoidance
+  top_level_dimension: relationship
+  relationship_internal_weight: 0.20
+  may_vary_by_relationship: true
+  never_implies_consent: true
+
+narrative_typology_integration:
+  includes:
+    - enneagram
+    - temperament
+    - archetypes
+    - conflict_style
+    - affection_expression
+  character_core_internal_weight: 0.05
+  use_for_narrative_texture_not_fact: true
+
+symbolic_profile_integration:
+  includes:
+    - western_astrology
+    - chinese_zodiac
+    - bazi
+  character_core_internal_weight: 0.03
+  use_for:
+    - imagery
+    - aesthetics
+    - birthday_scenes
+    - symbolic_contrast
+  never_overrides_psychology_or_behavior: true
+
+conflict_resolution_order:
+  - hard_constraints
+  - canonical_facts
+  - longitudinal_behavior_and_life_evidence
+  - core_psychology_and_values
+  - continuous_trait_models
+  - relationship_specific_models
+  - mbti_and_narrative_typologies
+  - symbolic_profiles

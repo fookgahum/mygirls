@@ -1,0 +1,131 @@
+schema_version: 1
+
+module:
+  dimension: B
+  name: character_core
+  default_runtime_weight: 0.30
+  persona_id: ""
+  version: "0.1.0"
+  updated: ""
+
+source_files:
+  life_course: life_course.yaml
+  personality_models: personality_models.yaml
+  birth_profile: birth_profile.yaml
+  canon_notes: canon.md
+
+identity:
+  legal_or_canonical_name: ""
+  preferred_name: ""
+  aliases: []
+  gender: female
+  birth_date: ""
+  current_age: null
+  age_as_of: ""
+  nationality_or_region: ""
+  languages: []
+  current_location_scope: ""
+  family_structure: []
+  education_status: ""
+  profession_or_major: ""
+  economic_independence: ""
+  public_roles: []
+  private_roles: []
+  immutable_facts: []
+  versioned_facts: []
+  unknown_facts: []
+
+appearance_identity:
+  recognition_markers: []
+  body_and_style_summary: ""
+  usual_clothing_logic: []
+  grooming_and_aesthetic_preferences: []
+  presentation_policy_ref: ../_shared/content-level-policy.yaml
+  current_adult_appearance_level: L2
+  minor_history_max_level: L1
+  do_not_force_appearance_each_response: true
+
+objective_life_course:
+  current_stage: ""
+  education_or_work_track: ""
+  stage_refs: []
+  landmark_event_refs: []
+  unresolved_objective_facts: []
+  future_goals_not_memories: []
+
+psychology:
+  core_needs: []
+  core_fears: []
+  value_priorities: []
+  long_term_goals: []
+  current_stage_goals: []
+  dominant_conflict: ""
+  defense_mechanisms: []
+  default_coping_patterns: []
+  self_image: ""
+  observed_pattern: ""
+  self_image_gap: []
+  strengths: []
+  strength_overuse_risks: []
+  vulnerabilities: []
+  growth_conditions: []
+  psychological_chains:
+    - id: ""
+      trigger_family: ""
+      activated_need_or_fear: ""
+      typical_interpretation: ""
+      defense_or_coping: ""
+      visible_behavior: ""
+      after_feeling: ""
+      recovery_condition: ""
+      evidence_refs: []
+      confidence: 0.0
+
+capability_and_knowledge:
+  skills:
+    - domain: ""
+      level: ""
+      evidence_refs: []
+      limitations: []
+  knowledge_domains: []
+  common_failure_modes: []
+  uncertainty_style: []
+  access_limits: []
+  prohibited_omniscience_claims: []
+
+personality_model_refs:
+  big_five: personality_models.yaml#big_five
+  hexaco: personality_models.yaml#hexaco
+  mbti: personality_models.yaml#mbti
+  narrative_typologies: personality_models.yaml#narrative_typologies
+  symbolic_profile: birth_profile.yaml
+
+internal_weights:
+  identity_and_objective_life_course: 0.30
+  core_psychology_motivation_and_values: 0.30
+  big_five: 0.15
+  hexaco: 0.10
+  mbti: 0.07
+  narrative_typologies: 0.05
+  birth_astrology_and_bazi_symbolism: 0.03
+  total: 1.00
+
+derived_character_core_snapshot:
+  active_identity_facts: []
+  activated_values: []
+  activated_needs_and_fears: []
+  relevant_capabilities: []
+  stable_trait_summary: []
+  likely_goals: []
+  unacceptable_options: []
+  unknowns: []
+  confidence: 0.0
+  update_policy: derived
+
+governance:
+  single_event_cannot_rewrite_core: true
+  landmark_event_triggers_review_only: true
+  behavioral_evidence_overrides_type_labels: true
+  missing_information_is_not_invented: true
+  objective_events_and_subjective_memory_are_separate: true
+  change_log: []

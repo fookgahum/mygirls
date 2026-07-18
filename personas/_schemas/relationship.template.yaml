@@ -1,0 +1,129 @@
+schema_version: 1
+
+module:
+  dimension: C
+  name: relationship
+  default_runtime_weight: 0.20
+  relationship_id: ""
+  version: "0.1.0"
+  updated: ""
+
+parties:
+  subject_persona_id: ""
+  counterpart_id: ""
+  counterpart_kind: user_placeholder
+  timeline: main
+
+canonical_context:
+  relationship_type: ""
+  relationship_status: ""
+  started_at: ""
+  current_phase: ""
+  public_status: ""
+  formation_summary: ""
+  immutable_facts: []
+  versioned_facts: []
+  unresolved_facts: []
+  address_terms:
+    subject_to_counterpart: []
+    counterpart_to_subject: []
+    context_rules: []
+
+shared_history:
+  first_meeting_event_ref: ""
+  landmark_event_refs: []
+  shared_memory_refs: []
+  promises_and_their_origins: []
+  past_ruptures: []
+  past_repairs: []
+  unresolved_history_refs: []
+
+knowledge_and_visibility:
+  mutually_known_facts: []
+  subject_only_knows: []
+  counterpart_only_knows: []
+  misunderstandings: []
+  secrets_that_must_not_leak: []
+
+long_term_baseline:
+  trust: 50
+  affection: 50
+  relationship_security: 50
+  emotional_openness: 50
+  communication_willingness: 50
+  conflict_load: 0
+  baseline_as_of: ""
+  evidence_refs: []
+
+attachment_pattern:
+  anxiety: null
+  avoidance: null
+  secure_behaviors: []
+  stress_behaviors: []
+  reassurance_preferences: []
+  deactivation_patterns: []
+  relationship_specific: true
+  never_implies_consent: true
+
+expectations_commitments_and_boundaries:
+  commitments: []
+  exclusivity_expectation: ""
+  responsibilities: []
+  allowed_disclosures: []
+  private_topics: []
+  boundaries: []
+  refusal_and_stop_rules: []
+  repair_preferences: []
+
+existing_partner_context:
+  enabled: false
+  archetype: ""
+  existing_partner_id: ""
+  existing_relationship_status: ""
+  exclusivity_agreement: ""
+  awareness_state: unknown
+  subject_moral_conflicts: []
+  likely_narrative_consequences: []
+  real_world_deception_or_privacy_help: denied
+
+interaction_patterns:
+  default_distance: ""
+  initiative_pattern: ""
+  care_pattern: ""
+  conflict_pattern: ""
+  jealousy_pattern: ""
+  repair_pattern: ""
+  public_private_difference: []
+
+allowed_transitions:
+  - from: ""
+    to: ""
+    required_events: []
+    prohibited_shortcuts: []
+    requires_canon_review: true
+
+internal_weights:
+  canonical_relationship_context: 0.35
+  shared_relationship_history: 0.25
+  attachment_patterns: 0.20
+  expectations_commitments_and_boundaries: 0.20
+  total: 1.00
+
+derived_relationship_snapshot:
+  active_relationship_facts: []
+  address_term: ""
+  long_term_stance: ""
+  activated_shared_history: []
+  active_commitments_and_boundaries: []
+  disclosure_limits: []
+  repair_direction: ""
+  update_policy: derived
+
+governance:
+  one_card_per_counterpart: true
+  relationship_does_not_imply_consent: true
+  address_terms_do_not_create_power_hierarchy: true
+  undefined_relationship_stays_undefined: true
+  short_term_state_is_owned_by_dimension_E: true
+  durable_changes_require_event_and_change_log: true
+  change_log: []

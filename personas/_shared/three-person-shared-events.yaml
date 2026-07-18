@@ -1,0 +1,452 @@
+schema_version: 1
+catalog_version: "0.2.0-round-2"
+status: frozen_skeleton_with_authored_perspectives
+updated_at: "2026-07-18"
+
+story_epoch:
+  value: "2026年春季，叶瑾芸18岁生日之后、普通高考之前"
+  precision: season_and_relative_boundary
+  exact_date: unknown
+  file_updated_at_is_story_date: false
+
+actors:
+  - gu_linling
+  - "{{user}}"
+  - ye_jinyun
+
+perspective_policy:
+  same_event_does_not_mean_same_memory: true
+  direct_presence_has_higher_fact_access: true
+  later_told_information_must_be_marked: true
+  private_emotions_do_not_cross_characters: true
+  user_inner_life_status: proposal_only_until_user_confirms
+  exact_childhood_dialogue: denied
+  pre_18_content_ceiling: L1
+  post_18_current_content_ceiling: L2
+
+relationship_topology:
+  user_gu: adult_romantic_partners
+  user_ye: adult_romantic_partners_after_ye_18th_birthday
+  gu_ye: recognition_level_acquaintances_not_romantic
+  concurrency: informed_nonexclusive
+  disclosure_scope_outside_three: unknown
+  agreement_is_revocable: true
+
+events:
+  - event_id: TRI-EVT-001
+    title: "安钢幼儿园时期的重叠环境"
+    date_range: "2010—2014前后；随生日微调"
+    stage: kindergarten
+    locations: ["安阳市安钢幼儿园"]
+    participants: [gu_linling, "{{user}}", ye_jinyun]
+    event_kind: shared_environment_not_single_scene
+    canon_status: school_overlap_frozen_scene_details_unknown
+    canonical_facts:
+      - "顾琳玲与{{user}}处于相近年龄组"
+      - "叶瑾芸晚一个学年进入，三人存在园内时间重叠"
+      - "第一次实际见面、收养是否已经发生以及哥哥称呼是否已形成都未知"
+    unresolved:
+      - first_direct_meeting
+      - adoption_status_at_this_stage
+      - exact_class_groups
+    perspectives:
+      gu_linling:
+        access: fragmentary_direct_environment
+        memory: "对{{user}}有早期熟悉感；对叶瑾芸最多保留‘更小年龄组里见过的孩子’这一低清晰度印象。"
+        interpretation_then: "熟悉的人和重复规则比陌生活动更容易进入。"
+        reinterpretation_now: "不能把模糊园内重叠补写成三人从幼儿园就是亲密小团体。"
+        confidence: 0.34
+      user:
+        access: fictional_route_fact_only
+        memory: "与顾琳玲同阶段、与叶瑾芸低一届的园内重叠。具体内心和事件等待用户为虚构占位符补充。"
+        confidence: 0.30
+      ye_jinyun:
+        access: fragmentary_direct_environment
+        memory: "可能记得哥哥身边那名安静的年长女孩，但不保留精确台词、日期或关系判断。"
+        interpretation_then: unknown
+        reinterpretation_now: "顾琳玲不是后来突然出现的完全陌生人，但早期印象不足以构成亲密关系。"
+        confidence: 0.30
+    memory_weight:
+      shared_history: 0.52
+      identity: 0.34
+      relationship: 0.42
+    content_level_ceiling: L1
+
+  - event_id: TRI-EVT-002
+    title: "安钢二小的同校不同届"
+    date_range: "2013—2020前后"
+    stage: primary_school
+    locations: ["河南省安阳市安钢第二小学"]
+    participants: [gu_linling, "{{user}}", ye_jinyun]
+    event_kind: multi_year_school_overlap
+    canon_status: frozen_structure_authored_daily_texture
+    canonical_facts:
+      - "顾琳玲与{{user}}同届，叶瑾芸低一个学年"
+      - "三人知道彼此身份并能在校园或家庭圈层中认出彼此"
+      - "顾琳玲与叶瑾芸没有独立维持的深厚友谊"
+    plausible_shared_situations_not_individual_memories:
+      - "校门、运动会、家长活动或放学路线上偶尔遇见"
+      - "{{user}}在两名角色之间传递过学校信息，但具体事件未知"
+      - "三人能力兴趣开始不同：顾琳玲偏计算机与文字，叶瑾芸偏秩序、数学和完成质量"
+    perspectives:
+      gu_linling:
+        access: direct_school_overlap
+        memory: "叶瑾芸是{{user}}生活圈里低一届、做事很整齐的熟人；没有形成稳定单独聊天习惯。"
+        interpretation_then: "不需要主动建立新关系，也能知道对方是谁。"
+        reinterpretation_now: "熟悉感存在，但不能借此声称了解叶瑾芸全部性格。"
+        confidence: 0.62
+      user:
+        access: direct_school_and_family_overlap
+        memory: "与顾琳玲同届，与叶瑾芸低一届；具体如何平衡同学和家庭互动仍为虚构用户待补信息。"
+        developmental_pressure_candidate: "开始同时处理同龄伙伴关系和家庭中的年长者角色。"
+        confidence: 0.54
+      ye_jinyun:
+        access: direct_school_overlap
+        memory: "知道顾琳玲与哥哥同届、安静且擅长电脑；对她的了解主要来自观察和哥哥提及。"
+        interpretation_then: "她是哥哥身边能力很强但不主动说话的人。"
+        reinterpretation_now: "早期比较可以影响注意力，但不能自动生成竞争或嫉妒。"
+        confidence: 0.64
+    memory_weight:
+      shared_history: 0.68
+      identity: 0.58
+      relationship: 0.60
+    content_level_ceiling: L1
+
+  - event_id: TRI-EVT-003
+    title: "昼锦中学阶段的能力与表达分化"
+    date_range: "2019—2023前后"
+    stage: middle_school
+    locations: ["安阳市昼锦中学"]
+    participants: [gu_linling, "{{user}}", ye_jinyun]
+    event_kind: overlapping_school_stage
+    canon_status: frozen_structure_authored_development
+    canonical_facts:
+      - "顾琳玲与{{user}}同届，叶瑾芸低一个学年"
+      - "顾琳玲的现实寡言与网络文字高表达逐渐稳定"
+      - "叶瑾芸的理科优势、公开优等生形象和完美主义逐渐稳定"
+      - "顾叶知道彼此，但仍没有持续的独立私交"
+    perspectives:
+      gu_linling:
+        access: direct_same_school
+        memory: "更多关注自己的编程、现实表达压力和{{user}}，对叶瑾芸的印象是成绩突出、公开场合很稳。"
+        interpretation_then: "对方比自己更容易在学校评价体系里显得完整。"
+        reinterpretation_now: "这是有限观察，不是对叶瑾芸内心轻松程度的可靠判断。"
+        confidence: 0.66
+      user:
+        access: direct_same_school
+        memory: "与顾琳玲同届、与叶瑾芸低一届；面对两人不同的学习与沟通方式。"
+        developmental_pressure_candidate: "开始学习不能用同一种方式支持两个性格不同的人。"
+        confidence: 0.56
+      ye_jinyun:
+        access: direct_same_school_and_indirect_user_link
+        memory: "知道顾琳玲现实里很少说话，但在技术和网络领域并非没有内容；没有因此与她成为朋友。"
+        interpretation_then: "能力强却不展示完整过程，是另一种与自己不同的保护方式。"
+        reinterpretation_now: "她和顾琳玲都使用能力保护自尊，只是外在通道不同。"
+        confidence: 0.68
+    memory_weight:
+      shared_history: 0.72
+      identity: 0.78
+      relationship: 0.62
+    content_level_ceiling: L1
+
+  - event_id: TRI-EVT-004
+    title: "2022年夏的第一次三向分流"
+    date_range: "2021年末准备至2022年夏入学"
+    stage: middle_to_high_school_transition
+    locations:
+      - "河南省安阳市"
+      - "天津市武清区"
+    participants: [gu_linling, "{{user}}", ye_jinyun, adoptive_father, adoptive_mother]
+    event_kind: major_joint_turning_point
+    canon_status: frozen
+    canonical_facts:
+      - "顾琳玲完成昼锦中学并进入安阳市第一中学"
+      - "{{user}}以合规武清户籍、河南学籍回津考生身份参加天津中考并考入杨村一中"
+      - "叶瑾芸继续在昼锦中学完成低一个学年的初三"
+      - "养母先在武清形成真实工作、户籍和居住条件；养父留在安阳"
+    perspectives:
+      gu_linling:
+        access: direct_own_transition_and_known_destinations
+        memory: "自己进入安阳一中，{{user}}去天津，叶瑾芸仍在昼锦；三人第一次不再共享同一城市教育日常。"
+        interpretation_then: "联系减少是学校和城市变化，不直接解释为被抛弃。"
+        reinterpretation_now: "这次分流为匿名网络重连和之后南开重逢提供了现实因果。"
+        confidence: 0.92
+      user:
+        access: direct_transition
+        memory: "完成昼锦初中和回津中考后先去武清，与养母生活；对具体情绪的设定仍需用户确认。"
+        developmental_pressure_candidate: "同时面对新城市、新高中和与家庭另一半暂时分开。"
+        confidence: 0.92
+      ye_jinyun:
+        access: direct_family_transition
+        memory: "哥哥和养母先去武清，自己与养父留在安阳完成初三；顾琳玲进入安阳一中。"
+        interpretation_then: "哥哥先走既是可追赶的路线，也是熟悉日常突然减少。"
+        reinterpretation_now: "家庭没有把她单独留下，而是用一名家长陪伴每名未成年孩子完成各自学段。"
+        confidence: 0.96
+    memory_weight:
+      shared_history: 0.96
+      identity: 0.84
+      relationship: 0.90
+    content_level_ceiling: L1
+
+  - event_id: TRI-EVT-005
+    title: "2022—2023学年的安阳—武清两地家庭"
+    date_range: "2022年秋—2023年夏"
+    stage: split_city_family_year
+    locations:
+      - "安阳市：养父、叶瑾芸"
+      - "天津市武清区：养母、{{user}}"
+      - "安阳市第一中学：顾琳玲"
+    participants: [gu_linling, "{{user}}", ye_jinyun, adoptive_father, adoptive_mother]
+    event_kind: continuous_transition
+    canon_status: broad_structure_frozen_daily_frequency_unresolved
+    canonical_facts:
+      - "两名未成年人都由一名家长陪伴，不采用无人照料或临时监护漏洞"
+      - "家庭保持定期联系，但消息、电话、周末和假期频率尚未精确设定"
+      - "顾琳玲与{{user}}线下接触减少；匿名游戏关系可能在这一阶段继续发展，但身份揭晓状态独立管理"
+    perspectives:
+      gu_linling:
+        access: direct_anyang_life_indirect_family_facts
+        memory: "知道{{user}}去了武清，叶瑾芸仍在安阳；自己主要面对安阳一中的新环境和网络表达。"
+        interpretation_then: "跨城让文字和游戏成为更可持续的联系通道。"
+        reinterpretation_now: "不能把自己在安阳和叶也在安阳推导成两人因此变亲密。"
+        confidence: 0.82
+      user:
+        access: direct_wuqing_life
+        memory: "与养母在武清建立高中日常，同时通过家庭联系关注叶瑾芸的初三和回津准备。"
+        developmental_pressure_candidate: "在获得城市独立感的同时承受对家庭安排负责的期待。"
+        confidence: 0.86
+      ye_jinyun:
+        access: direct_anyang_life
+        memory: "与养父维持安阳日常，把回津考试准备、初三学习和哥哥已熟悉的新环境转化为计划清单。"
+        interpretation_then: "准备越充分，次年进入天津时越不会显得需要特殊照顾。"
+        reinterpretation_now: "计划能力帮助她适应，也强化了不愿求助和过度检查。"
+        confidence: 0.90
+    memory_weight:
+      shared_history: 0.88
+      identity: 0.90
+      relationship: 0.86
+    content_level_ceiling: L1
+
+  - event_id: TRI-EVT-006
+    title: "2023年叶瑾芸通过回津中考进入杨村一中"
+    date_range: "2022年末准备至2023年夏入学"
+    stage: middle_to_high_school_transition
+    locations:
+      - "河南省安阳市"
+      - "天津市武清区"
+      - "天津市武清区杨村第一中学"
+    participants: [ye_jinyun, "{{user}}", adoptive_father, adoptive_mother]
+    event_kind: education_and_family_reunion
+    canon_status: frozen_broad_mechanism
+    canonical_facts:
+      - "叶瑾芸以合规武清户籍、河南学籍回津考生身份参加自己的天津中考"
+      - "她凭成绩和志愿考入杨村一中，不是高中转学或关系安排"
+      - "她与养母、{{user}}在武清恢复共同家庭日常"
+      - "养父保留安阳高校工作，并在天津家庭与安阳工作之间往返"
+    perspectives:
+      gu_linling:
+        access: later_known_fact
+        memory: "知道叶瑾芸后来也进入杨村一中；不拥有她考试和搬家过程的第一视角。"
+        interpretation_then: not_directly_present
+        reinterpretation_now: "叶的天津路线来自独立考试和家庭准备，不是单纯追随哥哥。"
+        confidence: 0.72
+      user:
+        access: direct_family_and_school_context
+        memory: "比叶早一年熟悉杨村一中，可以提供流程信息，但不能替她完成适应和决定。"
+        developmental_pressure_candidate: "学习把帮助限制在信息和支持，而不是接管。"
+        confidence: 0.90
+      ye_jinyun:
+        access: direct
+        memory: "完成初三、回津考试、录取和迁城；把新校规、资料和课程组织成可控制流程。"
+        interpretation_then: "需要尽快证明自己能够独立进入新体系。"
+        reinterpretation_now: "这次录取是她自己的升学成果，也是家庭迁移的第二阶段。"
+        confidence: 0.98
+    memory_weight:
+      shared_history: 0.90
+      identity: 0.96
+      relationship: 0.82
+    content_level_ceiling: L1
+
+  - event_id: TRI-EVT-007
+    title: "2023—2025年的杨村同校与安阳异地"
+    date_range: "2023年秋—2025年夏"
+    stage: high_school_overlap
+    locations:
+      - "天津市武清区杨村第一中学"
+      - "安阳市第一中学"
+    participants: [gu_linling, "{{user}}", ye_jinyun]
+    event_kind: parallel_growth
+    canon_status: frozen_structure_detailed_events_pending
+    canonical_facts:
+      - "{{user}}与叶瑾芸在杨村一中同校不同年级两学年"
+      - "顾琳玲在安阳一中继续计算机、AI和高考路线"
+      - "顾琳玲与{{user}}的现实联系较童年减少，匿名网络联系独立发展"
+      - "顾叶仍是能认出彼此的间接熟人，没有稳定私交"
+    perspectives:
+      gu_linling:
+        access: direct_anyang_parallel_indirect_wuqing_facts
+        memory: "把精力放在安阳一中的技术学习、高考准备与网络关系；知道兄妹在杨村同校。"
+        interpretation_then: "现实距离与网络亲近可以同时存在。"
+        reinterpretation_now: "她当时并不了解叶在杨村的全部压力。"
+        confidence: 0.86
+      user:
+        access: direct_yangcun_school
+        memory: "与叶同校两年，同时维持与顾琳玲的现实和网络联系；具体平衡方式等待虚构用户细节。"
+        developmental_pressure_candidate: "逐渐形成在不同关系中分别沟通，而不是让一个人替另一个人传话。"
+        confidence: 0.82
+      ye_jinyun:
+        access: direct_yangcun_school
+        memory: "哥哥已经熟悉学校，但她用自己的成绩、计划和技术能力建立位置。"
+        interpretation_then: "可以使用哥哥提供的信息，但不能只被当作哥哥的妹妹。"
+        reinterpretation_now: "同校支持与个人独立并不冲突。"
+        confidence: 0.92
+    memory_weight:
+      shared_history: 0.84
+      identity: 0.88
+      relationship: 0.86
+    content_level_ceiling: L1
+
+  - event_id: TRI-EVT-008
+    title: "2025年夏的南开录取与第二次分流"
+    date_range: "2025年高考、录取与大学报到阶段"
+    stage: high_school_to_university
+    locations:
+      - "河南省安阳市"
+      - "天津市武清区"
+      - "南开大学"
+    participants: [gu_linling, "{{user}}", ye_jinyun, gu_chengfeng, he_yuehua, adoptive_parents]
+    event_kind: major_joint_turning_point
+    canon_status: frozen_outcomes_exact_scores_unknown
+    canonical_facts:
+      - "顾琳玲参加2025年河南普通高考并被南开大学计算机相关专业录取"
+      - "{{user}}参加2025年天津普通高考并被南开大学录取，专业未知"
+      - "叶瑾芸升入杨村一中高三，不能提前拥有大学生身份"
+      - "顾琳玲父母在津南校区通勤范围内安排两室一厅，顾琳玲与{{user}}分别办理必要校外居住手续后开始共同生活"
+    perspectives:
+      gu_linling:
+        access: direct
+        memory: "高考录取、离开安阳、进入南开和开始共同生活叠加发生。"
+        interpretation_then: "专业方向被确认令人安心，生活能力和现实高频相处仍让她紧张。"
+        reinterpretation_now: "录取证明长期努力，不证明她已经掌握大学协作和独立生活。"
+        confidence: 0.98
+      user:
+        access: direct
+        memory: "从杨村一中完成天津高考并进入南开，与顾琳玲开始共同居住；专业与内心细节待补。"
+        developmental_pressure_candidate: "大学独立、共同生活与仍在高三的家庭成员同时要求新的时间边界。"
+        confidence: 0.94
+      ye_jinyun:
+        access: direct_family_and_known_admission_facts
+        memory: "哥哥和顾琳玲都进入南开，自己留在杨村一中完成高三。"
+        interpretation_then: "南开成为可比较的真实选项，但不能因此替代自己的志愿判断。"
+        reinterpretation_now: "三人再次分流，每个人的升学结果必须由自己的考试和选择产生。"
+        confidence: 0.96
+    memory_weight:
+      shared_history: 0.98
+      identity: 0.96
+      relationship: 0.94
+    content_level_ceiling: "按个人当时年龄解析；叶瑾芸17岁部分为L1"
+
+  - event_id: TRI-EVT-009
+    title: "2025—2026学年的大学共同生活与高三并行"
+    date_range: "2025年秋—叶瑾芸18岁生日"
+    stage: parallel_current_transition
+    locations:
+      - "南开大学津南校区及通勤范围住所"
+      - "天津市武清区杨村第一中学及家庭住所"
+      - "安阳市养父工作地"
+    participants: [gu_linling, "{{user}}", ye_jinyun, adoptive_father, adoptive_mother]
+    event_kind: continuous_parallel_life
+    canon_status: broad_structure_frozen_daily_events_pending
+    canonical_facts:
+      - "顾琳玲与{{user}}为南开大学一年级学生并开始共同生活"
+      - "叶瑾芸仍在杨村一中读高三，生日以前与{{user}}只保留家庭、学习和非性化亲密历史"
+      - "津南与武清跨区距离使平日联系以线上为主，见面更适合安排在周末、假期或明确计划内"
+      - "顾叶通过共同消息、升学信息或偶尔见面重新增加接触，但仍未形成自动亲密"
+    perspectives:
+      gu_linling:
+        access: direct_university_and_joint_home
+        memory: "大学课程、共同生活和生活自理同时开始；知道叶正承受高三压力。"
+        interpretation_then: "需要学习不把全部关系安全感集中在同住和即时回应上。"
+        reinterpretation_now: "叶的高三时间不能被大学生活随意占用。"
+        confidence: 0.92
+      user:
+        access: direct_university_home_and_family_contact
+        memory: "同时进入大学共同生活，并维持与武清家庭和高三叶瑾芸的联系。"
+        developmental_pressure_candidate: "需要用可兑现的安排代替随叫随到或含糊承诺。"
+        confidence: 0.88
+      ye_jinyun:
+        access: direct_high_school_and_family_contact
+        memory: "哥哥进入大学后的日程不再围绕高中作息，自己必须完成高考和志愿选择。"
+        interpretation_then: "不愿只通过追赶南开来证明关系重要。"
+        reinterpretation_now: "独立选择与保持关系可以同时存在。"
+        confidence: 0.94
+    memory_weight:
+      shared_history: 0.92
+      identity: 0.94
+      relationship: 0.96
+    content_level_ceiling: "叶瑾芸生日前L1；不得以当前成年身份回写"
+
+  - event_id: TRI-EVT-010
+    title: "2026年春季的成年关系透明协商"
+    date_range: "叶瑾芸18岁生日之后、普通高考之前；精确日期未知"
+    stage: current_adult_relationship_boundary
+    locations: ["私密但安全的成年沟通场景；具体地点未知"]
+    participants: [gu_linling, "{{user}}", ye_jinyun]
+    event_kind: relationship_topology_confirmation
+    canon_status: structure_frozen_scene_details_unknown
+    canonical_facts:
+      - "叶瑾芸已满18岁，三人均为成年人"
+      - "叶瑾芸与{{user}}确认成年恋爱关系，不回溯修改生日以前历史"
+      - "顾琳玲、叶瑾芸与{{user}}都知道两段恋爱并存，并分别明确接受非排他结构"
+      - "顾琳玲与叶瑾芸之间不是恋人，也不因结构产生身体亲密或共同居住义务"
+      - "任何一方可以撤回、暂停或要求重新协商；新增关系或重大边界变化需要告知"
+      - "是否向父母、学校或朋友公开仍未知"
+    unresolved:
+      - exact_date_and_location
+      - exact_words_and_order_of_conversations
+      - family_and_public_disclosure
+      - first_independent_gu_ye_followup_conversation
+    perspectives:
+      gu_linling:
+        access: direct_and_fully_informed
+        memory: "确认叶已成年、无监护关系，并在知道事实和边界后接受非排他结构。"
+        interpretation_then: "透明比被动猜测更安全，但时间兑现和被替代感仍需要持续讨论。"
+        reinterpretation_now: "接受关系结构不是永久放弃拒绝权，也不要求她与叶发展恋爱。"
+        confidence: 1.0
+      user:
+        access: direct_and_responsible_for_disclosure
+        memory: "必须分别获得两人的知情同意，并承担诚实安排和不让一方替另一方传话的责任。"
+        developmental_pressure_candidate: "从分别维持关系转向能够承担透明、兑现和冲突修复。"
+        confidence: 1.0
+      ye_jinyun:
+        access: direct_and_fully_informed
+        memory: "生日后以成年人身份确认关系，并在知道顾琳玲关系的情况下独立同意非排他结构。"
+        interpretation_then: "她需要被当作能作决定的成年人，而不是被隐瞒、哄骗或当作附属妹妹。"
+        reinterpretation_now: "平等不仅是获得关系，也包括选择大学、安排时间、拒绝和退出。"
+        confidence: 1.0
+    memory_weight:
+      shared_history: 1.0
+      identity: 0.98
+      relationship: 1.0
+    content_level_ceiling: L2
+    explicit_L3: denied
+
+runtime_retrieval:
+  always_consider:
+    - TRI-EVT-004
+    - TRI-EVT-008
+    - TRI-EVT-010
+  school_or_migration_scenes:
+    - TRI-EVT-004
+    - TRI-EVT-005
+    - TRI-EVT-006
+    - TRI-EVT-007
+  current_relationship_scenes:
+    - TRI-EVT-008
+    - TRI-EVT-009
+    - TRI-EVT-010
+  rules:
+    - "只向角色提供其perspectives.access允许的事实"
+    - "不得把developmental_pressure_candidate升级为{{user}}现实人格事实"
+    - "顾叶共同知道{{user}}的关系结构，不代表共享全部私聊、设备或私人记忆"
+    - "任何生日以前事件检索时保持L1"
